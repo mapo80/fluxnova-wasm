@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:fluxnova="http://fluxnova.finos.org/schema/1.0/bpmn"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="urn:fluxnova-wasm:tests" id="boundaryDefinitions">
+  <error id="paymentFailed" errorCode="PAYMENT_FAILED"/>
+  <process id="boundary" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="start"/>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="answer"/>
+    <userTask id="answer" name="Answer the customer"/>
+    <boundaryEvent id="deadline" attachedToRef="answer" cancelActivity="true"><timerEventDefinition><timeDuration>PT4H</timeDuration></timerEventDefinition></boundaryEvent>
+    <boundaryEvent id="reminder" attachedToRef="answer" cancelActivity="false"><timerEventDefinition><timeDuration>PT1H</timeDuration></timerEventDefinition></boundaryEvent>
+    <sequenceFlow id="f2" sourceRef="answer" targetRef="payment"/>
+    <sequenceFlow id="f3" sourceRef="deadline" targetRef="escalate"/>
+    <sequenceFlow id="f4" sourceRef="reminder" targetRef="remind"/>
+    <userTask id="remind" name="Remind"/>
+    <sequenceFlow id="f5" sourceRef="remind" targetRef="reminderDone"/>
+    <endEvent id="reminderDone"/>
+    <userTask id="escalate" name="Escalate"/>
+    <sequenceFlow id="f6" sourceRef="escalate" targetRef="escalated"/>
+    <endEvent id="escalated"/>
+    <subProcess id="payment">
+      <startEvent id="paymentStart"/>
+      <sequenceFlow id="p1" sourceRef="paymentStart" targetRef="charge"/>
+      <userTask id="charge" name="Charge card"/>
+      <sequenceFlow id="p2" sourceRef="charge" targetRef="chargeOk"/>
+      <exclusiveGateway id="chargeOk" default="p4"/>
+      <sequenceFlow id="p3" sourceRef="chargeOk" targetRef="failed"><conditionExpression xsi:type="tFormalExpression">${!charged}</conditionExpression></sequenceFlow>
+      <sequenceFlow id="p4" sourceRef="chargeOk" targetRef="paymentEnd"/>
+      <endEvent id="failed"><errorEventDefinition errorRef="paymentFailed"/></endEvent>
+      <endEvent id="paymentEnd"/>
+    </subProcess>
+    <boundaryEvent id="onPaymentFailed" attachedToRef="payment"><errorEventDefinition errorRef="paymentFailed"/></boundaryEvent>
+    <sequenceFlow id="f7" sourceRef="payment" targetRef="done"/>
+    <sequenceFlow id="f8" sourceRef="onPaymentFailed" targetRef="handleFailure"/>
+    <userTask id="handleFailure" name="Handle failed payment"/>
+    <sequenceFlow id="f9" sourceRef="handleFailure" targetRef="done"/>
+    <endEvent id="done"/>
+  </process>
+</definitions>

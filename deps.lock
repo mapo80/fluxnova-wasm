@@ -1,0 +1,45 @@
+# Maven Central artifacts. Format: group:artifact:version[:classifier] sha256
+# section "engine": jars compiled into the WebAssembly image (the Fluxnova engine and its runtime dependencies).
+[engine]
+org.finos.fluxnova.bpm:fluxnova-engine:3.1.1 9db09fded795b006b6ff8789079059e9fed3c9335a23994f8cc8c84e5cb1c125
+org.finos.fluxnova.bpm.model:fluxnova-bpmn-model:3.1.1 6ae930c9007fc97af5d28803706a37374ee64b4e23d01f8a10f60b52107bddd2
+org.finos.fluxnova.bpm.model:fluxnova-cmmn-model:3.1.1 22b7df7223a74921f6f16243980c24b5635c174ac020c35e2ae3c5bb5616f4ff
+org.finos.fluxnova.bpm.model:fluxnova-dmn-model:3.1.1 35b23e66e4ae7096915df901d47c324cc5c0e42983e603b6a92af99f8fb7f496
+org.finos.fluxnova.bpm.model:fluxnova-xml-model:3.1.1 3e1bc8654d54529a3c427e4542a9cf27e7b099f5406e5398ef554c3417373949
+org.finos.fluxnova.bpm.juel:fluxnova-juel:3.1.1 85c479bb9e3069daf9ff264e6e95ab691eb85a43b2a0b8a944642170f1ad01aa
+org.finos.fluxnova.bpm.dmn:fluxnova-engine-dmn:3.1.1 785b7ca8de0391c12cbd9c70e03cc02a0f48d9b1fc2cfed80934d4ccac52719d
+org.finos.fluxnova.bpm.dmn:fluxnova-engine-feel-api:3.1.1 a16b840ff2d6ee05b189015c420b629ae973f9318961402cf2c60599a40351fb
+org.finos.fluxnova.bpm.dmn:fluxnova-engine-feel-juel:3.1.1 4c6a6106a02819a4ce9e56554eb33b9f89a956fa17f89301ffeafc388fbb782b
+org.finos.fluxnova.bpm.dmn:fluxnova-engine-feel-scala:3.1.1 248b4abe8653520813bb31ca8d355c65f0f14b3ea4e7a0a1b71b6db2b38ecec9
+org.finos.fluxnova.feel:feel-engine:3.0.0:scala-shaded 8dba74933c14e854d7e7cf5472e111a4346a351940bf21ccd079effb265d5deb
+org.finos.fluxnova.commons:fluxnova-commons-logging:3.1.1 c70ecd2a46f2b6bbd430525278da644590531b3a1d8b8e33837ff1b594a358fa
+org.finos.fluxnova.commons:fluxnova-commons-typed-values:3.1.1 024e895e49ab1d8b84883e7c03bbf74f861b88c5cd51f4ec1f6f3f7c21faa9c3
+org.finos.fluxnova.commons:fluxnova-commons-utils:3.1.1 54faa14cc48b6832f666417f42f9d35949ede824bc8376e20059e14d4ca84f40
+org.mybatis:mybatis:3.5.15 5e573887bfc18d877640f1e5074ab6ea43899fb905236f5b953036bef660a68a
+com.h2database:h2:2.3.232 8dae62d22db8982c3dcb3826edb9c727c5d302063a67eef7d63d82de401f07d3
+com.fasterxml.uuid:java-uuid-generator:5.2.0 5724d6a0f27db90d45af884f4520bce581f29eebe21840d07cae22b670bb8ebb
+joda-time:joda-time:2.12.5 10628411ecb40c4634196c544f34681abdeef826f377096357433d1f9a135bc6
+org.slf4j:slf4j-api:1.7.26 6d9e5b86cfd1dd44c676899285b5bb4fa0d371cf583e8164f9c8a0366553242b
+commons-logging:commons-logging:1.3.5 6d7a744e4027649fbb50895df9497d109f98c766a637062fe8d2eabbb3140ba4
+org.jspecify:jspecify:1.0.0 1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab
+
+# section "suite": the published Fluxnova engine test jar and what its test classes need at run time
+# (used by scripts/build-suite.sh to run the Fluxnova test suite on the JVM and inside WebAssembly; never shipped)
+[suite]
+org.finos.fluxnova.bpm:fluxnova-engine:3.1.1:tests 67e2f8bbf729128ff810608544619f2dfe3026a6f9afd2001a818b5656a544af
+org.junit.jupiter:junit-jupiter-api:6.0.3 d655d7e6f0c7ae07f10a2f3bbaaebb6d30e9b26204a068ad9e9b3950aa28792c
+org.junit.jupiter:junit-jupiter-params:6.0.3 cf2947e2302b9f8c8a059259a277881c1cadae8fbc2514c16a925cfeb7beb2e5
+org.junit.platform:junit-platform-commons:6.0.3 39f262d09c3d52719fe0b77f080e90a3695e285d779a41b232e17963ae5da200
+org.opentest4j:opentest4j:1.3.0 48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b
+org.apiguardian:apiguardian-api:1.1.2 b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38
+org.assertj:assertj-core:2.9.1 24049f5e2950ca8ec4f42cae577ff5777afdf681fb68d31897e92dfd90cf40eb
+org.hamcrest:hamcrest:2.2 5e62846a89f05cd78cd9c1a553f340d002458380c320455dd1f8fc5497a8a1c1
+org.apache.commons:commons-lang3:3.8.1 dac807f65b07698ff39b1b07bfef3d87ae3fd46d91bbf8a2bc02b2a831616f68
+commons-io:commons-io:2.17.0 4aa4ca48f3dfd30b78220b7881d8cb93eac4093ec94361b6befa9487998a550b
+org.finos.fluxnova.commons:fluxnova-commons-testing:3.1.1 902b50f4f130eb1843c1c2aaf18120bd38cc843baac7e9da8f69b8c2b2990c9e
+ch.qos.logback:logback-classic:1.2.13 937afb220b91d8a394d78befdbf587c71aeed289d582e2a91e72a7d92172371d
+ch.qos.logback:logback-core:1.2.13 07b1586faf220c05821d0f3ed8e2e417e214c83f40641f76e8a90b134c31ff6b
+
+# section "test": host unit tests on the JVM
+[test]
+org.junit.platform:junit-platform-console-standalone:6.0.3 3ba0d6150af79214a1411f9ea2fbef864eef68b68c89a17f672c0b89bff9d3a2

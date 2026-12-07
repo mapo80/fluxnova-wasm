@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>fluxnova-wasm benchmark</title></head>
+<body>
+<script type="module">
+// Measures in the page: engine ready (worker), first deploy, warm deploy, user-task step, 1000 actions.
+import { createWorkerEngine } from "/dist/index.js";
+const t0 = performance.now();
+const engine = await createWorkerEngine();
+const readyMs = performance.now() - t0;
+const order = await (await fetch("/tests/integration/bpmn/order.bpmn")).text();
+const parallel = await (await fetch("/tests/integration/bpmn/parallel.bpmn")).text();
+let t = performance.now();
+await engine.deploy(order);
+const firstDeployMs = performance.now() - t;
+const deploys = [], steps = [];
+for (let i = 0; i < 10; i++) {
+  t = performance.now(); await engine.deploy(order); deploys.push(performance.now() - t);
+  const s = await engine.startProcess("order");
+  t = performance.now(); await engine.completeTask(s.tasks[0].id, { amount: 1500 }); steps.push(performance.now() - t);
+}
+await engine.deploy(parallel);
+t = performance.now();
+for (let i = 0; i < 250; i++) {
+  const s = await engine.startProcess("parallel");
+  for (const task of s.tasks) await engine.completeTask(task.id);
+  const tasks = await engine.getTasks({ instanceId: s.instanceId });
+  for (const task of tasks) await engine.completeTask(task.id);
+}
+const actions1000Ms = performance.now() - t;
+const med = (a) => a.sort((x, y) => x - y)[a.length >> 1];
+window.__bench = { readyMs, firstDeployMs, deployMs: med(deploys), stepMs: med(steps), actions1000Ms };
+</script>
+</body>
+</html>

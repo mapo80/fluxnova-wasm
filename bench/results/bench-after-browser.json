@@ -1,0 +1,26 @@
+{
+  "environment": {
+    "platform": "darwin-arm64",
+    "repetitions": 3
+  },
+  "browsers": {
+    "chromium": {
+      "readyColdMs": 1309.6000000089407,
+      "readyWarmMs": 1292.199999988079,
+      "firstDeployMs": 83,
+      "deployMs": 11.899999991059303,
+      "stepMs": 4.100000008940697,
+      "actions1000Ms": 2816.5999999940395,
+      "rssMiB": 719.953125
+    },
+    "webkit": {
+      "readyColdMs": 1468,
+      "readyWarmMs": 1611,
+      "firstDeployMs": 78,
+      "deployMs": 14,
+      "stepMs": 10,
+      "actions1000Ms": 4570,
+      "rssMiB": 1146.375
+    }
+  }
+}

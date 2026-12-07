@@ -1,0 +1,2 @@
+# Classes initialized while the image is built (their state is stored in the image heap). See docs/performance.md:
+# initializing the MyBatis configuration at build time was measured and not kept (module 2.4x larger, start-up not faster).

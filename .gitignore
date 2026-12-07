@@ -1,0 +1,9 @@
+# build output and caches (see scripts/lib.sh)
+/dist/
+/build/
+/.cache/
+node_modules/
+*.log
+*.wat
+.DS_Store
+/release/

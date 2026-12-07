@@ -1,0 +1,25 @@
+{
+  "environment": {
+    "backend": "jvm",
+    "node": "v22.23.5",
+    "platform": "darwin-arm64",
+    "repetitions": 3,
+    "history": "full"
+  },
+  "readyMs": 3605.567875,
+  "firstDeployMs": 259.5887080000002,
+  "deployMs": 25.44720799999959,
+  "startMs": 13.05054200000086,
+  "stepMs": 15.15899999999965,
+  "actions5000Ms": 11164.357250000001,
+  "explore200CasesMs": 1578.5964999999997,
+  "rssReadyMiB": 48.828125,
+  "rssAfter1CaseMiB": 49.328125,
+  "rssAfter100ActionsMiB": 49.90625,
+  "rssAfter5000ActionsMiB": 53.921875,
+  "rssAfterResetMiB": 54,
+  "heapAfter1CaseMiB": 4.283988952636719,
+  "heapAfter100ActionsMiB": 4.290321350097656,
+  "heapAfter5000ActionsMiB": 4.419776916503906,
+  "heapAfterResetMiB": 4.387657165527344
+}

@@ -1,0 +1,214 @@
+{
+  "environment": {
+    "machine": "Apple M-series laptop (arm64, 10 cores)",
+    "node": "Node 22.23.5",
+    "browsers": "Chromium 153, WebKit 26.6 (Playwright 1.63, headless)",
+    "repetitions": 3,
+    "jvm": "GraalVM CE 25.6.5.1-dev (HotSpot, JIT), cold process"
+  },
+  "before": {
+    "node": {
+      "environment": {
+        "node": "v22.23.5",
+        "platform": "darwin-arm64",
+        "repetitions": 3
+      },
+      "readyMs": 1706.0786249999999,
+      "firstDeployMs": 122.83995800000002,
+      "deployMs": 11.400458000000071,
+      "startMs": 4.646749999999884,
+      "stepMs": 5.631833000000142,
+      "actions5000Ms": 20337.6485,
+      "explore200CasesMs": 2848.2136659999996,
+      "rssReadyMiB": 524.96875,
+      "rssAfter1CaseMiB": 633.890625,
+      "rssAfter100ActionsMiB": 634.671875,
+      "rssAfter5000ActionsMiB": 702.3125,
+      "rssAfterResetMiB": 785.234375
+    },
+    "chromium": {
+      "readyColdMs": 1377.7999999970198,
+      "readyWarmMs": 1347,
+      "firstDeployMs": 108.39999999850988,
+      "deployMs": 12.199999995529652,
+      "stepMs": 4.600000001490116,
+      "actions1000Ms": 2859.89999999851,
+      "rssMiB": 726.375
+    },
+    "webkit": {
+      "readyColdMs": 1628,
+      "readyWarmMs": 1577,
+      "firstDeployMs": 82,
+      "deployMs": 16,
+      "stepMs": 10,
+      "actions1000Ms": 4563,
+      "rssMiB": 1201.46875
+    },
+    "size": {
+      "raw": 37757011,
+      "gzip": 13040735,
+      "brotli": 9326593
+    },
+    "resetMs": 1399
+  },
+  "after": {
+    "node": {
+      "environment": {
+        "node": "v22.23.5",
+        "platform": "darwin-arm64",
+        "repetitions": 3,
+        "history": "full"
+      },
+      "readyMs": 1593.4684590000002,
+      "firstDeployMs": 73.76575000000003,
+      "deployMs": 9.488833999999997,
+      "startMs": 3.5507920000000013,
+      "stepMs": 4.889707999999928,
+      "actions5000Ms": 15026.889417,
+      "explore200CasesMs": 2454.426707999999,
+      "rssReadyMiB": 522.8125,
+      "rssAfter1CaseMiB": 548.578125,
+      "rssAfter100ActionsMiB": 547.9375,
+      "rssAfter5000ActionsMiB": 594.21875,
+      "rssAfterResetMiB": 594.140625,
+      "heapAfter1CaseMiB": 156.5218048095703,
+      "heapAfter100ActionsMiB": 157.1080780029297,
+      "heapAfter5000ActionsMiB": 182.64898681640625,
+      "heapAfterResetMiB": 155.14971160888672
+    },
+    "chromium": {
+      "readyColdMs": 1309.6000000089407,
+      "readyWarmMs": 1292.199999988079,
+      "firstDeployMs": 83,
+      "deployMs": 11.899999991059303,
+      "stepMs": 4.100000008940697,
+      "actions1000Ms": 2816.5999999940395,
+      "rssMiB": 719.953125
+    },
+    "webkit": {
+      "readyColdMs": 1468,
+      "readyWarmMs": 1611,
+      "firstDeployMs": 78,
+      "deployMs": 14,
+      "stepMs": 10,
+      "actions1000Ms": 4570,
+      "rssMiB": 1146.375
+    },
+    "size": {
+      "raw": 35254391,
+      "gzip": 11595570,
+      "brotli": 8375127
+    },
+    "resetMs": 17
+  },
+  "jvm": {
+    "readyMs": 3605.567875,
+    "firstDeployMs": 259.5887080000002,
+    "deployMs": 25.44720799999959,
+    "startMs": 13.05054200000086,
+    "stepMs": 15.15899999999965,
+    "actions5000Ms": 11164.357250000001,
+    "explore200CasesMs": 1578.5964999999997
+  },
+  "history": {
+    "full": {
+      "environment": {
+        "node": "v22.23.5",
+        "platform": "darwin-arm64",
+        "repetitions": 3,
+        "history": "full"
+      },
+      "readyMs": 1593.4684590000002,
+      "firstDeployMs": 73.76575000000003,
+      "deployMs": 9.488833999999997,
+      "startMs": 3.5507920000000013,
+      "stepMs": 4.889707999999928,
+      "actions5000Ms": 15026.889417,
+      "explore200CasesMs": 2454.426707999999,
+      "rssReadyMiB": 522.8125,
+      "rssAfter1CaseMiB": 548.578125,
+      "rssAfter100ActionsMiB": 547.9375,
+      "rssAfter5000ActionsMiB": 594.21875,
+      "rssAfterResetMiB": 594.140625,
+      "heapAfter1CaseMiB": 156.5218048095703,
+      "heapAfter100ActionsMiB": 157.1080780029297,
+      "heapAfter5000ActionsMiB": 182.64898681640625,
+      "heapAfterResetMiB": 155.14971160888672
+    },
+    "audit": {
+      "environment": {
+        "backend": "wasm",
+        "node": "v22.23.5",
+        "platform": "darwin-arm64",
+        "repetitions": 3,
+        "history": "audit"
+      },
+      "readyMs": 1564.407375,
+      "firstDeployMs": 69.16916600000013,
+      "deployMs": 9.829708999999866,
+      "startMs": 3.469667000000072,
+      "stepMs": 4.6340000000000146,
+      "actions5000Ms": 14924.930000000002,
+      "explore200CasesMs": 2309.490834,
+      "rssReadyMiB": 520.046875,
+      "rssAfter1CaseMiB": 545.640625,
+      "rssAfter100ActionsMiB": 544.921875,
+      "rssAfter5000ActionsMiB": 593.84375,
+      "rssAfterResetMiB": 593.84375,
+      "heapAfter1CaseMiB": 156.51914978027344,
+      "heapAfter100ActionsMiB": 157.10655212402344,
+      "heapAfter5000ActionsMiB": 182.65936279296875,
+      "heapAfterResetMiB": 155.14862823486328
+    },
+    "activity": {
+      "environment": {
+        "backend": "wasm",
+        "node": "v22.23.5",
+        "platform": "darwin-arm64",
+        "repetitions": 3,
+        "history": "activity"
+      },
+      "readyMs": 1588.8916669999999,
+      "firstDeployMs": 69.46458399999983,
+      "deployMs": 9.35266700000011,
+      "startMs": 3.051625000000058,
+      "stepMs": 4.284832999999935,
+      "actions5000Ms": 14571.883165999998,
+      "explore200CasesMs": 2288.8323329999985,
+      "rssReadyMiB": 520.328125,
+      "rssAfter1CaseMiB": 545.578125,
+      "rssAfter100ActionsMiB": 544.921875,
+      "rssAfter5000ActionsMiB": 598.125,
+      "rssAfterResetMiB": 598.15625,
+      "heapAfter1CaseMiB": 156.51470947265625,
+      "heapAfter100ActionsMiB": 157.10164642333984,
+      "heapAfter5000ActionsMiB": 182.7018051147461,
+      "heapAfterResetMiB": 155.20636749267578
+    },
+    "none": {
+      "environment": {
+        "backend": "wasm",
+        "node": "v22.23.5",
+        "platform": "darwin-arm64",
+        "repetitions": 3,
+        "history": "none"
+      },
+      "readyMs": 1589.98675,
+      "firstDeployMs": 68.3972920000001,
+      "deployMs": 9.818499999999858,
+      "startMs": 2.7493329999999787,
+      "stepMs": 4.345041999999921,
+      "actions5000Ms": 11379.166708,
+      "explore200CasesMs": 1825.5898340000003,
+      "rssReadyMiB": 524.734375,
+      "rssAfter1CaseMiB": 549.625,
+      "rssAfter100ActionsMiB": 548.515625,
+      "rssAfter5000ActionsMiB": 572.796875,
+      "rssAfterResetMiB": 572.65625,
+      "heapAfter1CaseMiB": 156.4356689453125,
+      "heapAfter100ActionsMiB": 156.54978942871094,
+      "heapAfter5000ActionsMiB": 155.8946304321289,
+      "heapAfterResetMiB": 155.11334228515625
+    }
+  }
+}

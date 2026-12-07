@@ -1,0 +1,12 @@
+{
+  "reflection": [
+    {"type": "java.sql.SQLException", "fields": [{"name": "next"}]},
+    {"type": "org.h2.mvstore.MVStore$TxCounter", "fields": [{"name": "counter"}]},
+    {"type": "org.h2.mvstore.Page", "fields": [{"name": "pos"}]},
+    {"type": "org.finos.fluxnova.bpm.engine.test.util.ProvidedProcessEngineRule", "fields": [{"name": "cachedProcessEngine"}]}
+  ],
+  "resources": [
+    {"glob": "org/h2/res/**"},
+    {"glob": "suite-classes.txt"}
+  ]
+}

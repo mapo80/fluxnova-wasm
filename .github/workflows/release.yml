@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  FLUXNOVA_WASM_CACHE: ${{ github.workspace }}/.cache
+
+jobs:
+  release:
+    name: Build, test and publish the release package
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Restore toolchain and download cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .cache/downloads
+            .cache/graalvm-webimage-*
+            .cache/binaryen-*
+          key: toolchain-${{ runner.os }}-${{ hashFiles('versions.env', 'deps.lock') }}
+          restore-keys: toolchain-${{ runner.os }}-
+      - name: Check that the tag matches the project version
+        run: |
+          source versions.env
+          test "${GITHUB_REF_NAME}" = "v${PROJECT_VERSION}" || { echo "tag ${GITHUB_REF_NAME} != v${PROJECT_VERSION}"; exit 1; }
+      - name: Build
+        run: |
+          echo "JAVA_HOME=$(scripts/build-graalvm.sh)" >> "$GITHUB_ENV"
+          scripts/build.sh
+      - name: Test
+        run: |
+          scripts/test-unit.sh
+          npm ci --prefix tests
+          (cd tests && npx playwright install --with-deps chromium webkit firefox)
+          node --test tests/integration/wasm.test.mjs tests/integration/parity.test.mjs
+          node tests/integration/write-jvm-trace.mjs build/jvm-trace.json
+          node tests/browser/run.mjs --browsers chromium,webkit,firefox --jvm-trace build/jvm-trace.json --require
+      - name: Create the release archives
+        run: scripts/release-archives.sh
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" release/* \
+            --title "fluxnova-wasm ${GITHUB_REF_NAME}" \
+            --notes-file release/RELEASE-NOTES.md \
+            --verify-tag

@@ -1,0 +1,19 @@
+{
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "darwin-arm64",
+    "repetitions": 3
+  },
+  "readyMs": 1706.0786249999999,
+  "firstDeployMs": 122.83995800000002,
+  "deployMs": 11.400458000000071,
+  "startMs": 4.646749999999884,
+  "stepMs": 5.631833000000142,
+  "actions5000Ms": 20337.6485,
+  "explore200CasesMs": 2848.2136659999996,
+  "rssReadyMiB": 524.96875,
+  "rssAfter1CaseMiB": 633.890625,
+  "rssAfter100ActionsMiB": 634.671875,
+  "rssAfter5000ActionsMiB": 702.3125,
+  "rssAfterResetMiB": 785.234375
+}

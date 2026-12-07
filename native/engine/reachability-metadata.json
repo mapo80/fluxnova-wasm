@@ -1,0 +1,5682 @@
+{
+  "reflection": [
+    {
+      "type": "com.ibm.icu.text.Collator"
+    },
+    {
+      "type": "com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.org.apache.xerces.internal.impl.dv.xs.ExtendedSchemaDVFactoryImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.org.apache.xerces.internal.impl.dv.xs.SchemaDVFactoryImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.org.apache.xerces.internal.jaxp.SAXParserFactoryImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.sun.org.apache.xerces.internal.jaxp.datatype.DatatypeFactoryImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "java.beans.PropertyVetoException"
+    },
+    {
+      "type": "java.io.Serializable"
+    },
+    {
+      "type": "java.lang.Boolean",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "getBoolean",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Class",
+      "methods": [
+        {
+          "name": "isRecord",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Cloneable"
+    },
+    {
+      "type": "java.lang.Comparable"
+    },
+    {
+      "type": "java.lang.Iterable"
+    },
+    {
+      "type": "java.lang.Long"
+    },
+    {
+      "type": "java.lang.Number"
+    },
+    {
+      "type": "java.lang.Object"
+    },
+    {
+      "type": "java.lang.ObjectBeanInfo"
+    },
+    {
+      "type": "java.lang.ObjectCustomizer"
+    },
+    {
+      "type": "java.lang.String"
+    },
+    {
+      "type": "java.lang.System"
+    },
+    {
+      "type": "java.lang.constant.Constable"
+    },
+    {
+      "type": "java.lang.constant.ConstantDesc"
+    },
+    {
+      "type": "java.lang.invoke.VarHandle",
+      "methods": [
+        {
+          "name": "releaseFence",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "java.lang.reflect.AccessibleObject"
+    },
+    {
+      "type": "java.sql.Connection",
+      "methods": [
+        {
+          "name": "commit",
+          "parameterTypes": []
+        },
+        {
+          "name": "createStatement",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAutoCommit",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMetaData",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTransactionIsolation",
+          "parameterTypes": []
+        },
+        {
+          "name": "prepareStatement",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setAutoCommit",
+          "parameterTypes": [
+            "boolean"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "java.sql.SQLException",
+      "fields": [
+        {
+          "name": "next"
+        }
+      ]
+    },
+    {
+      "type": "java.util.AbstractCollection"
+    },
+    {
+      "type": "java.util.AbstractSet"
+    },
+    {
+      "type": "java.util.ArrayList",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "java.util.Collection"
+    },
+    {
+      "type": "java.util.HashSet",
+      "methods": [
+        {
+          "name": "isEmpty",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "java.util.Map"
+    },
+    {
+      "type": "java.util.Map$Entry"
+    },
+    {
+      "type": "java.util.Map$Entry[]"
+    },
+    {
+      "type": "java.util.MapBeanInfo"
+    },
+    {
+      "type": "java.util.MapCustomizer"
+    },
+    {
+      "type": "java.util.Set"
+    },
+    {
+      "type": "org.apache.ibatis.javassist.ClassPool"
+    },
+    {
+      "type": "org.apache.ibatis.javassist.util.proxy.ProxyFactory"
+    },
+    {
+      "type": "org.apache.ibatis.logging.slf4j.Slf4jImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ibatis.ognl.OgnlRuntime$ClassPropertyMethodCache"
+    },
+    {
+      "type": "org.apache.ibatis.reflection.SystemMetaObject$NullObject"
+    },
+    {
+      "type": "org.apache.ibatis.scripting.defaults.RawLanguageDriver",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ibatis.scripting.xmltags.XMLLanguageDriver",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.ibatis.session.Configuration",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.application.impl.ProcessApplicationLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.container.impl.ContainerIntegrationLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.dmn.engine.DmnDecision"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.dmn.engine.DmnDecisionRequirementsGraph"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.dmn.engine.impl.DmnDecisionImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.dmn.engine.impl.DmnDecisionRequirementsGraphImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.dmn.engine.impl.DmnEngineLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.dmn.engine.impl.hitpolicy.DmnHitPolicyLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.dmn.engine.impl.transform.DmnTransformLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.dmn.feel.impl.scala.ScalaFeelLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.authorization.Authorization"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.batch.Batch"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.batch.BatchStatistics"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.batch.history.HistoricBatch"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.configuration.Configuration"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.delegate.BaseDelegateExecution"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.delegate.DelegateTask"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.delegate.VariableScope"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.externaltask.ExternalTask"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.externaltask.ExternalTaskQuery"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.filter.Filter"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.CleanableHistoricBatchReportResult"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.CleanableHistoricCaseInstanceReportResult"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.CleanableHistoricDecisionInstanceReportResult"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.CleanableHistoricProcessInstanceReportResult"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.DurationReportResult"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricActivityInstance"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricActivityInstanceQuery"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricActivityStatistics"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricCaseActivityInstance"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricCaseActivityStatistics"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricCaseActivityStatisticsQuery"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricCaseInstance"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricDecisionInputInstance"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricDecisionInstance"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricDecisionInstanceStatistics"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricDecisionOutputInstance"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricExternalTaskLog",
+      "methods": [
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRemovalTime",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricIdentityLinkLog"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricIncident"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricJobLog",
+      "methods": [
+        {
+          "name": "getActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBatchId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDeploymentId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFailedActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getHostname",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getJobDefinitionConfiguration",
+          "parameterTypes": []
+        },
+        {
+          "name": "getJobDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getJobDefinitionType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getJobDueDate",
+          "parameterTypes": []
+        },
+        {
+          "name": "getJobExceptionMessage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getJobId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getJobPriority",
+          "parameterTypes": []
+        },
+        {
+          "name": "getJobRetries",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRemovalTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRootProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTimestamp",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricProcessInstance"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricProcessInstanceQuery"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricTaskInstance"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricTaskInstanceReportResult"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricVariableInstance"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricVariableInstanceQuery"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.HistoricVariableUpdate"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.ReportResult"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.history.UserOperationLogEntry"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.identity.Group"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.identity.Tenant"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.identity.User"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.AbstractQuery"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.AbstractQueryBeanInfo"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.AbstractQueryCustomizer"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.AbstractVariableQueryImpl",
+      "methods": [
+        {
+          "name": "getQueryVariableValues",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.AbstractVariableQueryImplBeanInfo"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.AbstractVariableQueryImplCustomizer"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.ActivityStatisticsQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.AuthorizationQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.CleanableHistoricBatchReportImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.CleanableHistoricCaseInstanceReportImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.CleanableHistoricDecisionInstanceReportImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.CleanableHistoricProcessInstanceReportImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.DeploymentQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.DeploymentStatisticsQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.EventSubscriptionQueryImpl",
+      "fields": [
+        {
+          "name": "isTenantIdSet"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEventName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEventSubscriptionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEventType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.EventSubscriptionQueryValue",
+      "methods": [
+        {
+          "name": "getEventName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEventType",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.ExecutionQueryImpl",
+      "fields": [
+        {
+          "name": "isTenantIdSet"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBusinessKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEventSubscriptions",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentMessage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentMessageLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuspensionState",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.ExternalTaskQueryImpl",
+      "fields": [
+        {
+          "name": "activityIdIn"
+        },
+        {
+          "name": "externalTaskIds"
+        },
+        {
+          "name": "priorityHigherThanOrEquals"
+        },
+        {
+          "name": "priorityLowerThanOrEquals"
+        },
+        {
+          "name": "processInstanceIdIn"
+        },
+        {
+          "name": "tenantIds"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExternalTaskId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLockExpirationAfter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLockExpirationBefore",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLocked",
+          "parameterTypes": []
+        },
+        {
+          "name": "getNotLocked",
+          "parameterTypes": []
+        },
+        {
+          "name": "getNow",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKeys",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionNameLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRetriesLeft",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuspensionState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTopicName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVariables",
+          "parameterTypes": []
+        },
+        {
+          "name": "getWorkerId",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.GroupQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricActivityInstanceQueryImpl",
+      "fields": [
+        {
+          "name": "activityNameLike"
+        },
+        {
+          "name": "isTenantIdSet"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityInstanceState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAssignee",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFinishedAfter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFinishedBefore",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStartedAfter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStartedBefore",
+          "parameterTypes": []
+        },
+        {
+          "name": "isFinished",
+          "parameterTypes": []
+        },
+        {
+          "name": "isUnfinished",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricActivityStatisticsQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricCaseActivityInstanceQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricCaseActivityStatisticsQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricCaseInstanceQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricDecisionInstanceQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricDecisionInstanceStatisticsQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricDetailQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricExternalTaskLogQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricIdentityLinkLogQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricIncidentQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricJobLogQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricProcessInstanceQueryImpl",
+      "methods": [
+        {
+          "name": "getActiveActivityIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBusinessKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBusinessKeyIn",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBusinessKeyLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutedActivityAfter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutedActivityBefore",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutedActivityIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutedJobAfter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutedJobBefore",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFinishDateBy",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFinishDateOn",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFinishedAfter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFinishedBefore",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentMessage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentMessageLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentStatus",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIsTenantIdSet",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKeys",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionNameLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceIdNotIn",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessKeyNotIn",
+          "parameterTypes": []
+        },
+        {
+          "name": "getQueries",
+          "parameterTypes": []
+        },
+        {
+          "name": "getQueryVariableNameToValuesMap",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRootProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStartDateBy",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStartDateOn",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStartedAfter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStartedBefore",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStartedBy",
+          "parameterTypes": []
+        },
+        {
+          "name": "getState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSubCaseInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSubProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuperCaseInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuperProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "isFinished",
+          "parameterTypes": []
+        },
+        {
+          "name": "isRootProcessInstances",
+          "parameterTypes": []
+        },
+        {
+          "name": "isUnfinished",
+          "parameterTypes": []
+        },
+        {
+          "name": "isWithIncidents",
+          "parameterTypes": []
+        },
+        {
+          "name": "isWithJobsRetrying",
+          "parameterTypes": []
+        },
+        {
+          "name": "isWithRootIncidents",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricProcessInstanceQueryImplBeanInfo"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricProcessInstanceQueryImplCustomizer"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricProcessInstanceReportImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricTaskInstanceQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricTaskInstanceReportImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.HistoricVariableInstanceQueryImpl",
+      "fields": [
+        {
+          "name": "includeDeleted"
+        },
+        {
+          "name": "isTenantIdSet"
+        },
+        {
+          "name": "variableId"
+        },
+        {
+          "name": "variableTypes"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getActivityInstanceIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBusinessKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBusinessKeyLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseActivityIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseExecutionIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCreatedAfter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getQueryVariableValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaskIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVariableIdAfter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVariableName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVariableNameIn",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVariableNameLike",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.IncidentQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.JobDefinitionQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.JobQueryImpl",
+      "fields": [
+        {
+          "name": "activityId"
+        },
+        {
+          "name": "createdAfter"
+        },
+        {
+          "name": "createdBefore"
+        },
+        {
+          "name": "duedateHigherThan"
+        },
+        {
+          "name": "duedateHigherThanOrEqual"
+        },
+        {
+          "name": "duedateLowerThan"
+        },
+        {
+          "name": "duedateLowerThanOrEqual"
+        },
+        {
+          "name": "failedActivityId"
+        },
+        {
+          "name": "id"
+        },
+        {
+          "name": "isTenantIdSet"
+        },
+        {
+          "name": "jobDefinitionId"
+        },
+        {
+          "name": "noRetriesLeft"
+        },
+        {
+          "name": "onlyMessages"
+        },
+        {
+          "name": "onlyTimers"
+        },
+        {
+          "name": "priorityHigherThanOrEqual"
+        },
+        {
+          "name": "priorityLowerThanOrEqual"
+        },
+        {
+          "name": "processDefinitionId"
+        },
+        {
+          "name": "processDefinitionKey"
+        },
+        {
+          "name": "suspensionState"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getAcquired",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBatchId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExceptionMessage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutable",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getInBatch",
+          "parameterTypes": []
+        },
+        {
+          "name": "getNow",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRetriesLeft",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRootProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "isWithException",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.ProcessDefinitionQueryImpl",
+      "fields": [
+        {
+          "name": "authorizationUserId"
+        },
+        {
+          "name": "eventSubscriptionType"
+        },
+        {
+          "name": "isNotStartableInTasklist"
+        },
+        {
+          "name": "isStartableInTasklist"
+        },
+        {
+          "name": "isTenantIdSet"
+        },
+        {
+          "name": "isVersionTagSet"
+        },
+        {
+          "name": "keys"
+        },
+        {
+          "name": "versionTagLike"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getCategory",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCategoryLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDeployedAfter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDeployedAt",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDeploymentId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentMessage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentMessageLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getKeyLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getNameLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getResourceName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getResourceNameLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuspensionState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVersion",
+          "parameterTypes": []
+        },
+        {
+          "name": "isLatest",
+          "parameterTypes": []
+        },
+        {
+          "name": "isShouldJoinDeploymentTable",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.ProcessDefinitionStatisticsQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.ProcessEngineLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.ProcessInstanceQueryImpl",
+      "methods": [
+        {
+          "name": "getActivityIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBusinessKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBusinessKeyLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDeploymentId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentMessage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentMessageLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getIncidentType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKeyNotIn",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKeys",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getQueries",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRootProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSubCaseInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSubProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuperCaseInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuperProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuspensionState",
+          "parameterTypes": []
+        },
+        {
+          "name": "isLeafProcessInstances",
+          "parameterTypes": []
+        },
+        {
+          "name": "isOrQueryActive",
+          "parameterTypes": []
+        },
+        {
+          "name": "isProcessDefinitionWithoutTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "isRootProcessInstances",
+          "parameterTypes": []
+        },
+        {
+          "name": "isTenantIdSet",
+          "parameterTypes": []
+        },
+        {
+          "name": "isWithIncident",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.QueryOrderingProperty",
+      "methods": [
+        {
+          "name": "getRelation",
+          "parameterTypes": []
+        },
+        {
+          "name": "isContainedProperty",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.SchemaLogQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.TablePageMap"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.TablePageQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.TaskQueryImpl",
+      "methods": [
+        {
+          "name": "getActivityInstanceIdIn",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAssignee",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAssigneeIn",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAssigneeLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAssigneeNotIn",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCandidateGroupLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCandidateGroups",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCandidateUser",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseDefinitionName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseDefinitionNameLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseInstanceBusinessKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseInstanceBusinessKeyLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCreateTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCreateTimeAfter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCreateTimeBefore",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDelegationState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDescription",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDescriptionLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDueAfter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDueBefore",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDueDate",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFollowUpAfter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFollowUpBefore",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFollowUpDate",
+          "parameterTypes": []
+        },
+        {
+          "name": "getInvolvedUser",
+          "parameterTypes": []
+        },
+        {
+          "name": "getKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getKeyLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxPriority",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMinPriority",
+          "parameterTypes": []
+        },
+        {
+          "name": "getName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getNameLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getNameNotEqual",
+          "parameterTypes": []
+        },
+        {
+          "name": "getNameNotLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getOwner",
+          "parameterTypes": []
+        },
+        {
+          "name": "getParentTaskId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPriority",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKeys",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionNameLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceBusinessKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceBusinessKeyLike",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceBusinessKeys",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceIdIn",
+          "parameterTypes": []
+        },
+        {
+          "name": "getQueries",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuspensionState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaskDefinitionKeyNotIn",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaskDefinitionKeys",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaskId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaskIdIn",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantIds",
+          "parameterTypes": []
+        },
+        {
+          "name": "getUpdatedAfter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVariables",
+          "parameterTypes": []
+        },
+        {
+          "name": "isAssigned",
+          "parameterTypes": []
+        },
+        {
+          "name": "isExcludeSubtasks",
+          "parameterTypes": []
+        },
+        {
+          "name": "isNoDelegationState",
+          "parameterTypes": []
+        },
+        {
+          "name": "isOrQueryActive",
+          "parameterTypes": []
+        },
+        {
+          "name": "isTaskNameCaseInsensitive",
+          "parameterTypes": []
+        },
+        {
+          "name": "isUnassigned",
+          "parameterTypes": []
+        },
+        {
+          "name": "isWithCandidateGroups",
+          "parameterTypes": []
+        },
+        {
+          "name": "isWithCandidateUsers",
+          "parameterTypes": []
+        },
+        {
+          "name": "isWithoutCandidateGroups",
+          "parameterTypes": []
+        },
+        {
+          "name": "isWithoutCandidateUsers",
+          "parameterTypes": []
+        },
+        {
+          "name": "isWithoutDueDate",
+          "parameterTypes": []
+        },
+        {
+          "name": "isWithoutTenantId",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.TaskReportImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.TenantQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.UserOperationLogQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.UserQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.VariableInstanceQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.batch.BatchEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.batch.BatchQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.batch.BatchStatisticsEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.batch.BatchStatisticsQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.batch.history.HistoricBatchEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.batch.history.HistoricBatchQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.bpmn.behavior.BpmnBehaviorLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.bpmn.parser.BpmnParseLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cfg.ConfigurationLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cfg.TransactionLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmd.CommandLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.behavior.CmmnBehaviorLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.entity.repository.CaseDefinitionEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.entity.repository.CaseDefinitionManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.entity.repository.CaseDefinitionQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.entity.runtime.CaseExecutionEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.entity.runtime.CaseExecutionQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.entity.runtime.CaseInstanceQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.entity.runtime.CaseSentryPartEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.entity.runtime.CaseSentryPartQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.execution.CmmnCaseInstance"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.execution.CmmnExecution"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.execution.CmmnSentryPart"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.model.CmmnActivity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.model.CmmnCaseDefinition"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.operation.CmmnOperationLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.cmmn.transformer.CmmnTransformerLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.core.CoreLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.core.instance.CoreExecution",
+      "methods": [
+        {
+          "name": "getBusinessKeyWithoutCascade",
+          "parameterTypes": []
+        },
+        {
+          "name": "setBusinessKey",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.core.model.CoreActivity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.core.model.CoreModelElement"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.core.variable.CoreVariableInstance"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.core.variable.event.VariableEventDispatcher"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.core.variable.scope.AbstractVariableScope"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.core.variable.scope.VariableStore$VariablesProvider"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.db.AuthorizationCheck",
+      "methods": [
+        {
+          "name": "getShouldPerformAuthorizatioCheck",
+          "parameterTypes": []
+        },
+        {
+          "name": "isUseLeftJoin",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.db.DbEntity",
+      "methods": [
+        {
+          "name": "setId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.db.DbEntityLifecycleAware"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.db.EnginePersistenceLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.db.HasDbReferences"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.db.HasDbRevision",
+      "methods": [
+        {
+          "name": "getRevision",
+          "parameterTypes": []
+        },
+        {
+          "name": "setRevision",
+          "parameterTypes": [
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.db.HistoricEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.db.ListQueryParameterObject",
+      "methods": [
+        {
+          "name": "getAuthCheck",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFirstResult",
+          "parameterTypes": []
+        },
+        {
+          "name": "getMaxResults",
+          "parameterTypes": []
+        },
+        {
+          "name": "getOrderingProperties",
+          "parameterTypes": []
+        },
+        {
+          "name": "getParameter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantCheck",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.db.ListQueryParameterObjectBeanInfo"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.db.ListQueryParameterObjectCustomizer"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.db.TenantCheck",
+      "methods": [
+        {
+          "name": "getIsTenantCheckEnabled",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.db.sql.MybatisJoinHelper",
+      "methods": [
+        {
+          "name": "orderBy",
+          "parameterTypes": [
+            "org.finos.fluxnova.bpm.engine.impl.QueryOrderingProperty",
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.digest.SecurityLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.dmn.DecisionLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.dmn.entity.repository.DecisionDefinitionEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.dmn.entity.repository.DecisionDefinitionManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.dmn.entity.repository.DecisionDefinitionQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.dmn.entity.repository.DecisionRequirementsDefinitionEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.dmn.entity.repository.DecisionRequirementsDefinitionManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.dmn.entity.repository.DecisionRequirementsDefinitionQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.el.CommandContextFunctions"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.el.DateTimeFunctions"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.externaltask.ExternalTaskLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.filter.FilterQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.form.entity.FluxnovaFormDefinitionManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricActivityInstanceEventEntity",
+      "methods": [
+        {
+          "name": "getActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityInstanceState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCalledCaseInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCalledProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getParentActivityInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRootProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaskAssignee",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaskId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "setActivityId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setActivityInstanceState",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setActivityName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setActivityType",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setCalledProcessInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setParentActivityInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRootProcessInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setTaskId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricCaseActivityInstanceEventEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricCaseInstanceEventEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricDecisionInputInstanceEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricDecisionInstanceEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricDecisionInstanceManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricDecisionOutputInstanceEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricDetailEventEntity",
+      "methods": [
+        {
+          "name": "getActivityInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRootProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaskId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTimestamp",
+          "parameterTypes": []
+        },
+        {
+          "name": "getUserOperationId",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricExternalTaskLogEntity",
+      "methods": [
+        {
+          "name": "getActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getErrorDetailsByteArrayId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getErrorMessage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExternalTaskId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPriority",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRetries",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRootProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTimestamp",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTopicName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getWorkerId",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricFormPropertyEventEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricIdentityLinkLogEventEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricIncidentEventEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricJobLogEvent",
+      "methods": [
+        {
+          "name": "getExceptionByteArrayId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getState",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricProcessInstanceEventEntity",
+      "methods": [
+        {
+          "name": "getBusinessKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDeleteReason",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEndActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRestartedProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStartActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStartUserId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuperCaseInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuperProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "setBusinessKey",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setDeleteReason",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setEndActivityId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setStartActivityId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setState",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricScopeInstanceEvent",
+      "methods": [
+        {
+          "name": "getDurationInMillis",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEndTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getStartTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "setDurationInMillis",
+          "parameterTypes": [
+            "java.lang.Long"
+          ]
+        },
+        {
+          "name": "setEndTime",
+          "parameterTypes": [
+            "java.util.Date"
+          ]
+        },
+        {
+          "name": "setStartTime",
+          "parameterTypes": [
+            "java.util.Date"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricTaskInstanceEventEntity",
+      "methods": [
+        {
+          "name": "getActivityInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAssignee",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDeleteReason",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDescription",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDueDate",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFollowUpDate",
+          "parameterTypes": []
+        },
+        {
+          "name": "getName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getOwner",
+          "parameterTypes": []
+        },
+        {
+          "name": "getParentTaskId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPriority",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRootProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaskDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaskState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoricVariableUpdateEventEntity",
+      "methods": [
+        {
+          "name": "getByteArrayId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDoubleValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLongValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRevision",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSerializerName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTextValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTextValue2",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVariableInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVariableName",
+          "parameterTypes": []
+        },
+        {
+          "name": "isInitial",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.HistoryEvent",
+      "methods": [
+        {
+          "name": "getCaseDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEventType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRemovalTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRootProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSequenceCounter",
+          "parameterTypes": []
+        },
+        {
+          "name": "setExecutionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionKey",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionVersion",
+          "parameterTypes": [
+            "java.lang.Integer"
+          ]
+        },
+        {
+          "name": "setProcessInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRemovalTime",
+          "parameterTypes": [
+            "java.util.Date"
+          ]
+        },
+        {
+          "name": "setRootProcessInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setSequenceCounter",
+          "parameterTypes": [
+            "long"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.history.event.UserOperationLogEntryEventEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.identity.Account"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.identity.IndentityLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.incident.IncidentLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.interceptor.Command"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.interceptor.CommandContextListener"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.interceptor.ContextLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.jobexecutor.JobExecutorLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.metrics.MetricsLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.metrics.MetricsQueryImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.migration.MigrationLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.AcquirableJobEntity",
+      "methods": [
+        {
+          "name": "getLockExpirationTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLockOwner",
+          "parameterTypes": []
+        },
+        {
+          "name": "isExclusive",
+          "parameterTypes": []
+        },
+        {
+          "name": "setDuedate",
+          "parameterTypes": [
+            "java.util.Date"
+          ]
+        },
+        {
+          "name": "setExclusive",
+          "parameterTypes": [
+            "boolean"
+          ]
+        },
+        {
+          "name": "setProcessInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRootProcessInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.ActivityStatisticsImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.AttachmentEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.AttachmentManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.AuthorizationEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.AuthorizationManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.ByteArrayEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.ByteArrayManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.CamundaFormDefinitionEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.CleanableHistoricBatchesReportResultEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.CleanableHistoricCaseInstanceReportResultEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.CleanableHistoricDecisionInstanceReportResultEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.CleanableHistoricProcessInstanceReportResultEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.CommentEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.CommentManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.Commons"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.ConfigurationEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.DecisionInstanceStatisticsImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.DeploymentEntity",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDeploymentTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSource",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "setDeploymentTime",
+          "parameterTypes": [
+            "java.util.Date"
+          ]
+        },
+        {
+          "name": "setId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.DeploymentManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.DeploymentStatisticsEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.DurationReportResultEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.EventSubscriptionEntity",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getConfiguration",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCreated",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEventName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getEventType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRevision",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "setActivityId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setCreated",
+          "parameterTypes": [
+            "java.util.Date"
+          ]
+        },
+        {
+          "name": "setEventName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setEventType",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setExecutionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRevision",
+          "parameterTypes": [
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.EventSubscriptionManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.EverLivingJobEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.ExecutionEntity",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCachedEntityState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getParentId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRevision",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRevisionNext",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRootProcessInstanceIdRaw",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuperCaseExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuperExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuspensionState",
+          "parameterTypes": []
+        },
+        {
+          "name": "setActivityId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setCachedEntityState",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setParentId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionKey",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRevision",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setRootProcessInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setSuperExecutionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setSuspensionState",
+          "parameterTypes": [
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.ExecutionManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.ExternalTaskEntity",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCreateTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getErrorDetailsByteArrayId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getErrorMessage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLastFailureLogId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLockExpirationTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPriority",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRetries",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRevision",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRevisionNext",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuspensionState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTopicName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getWorkerId",
+          "parameterTypes": []
+        },
+        {
+          "name": "setActivityId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setActivityInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setBusinessKey",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setCreateTime",
+          "parameterTypes": [
+            "java.util.Date"
+          ]
+        },
+        {
+          "name": "setExecutionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setLockExpirationTime",
+          "parameterTypes": [
+            "java.util.Date"
+          ]
+        },
+        {
+          "name": "setPriority",
+          "parameterTypes": [
+            "long"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionKey",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRevision",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setSuspensionState",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setTopicName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setWorkerId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.ExternalTaskManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.FilterEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.GroupEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricActivityInstanceEntity",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricActivityInstanceManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricActivityStatisticsImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricCaseActivityInstanceEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricCaseActivityStatisticsImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricCaseInstanceEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricDetailEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricDetailManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricDetailVariableInstanceUpdateEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricExternalTaskLogManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricFormPropertyEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricIdentityLinkLogEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricIdentityLinkLogManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricIncidentEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricIncidentManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricJobLogEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricJobLogEventEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricJobLogManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricProcessInstanceEntity",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricProcessInstanceManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricTaskInstanceEntity",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricTaskInstanceManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricVariableInstanceEntity",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getByteArrayId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCreateTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDoubleValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLongValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRemovalTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRevision",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRootProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSerializerName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaskId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTextValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTextValue2",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVariableName",
+          "parameterTypes": []
+        },
+        {
+          "name": "isRestricted",
+          "parameterTypes": []
+        },
+        {
+          "name": "setActivityInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setBusinessKey",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setCreateTime",
+          "parameterTypes": [
+            "java.util.Date"
+          ]
+        },
+        {
+          "name": "setExecutionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setLongValue",
+          "parameterTypes": [
+            "java.lang.Long"
+          ]
+        },
+        {
+          "name": "setName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionKey",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRemovalTime",
+          "parameterTypes": [
+            "java.util.Date"
+          ]
+        },
+        {
+          "name": "setRestricted",
+          "parameterTypes": [
+            "boolean"
+          ]
+        },
+        {
+          "name": "setRevision",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setRootProcessInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setSerializerName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setState",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setTextValue",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.HistoricVariableInstanceManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.IdentityInfoEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.IdentityLinkEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.IdentityLinkManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.IncidentEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.IncidentManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.IncidentStatisticsEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.JobDefinitionEntity",
+      "fields": [
+        {
+          "name": "jobPriority"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "getActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDeploymentId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getJobConfiguration",
+          "parameterTypes": []
+        },
+        {
+          "name": "getJobType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuspensionState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "setActivityId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setJobConfiguration",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setJobType",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionKey",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRevision",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setSuspensionState",
+          "parameterTypes": [
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.JobDefinitionManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.JobEntity",
+      "methods": [
+        {
+          "name": "getBatchId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCreateTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDeploymentId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExceptionByteArrayId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExceptionMessage",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFailedActivityId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getJobDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getJobHandlerConfigurationRaw",
+          "parameterTypes": []
+        },
+        {
+          "name": "getJobHandlerType",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPriority",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRetries",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSequenceCounter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuspensionState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "setCreateTime",
+          "parameterTypes": [
+            "java.util.Date"
+          ]
+        },
+        {
+          "name": "setDeploymentId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setExecutionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setJobDefinitionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setJobHandlerConfigurationRaw",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setJobHandlerType",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setPriority",
+          "parameterTypes": [
+            "long"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionKey",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRetriesFromPersistence",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setSequenceCounter",
+          "parameterTypes": [
+            "long"
+          ]
+        },
+        {
+          "name": "setSuspensionState",
+          "parameterTypes": [
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.JobManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.MembershipRelation"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.MessageEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.MeterLogEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.MetricIntervalEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.Nameable"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.ProcessDefinitionEntity",
+      "fields": [
+        {
+          "name": "isStartableInTasklist"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCategory",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDeploymentId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDiagramResourceName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getHasStartFormKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getHistoryTimeToLive",
+          "parameterTypes": []
+        },
+        {
+          "name": "getKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getResourceName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuspensionState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVersion",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVersionTag",
+          "parameterTypes": []
+        },
+        {
+          "name": "setCategory",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setDeploymentId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setHasStartFormKey",
+          "parameterTypes": [
+            "boolean"
+          ]
+        },
+        {
+          "name": "setHistoryTimeToLive",
+          "parameterTypes": [
+            "java.lang.Integer"
+          ]
+        },
+        {
+          "name": "setId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setKey",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setResourceName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRevision",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setSuspensionState",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setVersion",
+          "parameterTypes": [
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.ProcessDefinitionManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.ProcessDefinitionStatisticsEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.PropertyEntity",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "getName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRevision",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRevisionNext",
+          "parameterTypes": []
+        },
+        {
+          "name": "getValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "setName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRevision",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setValue",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.PropertyManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.ReportResultEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.ResourceEntity",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBytes",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCreateTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDeploymentId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getType",
+          "parameterTypes": []
+        },
+        {
+          "name": "isGenerated",
+          "parameterTypes": []
+        },
+        {
+          "name": "setBytes",
+          "parameterTypes": [
+            "byte[]"
+          ]
+        },
+        {
+          "name": "setCreateTime",
+          "parameterTypes": [
+            "java.util.Date"
+          ]
+        },
+        {
+          "name": "setDeploymentId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setGenerated",
+          "parameterTypes": [
+            "boolean"
+          ]
+        },
+        {
+          "name": "setId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setType",
+          "parameterTypes": [
+            "java.lang.Integer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.ResourceManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.SchemaLogEntryEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.SuspensionState"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.SuspensionState$SuspensionStateImpl",
+      "methods": [
+        {
+          "name": "getStateCode",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.TableDataManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.TaskCountByCandidateGroupResultEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.TaskEntity",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "getAssignee",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCreateTime",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDelegationStateString",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDescription",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDueDate",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getFollowUpDate",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLastUpdated",
+          "parameterTypes": []
+        },
+        {
+          "name": "getName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getOwner",
+          "parameterTypes": []
+        },
+        {
+          "name": "getParentTaskId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getPriority",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRevision",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSuspensionState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaskDefinitionKey",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaskState",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "setCreateTime",
+          "parameterTypes": [
+            "java.util.Date"
+          ]
+        },
+        {
+          "name": "setExecutionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setNameWithoutCascade",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setPriorityWithoutCascade",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRevision",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setSuspensionState",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setTaskDefinitionKeyWithoutCascade",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setTaskState",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.TaskManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.TaskMeterLogEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.TaskReportResultEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.TenantEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.TenantManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.TenantMembershipEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.TimerEntity",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRepeat",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRepeatOffset",
+          "parameterTypes": []
+        },
+        {
+          "name": "setRepeatOffset",
+          "parameterTypes": [
+            "long"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.UserEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.UserOperationLogManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.VariableInstanceEntity",
+      "fields": [
+        {
+          "name": "isConcurrentLocal"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        },
+        {
+          "name": "getBatchId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getByteArrayValueId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getCaseInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getDoubleValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "getExecutionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getLongValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "getName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessDefinitionId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRevision",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSequenceCounter",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSerializerName",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTaskId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTextValue",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTextValue2",
+          "parameterTypes": []
+        },
+        {
+          "name": "getVariableScopeId",
+          "parameterTypes": []
+        },
+        {
+          "name": "isRestricted",
+          "parameterTypes": []
+        },
+        {
+          "name": "setActivityInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setExecutionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setLongValue",
+          "parameterTypes": [
+            "java.lang.Long"
+          ]
+        },
+        {
+          "name": "setName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessDefinitionId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setProcessInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRestricted",
+          "parameterTypes": [
+            "boolean"
+          ]
+        },
+        {
+          "name": "setRevision",
+          "parameterTypes": [
+            "int"
+          ]
+        },
+        {
+          "name": "setSequenceCounter",
+          "parameterTypes": [
+            "long"
+          ]
+        },
+        {
+          "name": "setSerializerName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setTextValue",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.VariableInstanceManager",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.optimize.OptimizeHistoricIdentityLinkLogEntity"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.persistence.entity.util.TypedValueUpdateListener"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.plugin.AdministratorAuthorizationPluginLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.pvm.PvmLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.pvm.PvmProcessDefinition"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.pvm.PvmProcessInstance"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.pvm.PvmScope"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.pvm.delegate.ActivityExecution"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.pvm.process.ProcessDefinitionImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.pvm.process.ScopeImpl"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.pvm.runtime.PvmExecutionImpl",
+      "fields": [
+        {
+          "name": "isActive"
+        },
+        {
+          "name": "isConcurrent"
+        },
+        {
+          "name": "isEventScope"
+        },
+        {
+          "name": "isScope"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getActivityInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getSequenceCounter",
+          "parameterTypes": []
+        },
+        {
+          "name": "setActivityInstanceId",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setSequenceCounter",
+          "parameterTypes": [
+            "long"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.repository.ResourceDefinitionEntity",
+      "methods": [
+        {
+          "name": "setName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.scripting.ScriptLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.scripting.engine.JuelScriptEngineFactory"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.test.TestLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.util.EngineUtilLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.util.ImmutablePair"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.impl.variable.serializer.ValueFields"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.management.ActivityStatistics"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.management.DeploymentStatistics"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.management.IncidentStatistics"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.management.JobDefinition"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.management.MetricIntervalValue"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.management.ProcessDefinitionStatistics"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.management.SchemaLogEntry"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.query.Query"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.repository.CaseDefinition"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.repository.DecisionDefinition"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.repository.DecisionRequirementsDefinition"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.repository.DeploymentWithDefinitions"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.repository.FluxnovaFormDefinition"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.repository.ProcessDefinition"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.repository.ProcessDefinitionQuery"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.repository.Resource"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.repository.ResourceDefinition",
+      "methods": [
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getName",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.runtime.CaseExecution"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.runtime.CaseInstance"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.runtime.EventSubscription"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.runtime.EventSubscriptionQuery"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.runtime.Execution",
+      "methods": [
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getTenantId",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.runtime.ExecutionQuery"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.runtime.Incident"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.runtime.Job",
+      "methods": [
+        {
+          "name": "getDuedate",
+          "parameterTypes": []
+        },
+        {
+          "name": "getId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getProcessInstanceId",
+          "parameterTypes": []
+        },
+        {
+          "name": "getRootProcessInstanceId",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.runtime.JobQuery"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.runtime.ProcessInstance",
+      "methods": [
+        {
+          "name": "getCaseInstanceId",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.runtime.ProcessInstanceQuery"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.runtime.VariableInstance"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.task.Attachment"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.task.Comment"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.task.Event"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.task.IdentityLink"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.task.Task"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.task.TaskCountByCandidateGroupResult"
+    },
+    {
+      "type": "org.finos.fluxnova.bpm.engine.task.TaskQuery"
+    },
+    {
+      "type": "org.finos.fluxnova.commons.utils.EnsureUtilLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.commons.utils.IoUtilLogger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.finos.fluxnova.feel.impl.script.FeelScriptEngineFactory"
+    },
+    {
+      "type": "org.finos.fluxnova.feel.impl.script.FeelUnaryTestsScriptEngineFactory"
+    },
+    {
+      "type": "org.finos.fluxnova.spin.plugin.impl.feel.integration.SpinValueMapper"
+    },
+    {
+      "type": "org.h2.Driver"
+    },
+    {
+      "type": "org.h2.mvstore.MVStore$TxCounter",
+      "fields": [
+        {
+          "name": "counter"
+        }
+      ]
+    },
+    {
+      "type": "org.h2.mvstore.Page",
+      "fields": [
+        {
+          "name": "pos"
+        }
+      ]
+    },
+    {
+      "type": "org.locationtech.jts.geom.Geometry"
+    },
+    {
+      "type": "sun.misc.Unsafe",
+      "fields": [
+        {
+          "name": "theUnsafe"
+        }
+      ]
+    },
+    {
+      "type": "sun.net.www.protocol.jar.Handler",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.net.www.protocol.jrt.Handler",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.NativePRNG",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.security.SecureRandomParameters"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.SHA",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.security.provider.SHA2$SHA256",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "sun.text.resources.cldr.FormatData"
+    },
+    {
+      "type": "sun.text.resources.cldr.FormatData_en"
+    },
+    {
+      "type": "sun.text.resources.cldr.FormatData_en_US"
+    },
+    {
+      "type": "sun.util.resources.cldr.CalendarData"
+    },
+    {
+      "type": "sun.util.resources.cldr.TimeZoneNames"
+    },
+    {
+      "type": "sun.util.resources.cldr.TimeZoneNames_en"
+    },
+    {
+      "type": "sun.util.resources.cldr.TimeZoneNames_en_US"
+    },
+    {
+      "type": {
+        "proxy": [
+          "java.sql.Connection"
+        ]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "bundle": "com.sun.org.apache.xerces.internal.impl.msg.XMLSchemaMessages"
+    },
+    {
+      "bundle": "com.sun.org.apache.xerces.internal.impl.xpath.regex.message"
+    },
+    {
+      "bundle": "com.sun.org.apache.xml.internal.serializer.XMLEntities"
+    },
+    {
+      "bundle": "org.finos.fluxnova.bpm.impl.juel.misc.LocalStrings"
+    },
+    {
+      "glob": "META-INF/services/java.net.spi.InetAddressResolverProvider"
+    },
+    {
+      "glob": "META-INF/services/java.nio.charset.spi.CharsetProvider"
+    },
+    {
+      "glob": "META-INF/services/java.sql.Driver"
+    },
+    {
+      "glob": "META-INF/services/java.time.zone.ZoneRulesProvider"
+    },
+    {
+      "glob": "META-INF/services/java.util.spi.ResourceBundleControlProvider"
+    },
+    {
+      "glob": "META-INF/services/javax.script.ScriptEngineFactory"
+    },
+    {
+      "glob": "META-INF/services/javax.xml.datatype.DatatypeFactory"
+    },
+    {
+      "glob": "META-INF/services/javax.xml.parsers.DocumentBuilderFactory"
+    },
+    {
+      "glob": "META-INF/services/javax.xml.parsers.SAXParserFactory"
+    },
+    {
+      "glob": "META-INF/services/javax.xml.transform.TransformerFactory"
+    },
+    {
+      "glob": "META-INF/services/javax.xml.validation.SchemaFactory"
+    },
+    {
+      "glob": "META-INF/services/javax.xml.xpath.XPathFactory"
+    },
+    {
+      "module": "java.xml",
+      "glob": "com/sun/org/apache/xerces/internal/impl/msg/XMLSchemaMessages.properties"
+    },
+    {
+      "module": "java.xml",
+      "glob": "com/sun/org/apache/xerces/internal/impl/msg/XMLSchemaMessages_en.properties"
+    },
+    {
+      "module": "java.xml",
+      "glob": "com/sun/org/apache/xerces/internal/impl/msg/XMLSchemaMessages_en_US.properties"
+    },
+    {
+      "module": "java.xml",
+      "glob": "com/sun/org/apache/xerces/internal/impl/xpath/regex/message.properties"
+    },
+    {
+      "module": "java.xml",
+      "glob": "com/sun/org/apache/xerces/internal/impl/xpath/regex/message_en.properties"
+    },
+    {
+      "module": "java.xml",
+      "glob": "com/sun/org/apache/xerces/internal/impl/xpath/regex/message_en_US.properties"
+    },
+    {
+      "module": "java.xml",
+      "glob": "com/sun/org/apache/xml/internal/serializer/Encodings.properties"
+    },
+    {
+      "module": "java.xml",
+      "glob": "com/sun/org/apache/xml/internal/serializer/XMLEntities.properties"
+    },
+    {
+      "module": "java.xml",
+      "glob": "com/sun/org/apache/xml/internal/serializer/XMLEntities_en.properties"
+    },
+    {
+      "module": "java.xml",
+      "glob": "com/sun/org/apache/xml/internal/serializer/XMLEntities_en_US.properties"
+    },
+    {
+      "glob": "el.properties"
+    },
+    {
+      "glob": "org/apache/ibatis/builder/xml/mybatis-3-config.dtd"
+    },
+    {
+      "glob": "org/apache/ibatis/builder/xml/mybatis-3-mapper.dtd"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/db/create/activiti.h2.create.case.engine.sql"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/db/create/activiti.h2.create.case.history.sql"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/db/create/activiti.h2.create.decision.engine.sql"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/db/create/activiti.h2.create.decision.history.sql"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/db/create/activiti.h2.create.engine.sql"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/db/create/activiti.h2.create.history.sql"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/db/create/activiti.h2.create.identity.sql"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/bpmn/parser/BPMN20.xsd"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/bpmn/parser/BPMNDI.xsd"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/bpmn/parser/DC.xsd"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/bpmn/parser/DI.xsd"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/bpmn/parser/Semantic.xsd"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Attachment.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Authorization.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Batch.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/CamundaFormDefinition.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/CaseDefinition.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/CaseExecution.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/CaseSentryPart.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Comment.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Commons.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Configuration.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/DecisionDefinition.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/DecisionRequirementsDefinition.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Deployment.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/EventSubscription.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Execution.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/ExternalTask.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Filter.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Group.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricActivityInstance.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricBatch.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricCaseActivityInstance.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricCaseInstance.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricDecisionInputInstance.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricDecisionInstance.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricDecisionOutputInstance.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricDetail.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricExternalTaskLog.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricIdentityLinkLog.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricIncident.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricJobLog.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricProcessInstance.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricStatistics.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricTaskInstance.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricTaskInstanceReport.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/HistoricVariableInstance.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/IdentityInfo.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/IdentityLink.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Incident.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Job.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/JobDefinition.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Membership.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Metrics.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/ProcessDefinition.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Property.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Report.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Resource.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/SchemaLogEntry.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Statistics.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/TableData.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Task.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/TaskMetrics.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/Tenant.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/TenantMembership.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/User.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/UserOperationLogEntry.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/entity/VariableInstance.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/impl/mapping/mappings.xml"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/engine/product-info.properties"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/impl/juel/misc/LocalStrings.properties"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/impl/juel/misc/LocalStrings_en.properties"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/impl/juel/misc/LocalStrings_en_US.properties"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/model/bpmn/schema/BPMN20.xsd"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/model/bpmn/schema/BPMNDI.xsd"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/model/bpmn/schema/DC.xsd"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/model/bpmn/schema/DI.xsd"
+    },
+    {
+      "glob": "org/finos/fluxnova/bpm/model/bpmn/schema/Semantic.xsd"
+    },
+    {
+      "glob": "org/h2/res/**"
+    },
+    {
+      "glob": "org/h2/res/_messages_en.prop"
+    },
+    {
+      "glob": "org/h2/util/data.zip"
+    },
+    {
+      "glob": "org/slf4j/impl/StaticLoggerBinder.class"
+    }
+  ]
+}

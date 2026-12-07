@@ -1,0 +1,25 @@
+{
+  "environment": {
+    "backend": "wasm",
+    "node": "v22.23.5",
+    "platform": "darwin-arm64",
+    "repetitions": 3,
+    "history": "audit"
+  },
+  "readyMs": 1564.407375,
+  "firstDeployMs": 69.16916600000013,
+  "deployMs": 9.829708999999866,
+  "startMs": 3.469667000000072,
+  "stepMs": 4.6340000000000146,
+  "actions5000Ms": 14924.930000000002,
+  "explore200CasesMs": 2309.490834,
+  "rssReadyMiB": 520.046875,
+  "rssAfter1CaseMiB": 545.640625,
+  "rssAfter100ActionsMiB": 544.921875,
+  "rssAfter5000ActionsMiB": 593.84375,
+  "rssAfterResetMiB": 593.84375,
+  "heapAfter1CaseMiB": 156.51914978027344,
+  "heapAfter100ActionsMiB": 157.10655212402344,
+  "heapAfter5000ActionsMiB": 182.65936279296875,
+  "heapAfterResetMiB": 155.14862823486328
+}

@@ -1,0 +1,8 @@
+{
+  "minWasmPassed": 1567,
+  "maxDifferences": 2,
+  "allowedDifferences": [
+    "EndEventTest.testConcurrentEndOfSameProcess",
+    "ShellTaskTest.testOsDetection"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "fluxnova-wasm-tests",
+  "private": true,
+  "type": "module",
+  "description": "Test and benchmark tooling (Playwright for headless browsers).",
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

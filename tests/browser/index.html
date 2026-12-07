@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>fluxnova-wasm browser tests</title></head>
+<body>
+<pre id="log"></pre>
+<script type="module">
+// Runs the integration scenarios in this page (?mode=thread) or in a Web Worker (?mode=worker) and publishes
+// the results on window.__results for tests/browser/run.mjs.
+import { createEngine, createWorkerEngine, ParseError } from "/dist/index.js";
+import { runScenarios } from "/tests/integration/scenarios.mjs";
+
+const log = (s) => (document.getElementById("log").textContent += s + "\n");
+const mode = new URLSearchParams(location.search).get("mode") || "thread";
+const t0 = performance.now();
+try {
+  const engine = mode === "worker" ? await createWorkerEngine() : await createEngine();
+  const startupMs = performance.now() - t0;
+  log(`engine ready (${mode}) in ${Math.round(startupMs)} ms`);
+  const loadXml = async (name) => (await fetch(`/tests/integration/bpmn/${name}`)).text();
+  const results = await runScenarios(engine, loadXml, { ParseError });
+  for (const r of results) log(`${r.ok ? "PASS" : "FAIL"} ${r.name} ${r.failures.join(" | ")}`);
+  window.__results = { mode, startupMs, totalMs: performance.now() - t0, results };
+} catch (e) {
+  log("ERROR " + (e.stack || e));
+  window.__results = { mode, error: String(e.stack || e) };
+}
+</script>
+</body>
+</html>

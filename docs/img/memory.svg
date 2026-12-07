@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" font-family="sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="white"/>
+<text x="10" y="24" font-size="15" font-weight="bold">Engine heap after N actions, by history level (lower is better)</text>
+<text x="10" y="92" font-weight="bold">after 1 case</text>
+<rect x="210" y="48" width="560.0" height="16" fill="#1565c0"><title>history full: 157 MiB</title></rect>
+<text x="776" y="60">157 MiB</text>
+<rect x="210" y="68" width="560.0" height="16" fill="#2e7d32"><title>history audit: 157 MiB</title></rect>
+<text x="775.9905008991683" y="80">157 MiB</text>
+<rect x="210" y="88" width="560.0" height="16" fill="#ef6c00"><title>history activity: 157 MiB</title></rect>
+<text x="775.9746144719152" y="100">157 MiB</text>
+<rect x="210" y="108" width="559.7" height="16" fill="#6a1b9a"><title>history none: 156 MiB</title></rect>
+<text x="775.691825148304" y="120">156 MiB</text>
+<text x="10" y="186" font-weight="bold">after 100 actions</text>
+<rect x="210" y="142" width="560.0" height="16" fill="#1565c0"><title>history full: 157 MiB</title></rect>
+<text x="776" y="154">157 MiB</text>
+<rect x="210" y="162" width="560.0" height="16" fill="#2e7d32"><title>history audit: 157 MiB</title></rect>
+<text x="775.9945611187002" y="174">157 MiB</text>
+<rect x="210" y="182" width="560.0" height="16" fill="#ef6c00"><title>history activity: 157 MiB</title></rect>
+<text x="775.9770751153213" y="194">157 MiB</text>
+<rect x="210" y="202" width="558.0" height="16" fill="#6a1b9a"><title>history none: 157 MiB</title></rect>
+<text x="774.0100221100237" y="214">157 MiB</text>
+<text x="10" y="280" font-weight="bold">after 5000 actions</text>
+<rect x="210" y="236" width="559.8" height="16" fill="#1565c0"><title>history full: 183 MiB</title></rect>
+<text x="775.8381064322176" y="248">183 MiB</text>
+<rect x="210" y="256" width="559.9" height="16" fill="#2e7d32"><title>history audit: 183 MiB</title></rect>
+<text x="775.8699098775713" y="268">183 MiB</text>
+<rect x="210" y="276" width="560.0" height="16" fill="#ef6c00"><title>history activity: 183 MiB</title></rect>
+<text x="776" y="288">183 MiB</text>
+<rect x="210" y="296" width="477.8" height="16" fill="#6a1b9a"><title>history none: 156 MiB</title></rect>
+<text x="693.8332265910711" y="308">156 MiB</text>
+<text x="10" y="374" font-weight="bold">after reset()</text>
+<rect x="210" y="330" width="559.8" height="16" fill="#1565c0"><title>history full: 155 MiB</title></rect>
+<text x="775.7955799402149" y="342">155 MiB</text>
+<rect x="210" y="350" width="559.8" height="16" fill="#2e7d32"><title>history audit: 155 MiB</title></rect>
+<text x="775.7916710190609" y="362">155 MiB</text>
+<rect x="210" y="370" width="560.0" height="16" fill="#ef6c00"><title>history activity: 155 MiB</title></rect>
+<text x="776" y="382">155 MiB</text>
+<rect x="210" y="390" width="559.7" height="16" fill="#6a1b9a"><title>history none: 155 MiB</title></rect>
+<text x="775.664355805419" y="402">155 MiB</text>
+<rect x="210" y="430" width="12" height="12" fill="#1565c0"/><text x="226" y="441">history full</text>
+<rect x="332.4" y="430" width="12" height="12" fill="#2e7d32"/><text x="348.4" y="441">history audit</text>
+<rect x="462" y="430" width="12" height="12" fill="#ef6c00"/><text x="478" y="441">history activity</text>
+<rect x="613.2" y="430" width="12" height="12" fill="#6a1b9a"/><text x="629.2" y="441">history none</text>
+<text x="10" y="460" fill="#555" font-size="11">V8 heapUsed after a full GC (WasmGC objects live in the V8 heap). 1 action = start or complete. reset() returns to the start value.</text>
+</svg>

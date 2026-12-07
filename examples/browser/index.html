@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>fluxnova-wasm: minimal browser example</title>
+  <style>body { font-family: system-ui, sans-serif; margin: 2rem; } pre { background: #f4f4f4; padding: 1rem; }</style>
+</head>
+<body>
+<h1>fluxnova-wasm</h1>
+<p>A BPMN process engine running in this page's Web Worker. Serve the repository root with any static server
+(for example <code>node tests/browser/server.mjs 8080</code>) and open
+<code>/examples/browser/index.html</code> after <code>scripts/build.sh</code>.</p>
+<button id="run" disabled>Run a leave request</button>
+<pre id="out">starting the engine...</pre>
+<script type="module">
+import { createWorkerEngine, ParseError } from "/dist/index.js";
+
+const out = document.getElementById("out");
+const print = (line) => (out.textContent += line + "\n");
+const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:fluxnova="http://fluxnova.finos.org/schema/1.0/bpmn"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="d" targetNamespace="urn:example">
+  <process id="leave" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="start"/>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="review"/>
+    <userTask id="review" name="Review"/>
+    <sequenceFlow id="f2" sourceRef="review" targetRef="check"/>
+    <exclusiveGateway id="check" default="no"/>
+    <sequenceFlow id="yes" sourceRef="check" targetRef="approved"><conditionExpression xsi:type="tFormalExpression">\${days &lt;= 10}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="no" sourceRef="check" targetRef="rejected"/>
+    <endEvent id="approved"/>
+    <endEvent id="rejected"/>
+  </process>
+</definitions>`;
+
+const t0 = performance.now();
+const engine = await createWorkerEngine();
+out.textContent = `engine ready in ${Math.round(performance.now() - t0)} ms (Web Worker)\n`;
+await engine.deploy(xml, { name: "leave.bpmn" });
+const button = document.getElementById("run");
+button.disabled = false;
+button.onclick = async () => {
+  const days = 1 + Math.floor(Math.random() * 20);
+  let state = await engine.startProcess("leave", { employee: "Ada", days });
+  print(`started, waiting in ${state.activeActivityIds}`);
+  state = await engine.completeTask(state.tasks[0].id);
+  const history = await engine.getHistory(state.instanceId);
+  print(`${days} days -> ${history.activities.map((a) => a.activityId).join(" -> ")}`);
+};
+try {
+  await engine.deploy("<definitions xmlns='http://www.omg.org/spec/BPMN/20100524/MODEL' targetNamespace='x'><process id='p' isExecutable='true'><serviceTask id='t'/></process></definitions>");
+} catch (e) {
+  if (e instanceof ParseError) print(`a broken model is rejected with ${e.problems.length} parser problems, e.g. line ${e.problems[0].line}: ${e.problems[0].message.slice(0, 80)}`);
+}
+</script>
+</body>
+</html>

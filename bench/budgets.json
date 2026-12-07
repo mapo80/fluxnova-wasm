@@ -1,0 +1,25 @@
+{
+  "comment": "Upper limits checked in CI by bench/check-budgets.mjs. They leave roughly a 2.5x margin over the medians measured on an Apple M-series laptop (docs/performance.md), because shared CI runners are slower and noisier. Lower them when an optimization lands.",
+  "size": {
+    "wasmRawBytes": 40000000,
+    "wasmGzipBytes": 13000000,
+    "wasmBrotliBytes": 9500000
+  },
+  "node": {
+    "readyMs": 4000,
+    "firstDeployMs": 400,
+    "deployMs": 50,
+    "startMs": 25,
+    "stepMs": 25,
+    "actions5000Ms": 60000,
+    "heapAfter5000ActionsMiB": 400
+  },
+  "browser": {
+    "readyColdMs": 5000,
+    "firstDeployMs": 400,
+    "deployMs": 60,
+    "stepMs": 40,
+    "actions1000Ms": 15000,
+    "rssMiB": 2500
+  }
+}

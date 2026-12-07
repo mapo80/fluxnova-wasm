@@ -1,0 +1,23 @@
+{
+  "name": "fluxnova-wasm",
+  "version": "0.1.0",
+  "description": "The Fluxnova BPMN process engine compiled to WebAssembly: deploy, run and test BPMN processes in the browser and in Node.js, without a JVM.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./worker.js": "./worker.js",
+    "./fluxnova-engine.js": "./fluxnova-engine.js",
+    "./fluxnova-engine.wasm": "./fluxnova-engine.wasm"
+  },
+  "files": [
+    "index.js", "engine.js", "runtime.js", "worker.js", "index.d.ts",
+    "fluxnova-engine.js", "fluxnova-engine.wasm",
+    "LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.md", "licenses/", "README.md"
+  ],
+  "engines": { "node": ">=22" },
+  "keywords": ["bpmn", "workflow", "process-engine", "fluxnova", "webassembly", "wasm", "graalvm"],
+  "repository": { "type": "git", "url": "https://github.com/mapo80/fluxnova-wasm.git" }
+}

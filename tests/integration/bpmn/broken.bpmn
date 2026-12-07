@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="brokenDefinitions" targetNamespace="urn:fluxnova-wasm:tests">
+  <process id="broken" isExecutable="true">
+    <startEvent id="start"/>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="calculate"/>
+    <serviceTask id="calculate" name="Calculate"/>
+    <sequenceFlow id="f2" sourceRef="calculate" targetRef="missing"/>
+    <intermediateCatchEvent id="wait"><timerEventDefinition/></intermediateCatchEvent>
+    <endEvent id="end"/>
+  </process>
+</definitions>

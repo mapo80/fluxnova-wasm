@@ -1,0 +1,10 @@
+{
+  "reflection": [
+    {"type": "java.sql.SQLException", "fields": [{"name": "next"}]},
+    {"type": "org.h2.mvstore.MVStore$TxCounter", "fields": [{"name": "counter"}]},
+    {"type": "org.h2.mvstore.Page", "fields": [{"name": "pos"}]}
+  ],
+  "resources": [
+    {"glob": "org/h2/res/**"}
+  ]
+}

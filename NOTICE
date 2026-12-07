@@ -1,0 +1,22 @@
+fluxnova-wasm
+Copyright 2026 The fluxnova-wasm authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+fluxnova-wasm is an independent project. It is not affiliated with, endorsed by or sponsored by FINOS, the Fluxnova
+project, Camunda, Oracle or the GraalVM project. Fluxnova, Camunda, GraalVM and Oracle are names or trademarks of
+their respective owners.
+
+The released WebAssembly module (fluxnova-engine.wasm) and its loader (fluxnova-engine.js) are a compiled
+combination of this project with third-party software, each under its own license:
+
+  - Fluxnova BPM platform 3.1.1 (Apache License 2.0), including its JUEL, model and commons modules
+  - FEEL engine 3.0.0, scala-shaded (Apache License 2.0)
+  - MyBatis 3.5.15 (Apache License 2.0)
+  - H2 Database Engine 2.3.232 (MPL 2.0 or EPL 1.0; distributed here under MPL 2.0)
+  - Java UUID Generator 5.2.0, Joda-Time 2.12.5, Apache Commons Logging 1.3.5, JSpecify 1.0.0 (Apache License 2.0)
+  - SLF4J API 1.7.26 (MIT)
+  - GraalVM Native Image / Substrate VM runtime and Web Image runtime, and classes of the OpenJDK class library
+    (GNU General Public License version 2 with the Classpath Exception)
+
+See THIRD-PARTY-NOTICES.md for versions, sources, license texts and what each license requires.
