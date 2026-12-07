@@ -1,0 +1,198 @@
+{
+ "format": 1,
+ "id": "09-variables-update",
+ "name": "variables: create, update with the same value, another value, another type; large numbers and decimals",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "since": "0.1.1",
+ "note": "Resending a variable that already exists failed with a persistence error in module 0.1.0 (known defect, fixed in 0.1.1).",
+ "files": [
+  "order.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "order.bpmn"
+    }
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "order",
+    "variables": {
+     "customer": "ACME",
+     "count": 3,
+     "ratio": 0.25,
+     "flag": true,
+     "nothing": null,
+     "big": 3000000000,
+     "maxSafe": 9007199254740991,
+     "negative": -42,
+     "tiny": 1e-07
+    },
+    "businessKey": "vars-1"
+   },
+   "as": "s"
+  },
+  {
+   "let": "id",
+   "value": "${s.instanceId}"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "after start",
+   "value": "${h.variables}"
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${s.tasks.0.id}",
+    "variables": {
+     "amount": 1500,
+     "customer": "ACME"
+    }
+   },
+   "as": "s"
+  },
+  {
+   "record": "enterOrder done",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "ts"
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${ts.0.id}",
+    "variables": {
+     "amount": 1500,
+     "approved": true,
+     "customer": "ACME Corp",
+     "count": 4
+    }
+   },
+   "as": "s"
+  },
+  {
+   "record": "approve done",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "completeExternalTask",
+   "args": {
+    "externalTaskId": "${s.externalTasks.0.id}",
+    "variables": {
+     "amount": "1500",
+     "count": 4.5,
+     "flag": null,
+     "approved": true
+    }
+   },
+   "as": "s"
+  },
+  {
+   "record": "register done",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "correlateMessage",
+   "args": {
+    "name": "confirmation",
+    "businessKey": "vars-1",
+    "variables": {
+     "amount": 2000,
+     "flag": false,
+     "ratio": 0.25,
+     "note": "done"
+    }
+   },
+   "as": "s"
+  },
+  {
+   "record": "message done",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "final variables",
+   "value": "${h.variables}"
+  }
+ ],
+ "expected": [
+  [
+   "after start",
+   {
+    "big": 3000000000,
+    "count": 3,
+    "customer": "ACME",
+    "flag": true,
+    "maxSafe": 9007199254740991,
+    "negative": -42,
+    "nothing": null,
+    "ratio": 0.25,
+    "tiny": 1e-07
+   }
+  ],
+  [
+   "enterOrder done",
+   [
+    "approve"
+   ]
+  ],
+  [
+   "approve done",
+   [
+    "register"
+   ]
+  ],
+  [
+   "register done",
+   [
+    "waitConfirmation"
+   ]
+  ],
+  [
+   "message done",
+   [
+    "coolingOff"
+   ]
+  ],
+  [
+   "final variables",
+   {
+    "amount": 2000,
+    "approved": true,
+    "big": 3000000000,
+    "count": 4.5,
+    "customer": "ACME Corp",
+    "flag": false,
+    "maxSafe": 9007199254740991,
+    "negative": -42,
+    "note": "done",
+    "nothing": null,
+    "ratio": 0.25,
+    "tiny": 1e-07
+   }
+  ]
+ ]
+}

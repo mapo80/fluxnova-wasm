@@ -1,0 +1,39 @@
+# Job for .github/workflows/ci.yml: builds the Python wheel from the module built by the "build" job and runs the
+# Python SDK tests (unit, API, concurrency, asyncio, CLI, conformance) in a clean environment without java and node.
+# It uses the artifact "fluxnova-wasm-dist" (dist/) that the "build" job uploads. Actions are pinned to commit SHAs like
+# the rest of ci.yml; download-artifact v8.0.2 and setup-python v7.1.0 are the commits their release tags point to.
+# The wheel is built under build/sdk-python/ (nothing is written under sdk/).
+  python-sdk:
+    name: Python SDK (${{ matrix.python }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.14"]
+    env:
+      FLUXNOVA_WASM_BUILD: ${{ github.workspace }}/build
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fluxnova-wasm-dist
+          path: dist
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build the wheel
+        run: sdk/python/scripts/build.sh dist
+      - name: Test in a clean environment (no java, no node on the PATH)
+        run: FLUXNOVA_TEST_DIR="$RUNNER_TEMP/python-sdk" sdk/python/scripts/test.sh python
+      - name: The working tree has no generated files under sdk/
+        run: test -z "$(git status --porcelain --ignored -- sdk)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.python == '3.14'
+        with:
+          name: python-wheel
+          path: build/sdk-python/dist/*.whl
+          if-no-files-found: error

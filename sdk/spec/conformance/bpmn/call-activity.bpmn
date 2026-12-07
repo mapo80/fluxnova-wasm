@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:fluxnova="http://fluxnova.finos.org/schema/1.0/bpmn"
+             xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="urn:fluxnova-wasm:tests" id="callDefinitions">
+  <process id="parent" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="start"/>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="callChild"/>
+    <callActivity id="callChild" calledElement="child">
+      <extensionElements>
+        <camunda:in source="input" target="childInput"/>
+        <camunda:out source="childOutput" target="output"/>
+      </extensionElements>
+    </callActivity>
+    <sequenceFlow id="f2" sourceRef="callChild" targetRef="check"/>
+    <userTask id="check" name="Check result"/>
+    <sequenceFlow id="f3" sourceRef="check" targetRef="end"/>
+    <endEvent id="end"/>
+  </process>
+  <process id="child" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="childStart"/>
+    <sequenceFlow id="c1" sourceRef="childStart" targetRef="work"/>
+    <userTask id="work" name="Child work"/>
+    <sequenceFlow id="c2" sourceRef="work" targetRef="compute"/>
+    <serviceTask id="compute" fluxnova:expression="${childInput * 2}" fluxnova:resultVariable="childOutput"/>
+    <sequenceFlow id="c3" sourceRef="compute" targetRef="childEnd"/>
+    <endEvent id="childEnd"/>
+  </process>
+</definitions>

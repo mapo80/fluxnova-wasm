@@ -1,0 +1,190 @@
+{
+ "format": 1,
+ "id": "26-daily-cycle-timer-fires-three-times",
+ "name": "a non-interrupting R/P1D cycle timer fires once a day, three days in a row, while the task it is attached to stays open",
+ "status": "stable",
+ "since": "0.1.1",
+ "note": "ISO 8601 cycle timers failed at their first firing in module 0.1.0 (fixed in 0.1.1).",
+ "files": [
+  "cycle-timers.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "cycle-timers.bpmn"
+    }
+   }
+  },
+  {
+   "do": "setClock",
+   "args": {
+    "time": "2030-01-01T08:00:00Z"
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "cycleTimers"
+   },
+   "as": "s"
+  },
+  {
+   "let": "id",
+   "value": "${s.instanceId}"
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 1000
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 86400000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "st"
+  },
+  {
+   "record": "day 1",
+   "value": {
+    "time": "${c.time}",
+    "executed": "${c.executedJobs}",
+    "reports": {
+     "$count": "${st.tasks}",
+     "where": {
+      "key": "report"
+     }
+    },
+    "timers": "${st.timers.*.dueDate}"
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 86400000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "st"
+  },
+  {
+   "record": "day 2",
+   "value": {
+    "time": "${c.time}",
+    "executed": "${c.executedJobs}",
+    "reports": {
+     "$count": "${st.tasks}",
+     "where": {
+      "key": "report"
+     }
+    },
+    "timers": "${st.timers.*.dueDate}"
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 86400000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "st"
+  },
+  {
+   "record": "day 3",
+   "value": {
+    "time": "${c.time}",
+    "executed": "${c.executedJobs}",
+    "reports": {
+     "$count": "${st.tasks}",
+     "where": {
+      "key": "report"
+     }
+    },
+    "timers": "${st.timers.*.dueDate}"
+   }
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "ts"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "boundary events fired",
+   "value": {
+    "$count": "${h.activities}",
+    "where": {
+     "activityId": "everyDay"
+    }
+   }
+  }
+ ],
+ "expected": [
+  [
+   "day 1",
+   {
+    "time": "2030-01-02T08:00:01Z",
+    "executed": 4,
+    "reports": 1,
+    "timers": [
+     "2030-01-03T08:00:00Z"
+    ]
+   }
+  ],
+  [
+   "day 2",
+   {
+    "time": "2030-01-03T08:00:01Z",
+    "executed": 1,
+    "reports": 2,
+    "timers": [
+     "2030-01-04T08:00:00Z"
+    ]
+   }
+  ],
+  [
+   "day 3",
+   {
+    "time": "2030-01-04T08:00:01Z",
+    "executed": 1,
+    "reports": 3,
+    "timers": [
+     "2030-01-05T08:00:00Z"
+    ]
+   }
+  ],
+  [
+   "boundary events fired",
+   3
+  ]
+ ]
+}

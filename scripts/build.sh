@@ -42,6 +42,14 @@ javac -encoding UTF-8 --add-modules org.graalvm.nativeimage -d "$CLASSES/substit
 (cd "$CLASSES/web" && jar cf "$BUILD/fluxnova-wasm-web.jar" .)
 (cd "$CLASSES/substitutions" && jar cf "$BUILD/fluxnova-wasm-substitutions.jar" .)
 
+# the reachability metadata must declare every reflection family of these jars (stale metadata fails here)
+log "checking the reflection families against native/engine"
+if ! java -cp "$CLASSES/main:$CP" io.github.mapo80.fluxnovawasm.Cli reflection-check "$ROOT/native/engine/reachability-metadata.json" \
+    >/dev/null 2>"$BUILD/reflection-check.log"; then
+  grep -v '^SLF4J' "$BUILD/reflection-check.log" | tail -20 >&2
+  die "native/engine/reachability-metadata.json misses reflection families: run scripts/collect-metadata.sh"
+fi
+
 # 3. native image, WebAssembly backend
 OUT="$BUILD/wasm"
 rm -rf "$OUT" && mkdir -p "$OUT"

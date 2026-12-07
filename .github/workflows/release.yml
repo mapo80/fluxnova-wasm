@@ -42,7 +42,7 @@ jobs:
           scripts/test-unit.sh
           npm ci --prefix tests
           (cd tests && npx playwright install --with-deps chromium webkit firefox)
-          node --test tests/integration/wasm.test.mjs tests/integration/parity.test.mjs
+          node --test tests/integration/wasm.test.mjs tests/integration/parity.test.mjs tests/integration/reflection.test.mjs
           node tests/integration/write-jvm-trace.mjs build/jvm-trace.json
           node tests/browser/run.mjs --browsers chromium,webkit,firefox --jvm-trace build/jvm-trace.json --require
       - name: Create the release archives

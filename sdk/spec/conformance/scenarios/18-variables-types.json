@@ -1,0 +1,86 @@
+{
+ "format": 1,
+ "id": "18-variables-types",
+ "name": "variables: every supported type on start, read back by history and by an expression; text with non-ASCII characters",
+ "status": "stable",
+ "since": "0.1.1",
+ "note": "Same persistence defect as 09 in module 0.1.0 (fixed in 0.1.1).",
+ "files": [
+  "call-activity.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "call-activity.bpmn"
+    }
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "parent",
+    "variables": {
+     "input": 21,
+     "text": "Grüße, 東京, emoji 😀",
+     "empty": "",
+     "zero": 0,
+     "negativeDecimal": -0.5,
+     "yes": true,
+     "no": false,
+     "nothing": null,
+     "large": 1234567890123
+    }
+   },
+   "as": "s"
+  },
+  {
+   "do": "getTasks",
+   "as": "all"
+  },
+  {
+   "let": "child",
+   "value": {
+    "$find": "${all}",
+    "where": {
+     "key": "work"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${child.id}"
+   }
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "variables",
+   "value": "${h.variables}"
+  }
+ ],
+ "expected": [
+  [
+   "variables",
+   {
+    "empty": "",
+    "input": 21,
+    "large": 1234567890123,
+    "negativeDecimal": -0.5,
+    "no": false,
+    "nothing": null,
+    "output": 42,
+    "text": "Grüße, 東京, emoji 😀",
+    "yes": true,
+    "zero": 0
+   }
+  ]
+ ]
+}

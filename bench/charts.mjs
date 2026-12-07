@@ -77,7 +77,7 @@ barChart({
 
 // 3. size
 barChart({
-  title: "Download size of fluxnova-engine.wasm (lower is better)", unit: "MB", file: "size.svg", note: "Before: plain Web Image output. After: wasm-opt -O1. gzip -9 and brotli -11 files are part of the package.",
+  title: "Download size of fluxnova-engine.wasm (lower is better)", unit: "MB", file: "size.svg", note: "Before: plain Web Image output of 0.1.0. After: 0.1.1, wasm-opt -O1, with the reflection families (docs/performance.md).",
   series: ["before", "after"],
   groups: ["raw", "gzip", "brotli"].map((k) => ({ label: k, values: [
     { series: "before", value: results.before.size[k] / 1e6 },

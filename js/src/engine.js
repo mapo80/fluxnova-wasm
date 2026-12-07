@@ -6,10 +6,19 @@
 /** An error reported by the engine or by the bridge. */
 export class FluxnovaError extends Error {
   constructor(error) {
-    super(error?.message ?? "fluxnova-wasm error");
+    const cause = error?.cause;
+    // engine messages such as "check the server logs" say nothing: the message includes the deepest cause
+    const detail = cause ? ` (caused by ${String(cause.type).split(".").pop()}: ${String(cause.message).split("\n")[0]})` : "";
+    super((error?.message ?? "fluxnova-wasm error") + detail, cause ? { cause } : undefined);
     this.name = "FluxnovaError";
     /** Engine or bridge error type, for example "ProcessEngineException" or "RequestError". */
     this.type = error?.type ?? "Error";
+    /** The engine's own message, without the cause. */
+    this.engineMessage = error?.message ?? null;
+    /** The deepest cause {type, message} (fully qualified Java class name), when there is one. */
+    this.cause = cause ?? undefined;
+    /** Every cause, outermost first. */
+    this.causes = error?.causes ?? [];
   }
 }
 
@@ -129,6 +138,16 @@ export class Engine {
   /** Activities in the order they happened, and the variables of the instance. */
   getHistory(instanceId) {
     return this.request("getHistory", { instanceId });
+  }
+
+  /** Open incidents (a job without retries left, for example), of one instance or of all. */
+  async getIncidents({ instanceId } = {}) {
+    return (await this.request("getIncidents", { instanceId })).incidents;
+  }
+
+  /** Jobs (timers, asynchronous continuations, failed jobs) with retries left and last failure, of one instance or of all. */
+  async getJobs({ instanceId } = {}) {
+    return (await this.request("getJobs", { instanceId })).jobs;
   }
 
   deleteInstance(instanceId, reason) {

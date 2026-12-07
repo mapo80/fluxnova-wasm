@@ -1,0 +1,238 @@
+{
+ "format": 1,
+ "id": "17-clock-and-jobs",
+ "name": "clock: set as text and as epoch milliseconds, advance without running jobs, run due jobs for one instance",
+ "status": "stable",
+ "since": "0.1.1",
+ "note": "Clock results carry failedJobs from module 0.1.1.",
+ "files": [
+  "event-gateway.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "event-gateway.bpmn"
+    }
+   }
+  },
+  {
+   "do": "getClock",
+   "as": "c"
+  },
+  {
+   "record": "setup clock",
+   "value": "${c}"
+  },
+  {
+   "do": "setClock",
+   "args": {
+    "time": 1924992000000
+   },
+   "as": "c"
+  },
+  {
+   "record": "epoch milliseconds",
+   "value": "${c}"
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "eventGateway",
+    "variables": {},
+    "businessKey": "a"
+   },
+   "as": "a"
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "eventGateway",
+    "variables": {},
+    "businessKey": "b"
+   },
+   "as": "b"
+  },
+  {
+   "record": "timers",
+   "value": {
+    "a": "${a.timers.#}",
+    "b": "${b.timers.#}"
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 691200000,
+    "executeDueJobs": false
+   },
+   "as": "c"
+  },
+  {
+   "record": "advanced without jobs",
+   "value": "${c}"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${a.instanceId}"
+   },
+   "as": "sa"
+  },
+  {
+   "record": "a still waits",
+   "value": {
+    "ended": "${sa.ended}",
+    "active": "${sa.activeActivityIds}"
+   }
+  },
+  {
+   "do": "executeDueJobs",
+   "args": {
+    "instanceId": "${a.instanceId}"
+   },
+   "as": "c"
+  },
+  {
+   "record": "jobs of a",
+   "value": "${c.executedJobs}"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${a.instanceId}"
+   },
+   "as": "sa"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${b.instanceId}"
+   },
+   "as": "sb"
+  },
+  {
+   "record": "after jobs of a",
+   "value": {
+    "a": "${sa.ended}",
+    "b": "${sb.ended}"
+   }
+  },
+  {
+   "do": "executeDueJobs",
+   "as": "c"
+  },
+  {
+   "record": "remaining jobs",
+   "value": "${c.executedJobs}"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${b.instanceId}"
+   },
+   "as": "sb"
+  },
+  {
+   "record": "b ended",
+   "value": "${sb.ended}"
+  },
+  {
+   "do": "setClock",
+   "args": {
+    "time": "2031-06-15T12:30:00.250Z",
+    "executeDueJobs": false
+   },
+   "as": "c"
+  },
+  {
+   "record": "text with milliseconds",
+   "value": "${c}"
+  },
+  {
+   "do": "getActivities",
+   "args": {
+    "instanceId": "${a.instanceId}"
+   },
+   "as": "acts"
+  },
+  {
+   "record": "activities of an ended instance",
+   "value": "${acts}"
+  }
+ ],
+ "expected": [
+  [
+   "setup clock",
+   {
+    "time": "2030-01-01T00:00:00Z",
+    "executedJobs": 0,
+    "failedJobs": 0
+   }
+  ],
+  [
+   "epoch milliseconds",
+   {
+    "time": "2031-01-01T00:00:00Z",
+    "executedJobs": 0,
+    "failedJobs": 0
+   }
+  ],
+  [
+   "timers",
+   {
+    "a": 1,
+    "b": 1
+   }
+  ],
+  [
+   "advanced without jobs",
+   {
+    "time": "2031-01-09T00:00:00Z",
+    "executedJobs": 0,
+    "failedJobs": 0
+   }
+  ],
+  [
+   "a still waits",
+   {
+    "ended": false,
+    "active": [
+     "waitFirst"
+    ]
+   }
+  ],
+  [
+   "jobs of a",
+   1
+  ],
+  [
+   "after jobs of a",
+   {
+    "a": true,
+    "b": false
+   }
+  ],
+  [
+   "remaining jobs",
+   1
+  ],
+  [
+   "b ended",
+   true
+  ],
+  [
+   "text with milliseconds",
+   {
+    "time": "2031-06-15T12:30:00.250Z",
+    "executedJobs": 0,
+    "failedJobs": 0
+   }
+  ],
+  [
+   "activities of an ended instance",
+   []
+  ]
+ ]
+}

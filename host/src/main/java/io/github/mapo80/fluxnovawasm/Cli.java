@@ -28,7 +28,13 @@ import java.nio.charset.StandardCharsets;
  *   <li>{@code stdio} (JVM only) reads one JSON request per line and writes one JSON envelope per line: the parity
  *   tests drive the JVM engine through it with the same requests they send to WebAssembly;</li>
  *   <li>{@code bench} prints startup and step timings as JSON;</li>
- *   <li>{@code profile} times the engine configuration steps ({@code profile bpmn-only} without DMN and CMMN).</li>
+ *   <li>{@code profile} times the engine configuration steps ({@code profile bpmn-only} without DMN and CMMN);</li>
+ *   <li>{@code reflection-metadata [family,...]} (JVM, maintainer tool) prints the reachability metadata of the
+ *   reflection families ({@link ReflectionFamilies}), all of them or the ones named;</li>
+ *   <li>{@code reflection-inventory} (JVM) prints the families as lists, the input of the {@code probeReflection}
+ *   operation;</li>
+ *   <li>{@code reflection-check <reachability-metadata.json>} (JVM) fails when the metadata misses a type, flag,
+ *   resource or bundle of a family.</li>
  * </ul>
  */
 public final class Cli {
@@ -62,8 +68,25 @@ public final class Cli {
             }
             case "bench" -> System.out.println(Bench.run(args.length > 1 ? Integer.parseInt(args[1]) : 5));
             case "profile" -> System.out.println(StartupProfile.run(args.length > 1 && "bpmn-only".equals(args[1])));
+            case "reflection-metadata" -> System.out.println(args.length > 1
+                    ? ReflectionFamilies.metadata(java.util.Set.of(args[1].split(","))) : ReflectionFamilies.metadata());
+            case "reflection-inventory" -> System.out.println(Json.write(ReflectionFamilies.inventory()));
+            case "reflection-check" -> {
+                var missing = ReflectionFamilies.check(args[1]);
+                for (String line : ReflectionFamilies.familyNames()) {
+                    System.err.println("family " + line);
+                }
+                if (!missing.isEmpty()) {
+                    missing.forEach(m -> System.err.println("missing: " + m));
+                    System.err.println(missing.size() + " entries of the reflection families are missing from " + args[1]
+                            + ": run scripts/collect-metadata.sh");
+                    System.exit(1);
+                }
+                System.err.println("reflection-check: every family is in " + args[1]);
+            }
             default -> {
-                System.err.println("usage: selftest | stdio | bench [repetitions] | profile [bpmn-only]");
+                System.err.println("usage: selftest | stdio | bench [repetitions] | profile [bpmn-only] | reflection-metadata"
+                        + " | reflection-inventory | reflection-check <reachability-metadata.json>");
                 System.exit(2);
             }
         }

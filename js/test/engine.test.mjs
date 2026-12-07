@@ -65,3 +65,25 @@ test("convenience methods map to the expected operations", async () => {
   assert.deepEqual(sent.map((r) => r.op), ["getState", "getExternalTasks", "correlateMessage", "advanceClock"]);
   assert.equal(sent[3].executeDueJobs, false);
 });
+
+test("engine errors carry their deepest cause", async () => {
+  const causes = [
+    { type: "org.apache.ibatis.exceptions.PersistenceException", message: "Error updating database" },
+    { type: "java.lang.IllegalStateException", message: "the real reason\nmore lines" },
+  ];
+  const { engine } = fake(() => ({ ok: false, error: { type: "ProcessEnginePersistenceException", message: "check the server logs", cause: causes[1], causes }, durationMs: 1 }));
+  await assert.rejects(engine.completeTask("t"), (e) => {
+    assert.equal(e.engineMessage, "check the server logs");
+    assert.equal(e.message, "check the server logs (caused by IllegalStateException: the real reason)");
+    assert.deepEqual(e.cause, causes[1]);
+    assert.deepEqual(e.causes, causes);
+    return true;
+  });
+});
+
+test("incidents and jobs are unwrapped and can be filtered by instance", async () => {
+  const { engine, sent } = fake((r) => ({ ok: true, result: r.op === "getIncidents" ? { incidents: [{ id: "i1" }] } : { jobs: [{ id: "j1", retries: 0 }] }, durationMs: 1 }));
+  assert.deepEqual(await engine.getIncidents({ instanceId: "5" }), [{ id: "i1" }]);
+  assert.deepEqual(await engine.getJobs(), [{ id: "j1", retries: 0 }]);
+  assert.deepEqual(sent, [{ op: "getIncidents", instanceId: "5" }, { op: "getJobs", instanceId: undefined }]);
+});

@@ -1,0 +1,155 @@
+{
+ "format": 1,
+ "id": "03-parallel-gateway",
+ "name": "parallel gateway fork and join",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "files": [
+  "parallel.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "parallel.bpmn"
+    }
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "parallel"
+   },
+   "as": "s"
+  },
+  {
+   "record": "forked",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "_tasks"
+  },
+  {
+   "let": "t",
+   "value": {
+    "$find": "${_tasks}",
+    "where": {
+     "key": "checkStock"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${t.id}"
+   },
+   "as": "s"
+  },
+  {
+   "record": "one branch done",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "_tasks"
+  },
+  {
+   "let": "t",
+   "value": {
+    "$find": "${_tasks}",
+    "where": {
+     "key": "checkCredit"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${t.id}"
+   },
+   "as": "s"
+  },
+  {
+   "record": "joined",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "_tasks"
+  },
+  {
+   "let": "t",
+   "value": {
+    "$find": "${_tasks}",
+    "where": {
+     "key": "ship"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${t.id}"
+   },
+   "as": "s"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "history",
+   "value": {
+    "$activities": "${h}"
+   }
+  }
+ ],
+ "expected": [
+  [
+   "forked",
+   [
+    "checkCredit",
+    "checkStock"
+   ]
+  ],
+  [
+   "one branch done",
+   [
+    "checkCredit"
+   ]
+  ],
+  [
+   "joined",
+   [
+    "ship"
+   ]
+  ],
+  [
+   "history",
+   [
+    "start",
+    "fork",
+    "checkCredit",
+    "checkStock",
+    "join",
+    "join",
+    "ship",
+    "end"
+   ]
+  ]
+ ]
+}

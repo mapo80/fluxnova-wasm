@@ -3,7 +3,7 @@
 #
 # It runs the host on a JVM under the Native Image tracing agent of GraalVM Community (open source, pinned in
 # versions.env) while the self test, the benchmark and the integration scenarios exercise the bridge, then merges it with
-# native/engine-additions.json. Run it after changing the host code or bumping Fluxnova; commit the result.
+# native/engine-additions.json and the reflection families. Run it after changing the host code or bumping Fluxnova; commit the result.
 source "$(dirname "$0")/lib.sh"
 
 case "$PLATFORM" in
@@ -41,7 +41,12 @@ if [[ -f "$ROOT/dist/index.js" ]] && command -v node >/dev/null 2>&1; then
 else
   log "warning: dist/ or node missing, the integration scenarios are not traced"
 fi
+# every class, member, resource and bundle the engine reaches by reflection, by family (see ReflectionFamilies):
+# derived from the engine's code, so paths the recorded runs did not execute are covered too
+"$CE_HOME/bin/java" -cp "$CLASSES:$CP" io.github.mapo80.fluxnovawasm.Cli reflection-metadata 2>/dev/null \
+  >"$ROOT/native/engine-reflection-families.json"
 mkdir -p "$ROOT/native/engine"
 python3 "$ROOT/scripts/merge_metadata.py" "$RECORD/reachability-metadata.json" "$ROOT/native/engine-additions.json" \
-  "$ROOT/native/engine/reachability-metadata.json"
+  "$ROOT/native/engine-reflection-families.json" "$ROOT/native/engine/reachability-metadata.json"
+"$CE_HOME/bin/java" -cp "$CLASSES:$CP" io.github.mapo80.fluxnovawasm.Cli reflection-check "$ROOT/native/engine/reachability-metadata.json"
 log "metadata written to native/engine/reachability-metadata.json"

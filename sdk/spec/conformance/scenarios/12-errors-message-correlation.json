@@ -1,0 +1,123 @@
+{
+ "format": 1,
+ "id": "12-errors-message-correlation",
+ "name": "errors: a message nobody waits for, a message several instances wait for",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "files": [
+  "event-gateway.bpmn",
+  "order.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "event-gateway.bpmn"
+    }
+   }
+  },
+  {
+   "try": "correlateMessage",
+   "args": {
+    "name": "nobodyWaits"
+   },
+   "as": "e"
+  },
+  {
+   "record": "message without a waiting instance",
+   "value": "${e}"
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "eventGateway",
+    "variables": {},
+    "businessKey": "inv-1"
+   },
+   "as": "first"
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "eventGateway",
+    "variables": {},
+    "businessKey": "inv-2"
+   },
+   "as": "second"
+  },
+  {
+   "try": "correlateMessage",
+   "args": {
+    "name": "paymentReceived"
+   },
+   "ids": {
+    "first": "${first.instanceId}",
+    "second": "${second.instanceId}"
+   },
+   "as": "e"
+  },
+  {
+   "record": "message matching two instances",
+   "value": "${e}"
+  },
+  {
+   "try": "correlateMessage",
+   "args": {
+    "name": "paymentReceived",
+    "businessKey": "inv-3"
+   },
+   "as": "e"
+  },
+  {
+   "record": "message for an unknown business key",
+   "value": "${e}"
+  },
+  {
+   "do": "correlateMessage",
+   "args": {
+    "name": "paymentReceived",
+    "businessKey": "inv-2"
+   },
+   "as": "s"
+  },
+  {
+   "record": "the right one still correlates",
+   "value": {
+    "ended": "${s.ended}"
+   }
+  }
+ ],
+ "expected": [
+  [
+   "message without a waiting instance",
+   {
+    "failed": true,
+    "type": "MismatchingMessageCorrelationException",
+    "message": "Cannot correlate message 'nobodyWaits': No process definition or execution matches the parameters"
+   }
+  ],
+  [
+   "message matching two instances",
+   {
+    "failed": true,
+    "type": "MismatchingMessageCorrelationException",
+    "message": "ENGINE-13031 Cannot correlate a message with name 'paymentReceived' to a single execution. 2 executions match the correlation keys: CorrelationSet [businessKey=null, processInstanceId=null, processDefinitionId=null, correlationKeys=null, localCorrelationKeys=null, tenantId=null, isTenantIdSet=false, isExecutionsOnly=false]"
+   }
+  ],
+  [
+   "message for an unknown business key",
+   {
+    "failed": true,
+    "type": "MismatchingMessageCorrelationException",
+    "message": "Cannot correlate message 'paymentReceived': No process definition or execution matches the parameters"
+   }
+  ],
+  [
+   "the right one still correlates",
+   {
+    "ended": true
+   }
+  ]
+ ]
+}

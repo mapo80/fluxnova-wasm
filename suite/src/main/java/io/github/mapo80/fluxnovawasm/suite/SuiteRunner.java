@@ -53,7 +53,12 @@ import java.util.Map;
  * <p>The shared engine is the one the suite's {@code camunda.cfg.xml} describes, built programmatically (parsing
  * that file needs Spring) and installed as the suite's cached engine.
  *
- * <p>Output: one JSON line per test ({@code {"class","method","status","millis","message"}}) and a summary line.
+ * <p>Every exception that leaves an engine command (what a test that expects an exception receives from the engine) is
+ * recorded by a command interceptor at the top of the shared engine's chain, so that the JVM and WebAssembly runs can be
+ * compared on the type of the exceptions raised, not only on the test outcome.
+ *
+ * <p>Output: one JSON line per test ({@code {"class","method","status","millis","message","thrown"}}, {@code thrown}
+ * being the exception types that left engine commands, in order, separated by {@code ;}) and a summary line.
  * Usage: {@code SuiteRunner [class-list resource or file]} (default: the {@code suite-classes.txt} resource).
  */
 public final class SuiteRunner {
@@ -77,7 +82,7 @@ public final class SuiteRunner {
             try {
                 testClass = Class.forName(name);
             } catch (Throwable e) {
-                print(name, "<class>", "error", 0, "cannot load class: " + e);
+                print(name, "<class>", "error", 0, "cannot load class: " + e, "");
                 totals.merge("error", 1, Integer::sum);
                 continue;
             }
@@ -126,11 +131,29 @@ public final class SuiteRunner {
         c.setAuthorizationCheckRevokes("auto");
         c.setJdbcBatchProcessing(true);
         c.setEnforceHistoryTimeToLive(false);
+        ((ProcessEngineConfigurationImpl) c).setCustomPreCommandInterceptorsTxRequired(new ArrayList<>(List.of(new Recorder())));
+        ((ProcessEngineConfigurationImpl) c).setCustomPreCommandInterceptorsTxRequiresNew(new ArrayList<>(List.of(new Recorder())));
         ProcessEngine engine = c.buildProcessEngine();
         Class<?> rule = Class.forName("org.finos.fluxnova.bpm.engine.test.util.ProvidedProcessEngineRule");
         Field cached = rule.getDeclaredField("cachedProcessEngine");
         cached.setAccessible(true);
         cached.set(null, engine);
+    }
+
+    /** The exception types that left engine commands during the current test. */
+    static final List<String> THROWN = new ArrayList<>();
+
+    /** Records every exception leaving a command (the outermost one, and nested commands too, in order). */
+    static final class Recorder extends org.finos.fluxnova.bpm.engine.impl.interceptor.CommandInterceptor {
+        @Override
+        public <T> T execute(org.finos.fluxnova.bpm.engine.impl.interceptor.Command<T> command) {
+            try {
+                return next.execute(command);
+            } catch (RuntimeException | Error e) {
+                THROWN.add(e.getClass().getName());
+                throw e;
+            }
+        }
     }
 
     static List<Method> testMethods(Class<?> c) {
@@ -189,11 +212,12 @@ public final class SuiteRunner {
     static String runOne(Class<?> testClass, Method method) {
         long t = System.nanoTime();
         if (method.isAnnotationPresent(Disabled.class) || testClass.isAnnotationPresent(Disabled.class)) {
-            print(testClass.getName(), method.getName(), "skipped", 0, "@Disabled");
+            print(testClass.getName(), method.getName(), "skipped", 0, "@Disabled", "");
             return "skipped";
         }
         String status = "passed";
         String message = null;
+        THROWN.clear();
         Object instance = null;
         MinimalExtensionContext context = null;
         List<Object> extensions = List.of();
@@ -243,7 +267,7 @@ public final class SuiteRunner {
             }
         }
         ClockUtil.reset();
-        print(testClass.getName(), method.getName(), status, Math.round((System.nanoTime() - t) / 1e6), message);
+        print(testClass.getName(), method.getName(), status, Math.round((System.nanoTime() - t) / 1e6), message, String.join(";", THROWN));
         return status;
     }
 
@@ -278,13 +302,14 @@ public final class SuiteRunner {
         return b.length() > 600 ? b.substring(0, 600) : b.toString();
     }
 
-    static void print(String className, String method, String status, long millis, String message) {
+    static void print(String className, String method, String status, long millis, String message, String thrown) {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("class", className);
         m.put("method", method);
         m.put("status", status);
         m.put("millis", millis);
         m.put("message", message);
+        m.put("thrown", thrown);
         System.out.println(json(m));
     }
 

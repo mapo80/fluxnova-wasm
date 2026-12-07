@@ -1,0 +1,135 @@
+{
+ "format": 1,
+ "id": "02-default-branch-missing-variable-deletion",
+ "name": "exclusive gateway default branch, missing variable error, deletion",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "files": [
+  "order.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "order.bpmn"
+    }
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "order"
+   },
+   "as": "s"
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${s.tasks.0.id}",
+    "variables": {
+     "amount": 50
+    }
+   },
+   "as": "s"
+  },
+  {
+   "record": "default branch",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "deleteInstance",
+   "args": {
+    "instanceId": "${s.instanceId}",
+    "reason": "test cleanup"
+   },
+   "as": "s"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "deleted history",
+   "value": {
+    "$trail": "${h}"
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "order"
+   },
+   "as": "s"
+  },
+  {
+   "try": "completeTask",
+   "args": {
+    "taskId": "${s.tasks.0.id}"
+   },
+   "as": "e"
+  },
+  {
+   "record": "missing variable",
+   "value": {
+    "type": "${e.type}",
+    "mentionsVariable": {
+     "$matches": [
+      "${e.message}",
+      "amount"
+     ]
+    }
+   }
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "st"
+  },
+  {
+   "record": "state after failed completion",
+   "value": "${st.activeActivityIds}"
+  }
+ ],
+ "expected": [
+  [
+   "default branch",
+   [
+    "register"
+   ]
+  ],
+  [
+   "deleted history",
+   {
+    "state": "INTERNALLY_TERMINATED",
+    "activities": [
+     "start",
+     "enterOrder",
+     "amountCheck",
+     "register(canceled)"
+    ],
+    "variables": {
+     "amount": 50
+    }
+   }
+  ],
+  [
+   "missing variable",
+   {
+    "type": "ProcessEngineException",
+    "mentionsVariable": true
+   }
+  ],
+  [
+   "state after failed completion",
+   [
+    "enterOrder"
+   ]
+  ]
+ ]
+}

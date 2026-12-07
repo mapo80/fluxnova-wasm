@@ -1,0 +1,113 @@
+{
+ "format": 1,
+ "id": "20-history-levels",
+ "name": "configure: history level none keeps no activities, full keeps them; configure resets the engine",
+ "status": "stable",
+ "since": "0.1.1",
+ "note": "Module 0.1.0 reported an unknown process key with another exception type (fixed in 0.1.1).",
+ "files": [
+  "parallel.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "configure",
+   "args": {
+    "history": "none"
+   },
+   "as": "o"
+  },
+  {
+   "record": "options",
+   "value": "${o}"
+  },
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "parallel.bpmn"
+    }
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "parallel"
+   },
+   "as": "s"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "history with level none",
+   "value": {
+    "$trail": "${h}"
+   }
+  },
+  {
+   "do": "configure",
+   "args": {
+    "history": "full"
+   },
+   "as": "o"
+  },
+  {
+   "record": "options again",
+   "value": "${o}"
+  },
+  {
+   "try": "startProcess",
+   "args": {
+    "key": "parallel"
+   },
+   "as": "e"
+  },
+  {
+   "record": "deployments are gone after configure",
+   "value": {
+    "$pick": "${e}",
+    "fields": [
+     "failed",
+     "type"
+    ]
+   }
+  }
+ ],
+ "expected": [
+  [
+   "options",
+   {
+    "history": "none",
+    "enforceHistoryTimeToLive": true,
+    "bpmnOnly": false
+   }
+  ],
+  [
+   "history with level none",
+   {
+    "state": null,
+    "activities": [],
+    "variables": {}
+   }
+  ],
+  [
+   "options again",
+   {
+    "history": "full",
+    "enforceHistoryTimeToLive": true,
+    "bpmnOnly": false
+   }
+  ],
+  [
+   "deployments are gone after configure",
+   {
+    "failed": true,
+    "type": "NullValueException"
+   }
+  ]
+ ]
+}

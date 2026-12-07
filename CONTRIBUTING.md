@@ -15,7 +15,7 @@ Thank you for your interest. Issues and pull requests are welcome.
 scripts/build.sh                       # GraalVM from source on first run (about 2-10 minutes), then about 1-2 minutes
 scripts/test-unit.sh                   # Java and JavaScript unit tests
 npm ci --prefix tests && (cd tests && npx playwright install chromium webkit firefox)
-node --test tests/integration/wasm.test.mjs tests/integration/parity.test.mjs
+node --test tests/integration/wasm.test.mjs tests/integration/parity.test.mjs tests/integration/reflection.test.mjs
 node tests/integration/write-jvm-trace.mjs build/jvm-trace.json
 node tests/browser/run.mjs --jvm-trace build/jvm-trace.json
 scripts/build-suite.sh                 # the Fluxnova engine test suite on the JVM and in WebAssembly

@@ -1,0 +1,112 @@
+{
+ "format": 1,
+ "id": "10-batch",
+ "name": "batch: many actions in one call",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "files": [
+  "parallel.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "parallel.bpmn"
+    }
+   }
+  },
+  {
+   "do": "batch",
+   "args": {
+    "commands": {
+     "$repeat": 20,
+     "item": {
+      "op": "startProcess",
+      "key": "parallel"
+     }
+    }
+   },
+   "as": "starts"
+  },
+  {
+   "do": "getTasks",
+   "as": "tasks"
+  },
+  {
+   "do": "batch",
+   "args": {
+    "commands": {
+     "$map": "${tasks}",
+     "item": {
+      "op": "completeTask",
+      "taskId": "${item.id}"
+     }
+    }
+   },
+   "as": "completions"
+  },
+  {
+   "record": "batch",
+   "value": {
+    "starts": "${starts.#}",
+    "completions": "${completions.#}",
+    "ok": {
+     "$all": "${completions.*.ok}"
+    }
+   }
+  },
+  {
+   "do": "getTasks",
+   "as": "open"
+  },
+  {
+   "record": "open after batch",
+   "value": {
+    "$countBy": "key",
+    "over": "${open}"
+   }
+  },
+  {
+   "do": "batch",
+   "args": {
+    "commands": [
+     {
+      "op": "completeTask",
+      "taskId": "no-such-task"
+     },
+     {
+      "op": "getTasks"
+     }
+    ]
+   },
+   "as": "failing"
+  },
+  {
+   "record": "stop on error",
+   "value": "${failing.*.ok}"
+  }
+ ],
+ "expected": [
+  [
+   "batch",
+   {
+    "starts": 20,
+    "completions": 40,
+    "ok": true
+   }
+  ],
+  [
+   "open after batch",
+   {
+    "ship": 20
+   }
+  ],
+  [
+   "stop on error",
+   [
+    false
+   ]
+  ]
+ ]
+}

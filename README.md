@@ -8,7 +8,7 @@ Deploy, run and test BPMN 2.0 processes in the browser and in Node.js, with the 
 > their respective owners.
 
 [![CI](https://github.com/mapo80/fluxnova-wasm/actions/workflows/ci.yml/badge.svg)](https://github.com/mapo80/fluxnova-wasm/actions/workflows/ci.yml)
-License: Apache-2.0 · Version 0.1.0
+License: Apache-2.0 · Version 0.1.1
 
 ```js
 import { createWorkerEngine } from "fluxnova-wasm";
@@ -59,8 +59,9 @@ the open-source GraalVM sources at a release tag.
 
 ## Status and limits
 
-Version 0.1.0. The engine passes **1567 of the 1737 tests** of the Fluxnova engine test suite's BPMN packages inside
-WebAssembly, with the **same outcome as on the JVM for 1735 of them** (details in [Tests](#tests)). It is fast enough
+Version 0.1.1. The engine passes **1567 of the 1737 tests** of the Fluxnova engine test suite's BPMN packages inside
+WebAssembly, with the **same outcome as on the JVM for 1735 of them**, 1732 of which also see the same exception types
+from the engine (details in [Tests](#tests)). It is fast enough
 for interactive use (start in about 1.5 s, a step in about 5 ms) — see [Performance](#performance).
 
 What you should know before using it:
@@ -70,9 +71,9 @@ What you should know before using it:
 - **In memory.** The database lives in memory and is lost when the page or process ends; there is no persistence
   between reloads (export your models and replay cases instead).
 - **No script engines** (Groovy, JavaScript, Python in script tasks), no Spring, no JavaMail, no connectors, no
-  shell tasks. JUEL expressions and external tasks are supported.
+  shell tasks. JUEL expressions, JUEL scripts (`scriptFormat="juel"`) and external tasks are supported.
 - **Variables** are strings, numbers, booleans or null (no objects or files).
-- **Size**: 8.4 MB brotli / 11.6 MB gzip to download, about 500–700 MB of process memory in Node and Chromium.
+- **Size**: 10.3 MB brotli / 14.4 MB gzip to download, about 500–700 MB of process memory in Node and Chromium.
 - WebAssembly with garbage collection (WasmGC) and exception handling is required. Tested with Node 22, Chromium 153,
   WebKit 26.6 and Firefox (Playwright builds); WasmGC shipped in Chrome/Edge 119, Firefox 120 and Safari 18.2.
 
@@ -81,7 +82,7 @@ What you should know before using it:
 ### Node.js
 
 ```sh
-npm install ./fluxnova-wasm-0.1.0.tgz     # or unpack the release archive and import from it
+npm install ./fluxnova-wasm-0.1.1.tgz     # or unpack the release archive and import from it
 ```
 
 ```js
@@ -111,6 +112,27 @@ Serve the package files (`index.js`, `engine.js`, `runtime.js`, `worker.js`, `fl
 
 Serve `.wasm` with `Content-Type: application/wasm`; the package contains `.gz` and `.br` files for servers that serve
 pre-compressed files. A complete page without framework: [`examples/browser/index.html`](examples/browser/index.html).
+
+### Python, and SDKs for other languages
+
+The engine also runs from **Python**, without Java and without Node.js: the `fluxnova-wasm` wheel bundles the module,
+verifies it with SHA-256 and runs it in V8 embedded in the process.
+
+```python
+from fluxnova_wasm import create_engine
+
+with create_engine() as engine:
+    engine.deploy(xml, name="order.bpmn")
+    state = engine.start_process("order", {"customer": "ACME"})
+    state = engine.complete_task(state["tasks"][0]["id"], {"amount": 1500})
+```
+
+It offers the whole API (deploy with structured parser errors, instances, tasks, external tasks, messages, the engine
+clock, jobs and incidents, history, batch, simulation helpers) synchronously and with `asyncio`, a `fluxnova` command
+line (`version`, `validate`, `run`, `explore`, `conformance`, `bench`, `repl`), and passes the 27 shared conformance
+scenarios with the same traces as the engine on a JVM. Python is the first of a family of SDKs (.NET, Java and
+TypeScript are planned) that share one API contract, one command line and one set of conformance scenarios: start from
+[`sdk/README.md`](sdk/README.md); the Python guide is [`sdk/python/README.md`](sdk/python/README.md).
 
 ## How it works
 
@@ -178,27 +200,74 @@ are), `workerUrl`.
 | `deploy(xml, {name})` | `{deploymentId, processDefinitions: [{id, key, version, name}]}` | rejects with `ParseError` |
 | `validate(xml)` | `{valid, problems, processDefinitions}` | deploys and removes; never rejects for parser errors |
 | `startProcess(key, variables?, {businessKey, definitionId})` | instance state | |
-| `getState(instanceId)` | `{instanceId, ended, activeActivityIds, tasks, externalTasks, messageSubscriptions, timers}` | |
+| `getState(instanceId)` | `{instanceId, ended, activeActivityIds, tasks, externalTasks, messageSubscriptions, timers, waitingAtJoin, incidentIds}` | `waitingAtJoin`: gateways where a token waits for other branches (not active, so not in `activeActivityIds`); `incidentIds`: open incidents |
 | `getActivities(instanceId)` | `string[]` | sorted ids of the activities the instance waits in |
-| `getTasks({instanceId})` | `[{id, key, name, instanceId, assignee}]` | |
+| `getTasks({instanceId})` | `[{id, key, name, description, instanceId, assignee}]` | `description` is the task's documentation |
 | `completeTask(taskId, variables?)` | instance state | |
 | `getExternalTasks({topic, instanceId})` / `fetchExternalTasks(...)` | `[{id, activityId, topic, instanceId}]` | |
 | `completeExternalTask(id, variables?, {workerId})` | instance state | locks and completes |
 | `correlateMessage(name, {instanceId, businessKey, variables})` | instance state | |
-| `getClock()` | `{time, executedJobs}` | |
-| `setClock(time, {executeDueJobs, instanceId})` | `{time, executedJobs}` | ISO string, `Date`, epoch ms, or `null` for real time |
-| `advanceClock(ms, {executeDueJobs, instanceId})` | `{time, executedJobs}` | runs the jobs that became due |
-| `executeDueJobs({instanceId})` | `{time, executedJobs}` | |
+| `getClock()` | `{time, executedJobs, failedJobs}` | |
+| `setClock(time, {executeDueJobs, instanceId})` | `{time, executedJobs, failedJobs}` | ISO string, `Date`, epoch ms, or `null` for real time; moving forward runs the due jobs like `advanceClock` |
+| `advanceClock(ms, {executeDueJobs, instanceId})` | `{time, executedJobs, failedJobs}` | runs the jobs that became due, each with the clock on its due date, as if the time had passed: a timer cycle fires at every repetition on the way |
+| `executeDueJobs({instanceId})` | `{time, executedJobs, failedJobs}` | a job that fails does not reject the call: the engine lowers its retries (three by default, run again in the same call) and opens an incident when none are left; `failedJobs` counts the failed executions |
 | `getHistory(instanceId)` | `{instanceId, state, activities: [{activityId, type, name, startTime, endTime, canceled}], variables}` | |
+| `getIncidents({instanceId})` | `[{id, type, activityId, failedActivityId, message, jobId, instanceId, time}]` | open incidents, of one instance or of all |
+| `getJobs({instanceId})` | `[{id, type, activityId, retries, exceptionMessage, failedActivityId, dueDate, suspended, instanceId}]` | timers, asynchronous continuations, failed jobs (`retries: 0`) |
 | `deleteInstance(instanceId, reason?)` | instance state | |
 | `reset()` | `{}` | fresh engine and database (about 17 ms) |
 | `configure(options)` | the options | rebuilds the engine with another history level etc. |
 | `batch(commands, {stopOnError})` | `[envelope]` | many operations in one call: `{op: "completeTask", taskId, variables}` ... |
 | `makeExecutable(xml)` | `{xml, variables, applied}` | simulation helper: turns a draft into an executable model |
-| `explore(definitionId, {cases, variables, maxSteps})` | `{cases, actions, reachedFlowNodes, flowNodes, stops, errors}` | simulation helper: drives many cases over the branches |
+| `explore(definitionId, {cases, variables, maxSteps})` | `{cases, actions, reachedFlowNodes, flowNodes, stops, errors, errorMessages}` | simulation helper: drives many cases over the branches, conditional and default, setting the variables that comparisons (`==, !=, <, <=, >, >=`) and boolean conditions read |
 | `request(op, args)` | raw result | low-level access to every bridge operation |
 | `close()` | | terminates the worker |
 | `lastDurationMs`, `startupMs` | number | time spent in the engine by the last call / starting a worker engine |
+
+### Variables and their types
+
+Variables cross the boundary as JSON, so their Java type follows the JSON value:
+
+| JavaScript value | Engine type | Notes |
+|---|---|---|
+| string | `String` | |
+| integer number (no fraction), e.g. `1500`, `3000000000` | `Long` | JavaScript integers are exact up to 2^53 - 1 (`Number.MAX_SAFE_INTEGER`) |
+| number with a fraction or exponent, e.g. `0.25`, `1e-7` | `Double` | |
+| `true` / `false` | `Boolean` | |
+| `null` | null value | |
+| object, array | rejected | `FluxnovaError` of type `RequestError` |
+
+A variable can be written again at any time: with the same value, another value, or a value of another type (the
+engine replaces it; `getHistory()` returns the last value). JavaScript does not distinguish `1500` from `1500.0`: both
+become `Long`. Conditions in JUEL compare numbers by value (`${amount > 1000}` works for both `Long` and `Double`).
+
+Inside the engine, expressions, listeners and input/output mappings can write other values (a list or a map from an
+input/output mapping, a `dateTime()` result, `${execution.variables}`): the engine stores them as Java-serialized
+objects, as on a JVM, and `getHistory()` returns their text form (`"[a, b]"`, `"{k=v}"`).
+
+### Errors
+
+Every rejection is a `FluxnovaError` (`ParseError` for models that do not deploy). Engine exceptions often wrap the
+real reason; `error.cause` is the deepest cause (`{type, message}`), `error.causes` the whole chain, and `error.message`
+ends with the deepest cause, for example:
+
+```text
+An exception occurred in the persistence layer. ... (caused by SomeException: the actual reason)
+```
+
+`error.type` is the simple name of the engine's exception, with the engine's own message in `error.engineMessage`: the
+same type and message as the same call on a JVM (the parity scenarios check it). The common ones:
+
+| Situation | `type` | Message (start) |
+|---|---|---|
+| `startProcess` with a key that is not deployed | `NullValueException` | `no processes deployed with key '…'` |
+| `startProcess` with an unknown `definitionId`; `deleteInstance` of an unknown instance | `NotFoundException` | `no deployed process definition found with id '…'`, `No process instance found for id '…'` |
+| a message no instance waits for, or that several instances wait for | `MismatchingMessageCorrelationException` | `Cannot correlate message '…'`, `ENGINE-13031 … 2 executions match …` |
+| a condition reads a missing variable, or a value it cannot compare (`"abc" > 1000`) | `ProcessEngineException` | `Unknown property used in expression …`, `Error while evaluating expression …`; `cause` is the JUEL exception |
+| a document that is not well-formed XML, or that the parser refuses | `ParseError` | `problems` with line and column |
+| an unknown task or external task id (also completing one twice), an unknown operation, a malformed request | `RequestError` | `No active task with id …`, `Unknown operation '…'` |
+| `setClock` with a text that is not an ISO-8601 instant | `DateTimeParseException` | `Text '…' could not be parsed …` |
+| a job keeps creating a job due now (a loop through an asynchronous step), 100 times in one call | `RunawayJobException` | `The job of activity '…' ran 100 times in one call without the clock moving …` |
 
 ### Example: parser errors
 
@@ -223,7 +292,7 @@ try {
 | Service task: external task | ✅ | fetch and complete from JavaScript |
 | Service task: JUEL expression, `resultVariable` | ✅ | |
 | Service task: Java class / delegate expression | ⚠️ | only classes compiled into the module (none of yours) |
-| Script task | ❌ | no script engine in the module |
+| Script task | ⚠️ | JUEL only (`scriptFormat="juel"`); no other script engine in the module |
 | Send, receive, manual task | ✅ | |
 | Business rule task (DMN) | ⚠️ | the DMN engine is included; one test of the Fluxnova suite covers it |
 | Exclusive, parallel, inclusive, event-based gateways | ✅ | conditions in JUEL |
@@ -233,8 +302,11 @@ try {
 | Message events, correlation by instance or business key | ✅ | |
 | Error, escalation, signal, compensation, conditional, link events | ✅ | covered by the Fluxnova suite |
 | Boundary events (interrupting and non-interrupting) | ✅ | |
-| Execution and task listeners as JUEL expressions | ✅ | |
-| Asynchronous continuations, job retries | ✅ | run with `executeDueJobs()` |
+| Execution and task listeners as JUEL expressions or JUEL scripts | ✅ | also on end events of subprocesses and called processes |
+| Task documentation | ✅ | `description` of tasks |
+| Asynchronous continuations, job retries | ✅ | run with `executeDueJobs()`; a failing job lowers its retries |
+| Incidents, failed jobs | ✅ | `getIncidents()`, `getJobs()`, `incidentIds` in the instance state |
+| Tokens waiting at a parallel or inclusive join | ✅ | `waitingAtJoin` in the instance state |
 | History (activity instances, variables) | ✅ | levels none / activity / audit / full |
 | Parser and deployment errors with positions | ✅ | |
 | DMN decisions, CMMN cases | ⚠️ | engines included and initialized; outside the BPMN packages of the suite run here |
@@ -257,17 +329,17 @@ try {
 
 ## Performance
 
-Medians of 3 cold runs on an Apple M-series laptop; full details, method and raw data in
-[docs/performance.md](docs/performance.md).
+Medians of 3 cold runs on an Apple M-series laptop (0.1.1; in brackets 0.1.0, before the reflection families); full
+details, method and raw data in [docs/performance.md](docs/performance.md).
 
 | | WebAssembly, Node | Chromium | WebKit | JVM, cold process |
 |---|---:|---:|---:|---:|
-| engine ready | 1.59 s | 1.31 s | 1.47 s | 3.61 s |
-| first deploy | 74 ms | 83 ms | 78 ms | 260 ms |
-| deploy (warm) | 9.5 ms | 11.9 ms | 14 ms | 25 ms |
-| complete a user task | 4.9 ms | 4.1 ms | 10 ms | 15 ms |
-| 5000 actions | 15.0 s | — | — | 11.2 s |
-| download (brotli / gzip) | 8.4 / 11.6 MB | | | |
+| engine ready | 1.69 s (1.59 s) | 1.43 s (1.31 s) | 1.44 s (1.47 s) | 3.61 s |
+| first deploy | 100 ms (74 ms) | 92 ms (83 ms) | 80 ms (78 ms) | 260 ms |
+| deploy (warm) | 9.5 ms (9.5 ms) | 11.9 ms (11.9 ms) | 14 ms (14 ms) | 25 ms |
+| complete a user task | 4.5 ms (4.9 ms) | 4.5 ms (4.1 ms) | 8 ms (10 ms) | 15 ms |
+| 5000 actions | 14.8 s (15.0 s) | — | — | 11.2 s |
+| download (brotli / gzip) | 10.3 / 14.4 MB (8.4 / 11.6 MB) | | | |
 
 ![start-up](docs/img/startup.svg)
 
@@ -295,16 +367,19 @@ CI fails when a measurement exceeds its budget in [`bench/budgets.json`](bench/b
 
 | Suite | Count | Result |
 |---|---:|---|
-| Java unit tests (JUnit 5) | 15 | pass |
-| JavaScript unit tests | 7 | pass |
-| Integration scenarios in Node (same thread and worker thread) | 9 × 2 | pass |
-| Parity JVM ↔ WebAssembly (identical traces) | 9 | pass |
-| Browser: Chromium, WebKit, Firefox × page and Web Worker | 9 × 6 | pass, identical to the JVM |
-| Fluxnova engine test suite (BPMN packages) inside WebAssembly | 1737 | 1567 pass; same outcome as the JVM for 1735 |
+| Java unit tests (JUnit 5) | 24 | pass |
+| JavaScript unit tests | 9 | pass |
+| Integration scenarios in Node (same thread and worker thread), error paths included | 21 × 2 | pass |
+| Parity JVM ↔ WebAssembly (identical traces, error types and messages included) | 21 | pass |
+| Reflection families: the engine's reflective operation on every member, WebAssembly ↔ JVM | 11 families, 3,441 members, 9 serialization round trips | identical |
+| Browser: Chromium, WebKit, Firefox × page and Web Worker | 21 × 6 | pass, identical to the JVM |
+| Fluxnova engine test suite (BPMN packages) inside WebAssembly | 1737 | 1567 pass; same outcome as the JVM for 1735; same outcome and same engine exception types for 1732 |
 
 ![Fluxnova test suite](docs/img/suite-results.svg)
 
-The two tests whose outcome differs need threads or operating-system processes. The failures common to both sides come
+The two tests whose outcome differs need threads or operating-system processes. The three more that differ in the
+exception types fail on both sides: on the JVM they cannot read a script file inside a jar as a path, in WebAssembly
+they read it and find no JavaScript engine. The failures common to both sides come
 from integrations that are deliberately not on the class path (script engines, Spring, JavaMail). Full breakdown, and
 how the suite is run inside WebAssembly: [docs/testing.md](docs/testing.md) and
 [docs/suite-results.md](docs/suite-results.md).
@@ -315,12 +390,13 @@ how the suite is run inside WebAssembly: [docs/testing.md](docs/testing.md) and
 scripts/build.sh          # GraalVM with Web Image from source (first time: minutes), then the module: dist/
 scripts/test-unit.sh      # unit tests
 npm ci --prefix tests && (cd tests && npx playwright install chromium webkit firefox)
-node --test tests/integration/wasm.test.mjs tests/integration/parity.test.mjs
+node --test tests/integration/wasm.test.mjs tests/integration/parity.test.mjs tests/integration/reflection.test.mjs
 node tests/integration/write-jvm-trace.mjs build/jvm-trace.json && node tests/browser/run.mjs --jvm-trace build/jvm-trace.json
 scripts/build-suite.sh    # the Fluxnova suite on the JVM and in WebAssembly
 ```
 
-Linux x86_64 and macOS arm64. Every input is pinned with its SHA-256 in [`versions.env`](versions.env) and
+The build targets Linux x86_64 and macOS arm64; this release was built and tested on macOS arm64, and the Linux
+build is the one defined in the CI workflow, which has not run yet. Every input is pinned with its SHA-256 in [`versions.env`](versions.env) and
 [`deps.lock`](deps.lock); downloads are cached in `.cache/` (or `$FLUXNOVA_WASM_CACHE`). Details:
 [docs/build.md](docs/build.md).
 
@@ -346,7 +422,11 @@ Fluxnova or GraalVM; all are explained in [docs/build.md](docs/build.md#problems
    localization implementation (`-H:-LocalizationSubstituteLoadLookup`).
 4. **No stack walking in the browser**: one access check that still expected a caller class is turned into a no-op by
    a one-method substitution, like the other checks the WebAssembly backend already removes.
-5. **Reflection in a closed world**: the metadata is recorded by the tracing agent while every scenario runs on a JVM.
+5. **Reflection in a closed world**: the metadata is recorded by the tracing agent while every scenario runs on a JVM,
+   and completed by the engine's **reflection families** (exceptions, loggers, managers, MyBatis types, query
+   parameters, what expressions can call, serialized values, service providers, resources), derived from the engine's
+   own code so that paths no recording executed work too. A check fails the build when the metadata misses a member of
+   a family, and a test runs the engine's reflective operation on every member in WebAssembly and on the JVM.
 
 ## Troubleshooting
 
@@ -355,6 +435,7 @@ Fluxnova or GraalVM; all are explained in [docs/build.md](docs/build.md#problems
 | `CompileError` / `WebAssembly.instantiate` fails | the runtime lacks WasmGC or exception handling: use Node 22+ or a current browser |
 | `fluxnova-wasm: cannot load .../fluxnova-engine.js` | the files are not served next to `index.js`; pass `baseUrl` |
 | The `.wasm` loads slowly or fails in the browser | serve it with `Content-Type: application/wasm`; enable brotli/gzip |
+| An instance does not move on after `advanceClock()` | a job failed: `failedJobs` in the result; `getJobs()` shows the retries left and the message, `getIncidents()` the incident once no retries are left |
 | `ENGINE-12018 History Time To Live (TTL) cannot be null` | add `historyTimeToLive` to your process, or `createEngine({ enforceHistoryTimeToLive: false })` |
 | `Unknown property used in expression` | a variable read by a condition is missing: pass it with `completeTask`/`startProcess` |
 | A timer never fires | there is no background executor: call `advanceClock()`, `setClock()` or `executeDueJobs()` |

@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fluxnova-wasm"
+version = "0.1.0"
+description = "The Fluxnova BPMN engine compiled to WebAssembly, for Python: no JVM, no Node.js"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.md", "licenses/*"]
+requires-python = ">=3.11"
+authors = [{ name = "The fluxnova-wasm authors" }]
+keywords = ["bpmn", "workflow", "process engine", "fluxnova", "camunda", "webassembly", "wasm"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+# The only dependency: V8 embedded in the process (prebuilt wheels for macOS, Linux glibc/musl, Windows; x86_64 and arm64).
+dependencies = ["mini-racer>=0.14.1,<0.15"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+fluxnova = "fluxnova_wasm.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mapo80/fluxnova-wasm"
+Source = "https://github.com/mapo80/fluxnova-wasm/tree/main/sdk/python"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fluxnova_wasm = ["py.typed", "_assets/*", "_conformance_data/*.json", "_conformance_data/*/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["engine: starts a real engine (needs the module)"]

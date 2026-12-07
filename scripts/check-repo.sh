@@ -13,7 +13,7 @@ if git rev-parse --is-inside-work-tree >/dev/null 2>&1 && [[ "$(git rev-parse --
 else
   list_files() {
     find . -type f -not -path './.git/*' -not -path '*/node_modules/*' -not -path './dist/*' \
-      -not -path './build/*' -not -path './.cache/*' | sed 's|^\./||' | sort
+      -not -path './build/*' -not -path './.cache/*' -not -path '*/__pycache__/*' | sed 's|^\./||' | sort
   }
 fi
 FILES=()

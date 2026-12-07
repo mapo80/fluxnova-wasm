@@ -1,0 +1,400 @@
+{
+ "format": 1,
+ "id": "22-cycle-timers",
+ "name": "ISO 8601 cycle timers: R3/PT1H and R/P1D on non-interrupting boundary events",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "since": "0.1.1",
+ "note": "ISO 8601 cycle timers failed at their first firing in module 0.1.0 (fixed in 0.1.1).",
+ "files": [
+  "cycle-timers.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "cycle-timers.bpmn"
+    }
+   }
+  },
+  {
+   "do": "setClock",
+   "args": {
+    "time": "2030-01-01T08:00:00Z"
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "cycleTimers"
+   },
+   "as": "s"
+  },
+  {
+   "let": "id",
+   "value": "${s.instanceId}"
+  },
+  {
+   "record": "start",
+   "value": {
+    "active": "${s.activeActivityIds}",
+    "timers": "${s.timers.*.dueDate}"
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 3601000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "st"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "ts"
+  },
+  {
+   "record": "+1h",
+   "value": {
+    "executed": "${c.executedJobs}",
+    "failed": "${c.failedJobs}",
+    "tasks": {
+     "remind": {
+      "$count": "${ts}",
+      "where": {
+       "key": "remind"
+      }
+     },
+     "report": {
+      "$count": "${ts}",
+      "where": {
+       "key": "report"
+      }
+     }
+    },
+    "timers": "${st.timers.*.dueDate}",
+    "incidents": "${st.incidentIds.#}"
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 7200000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "st"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "ts"
+  },
+  {
+   "record": "+2h",
+   "value": {
+    "executed": "${c.executedJobs}",
+    "failed": "${c.failedJobs}",
+    "tasks": {
+     "remind": {
+      "$count": "${ts}",
+      "where": {
+       "key": "remind"
+      }
+     },
+     "report": {
+      "$count": "${ts}",
+      "where": {
+       "key": "report"
+      }
+     }
+    },
+    "timers": "${st.timers.*.dueDate}",
+    "incidents": "${st.incidentIds.#}"
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 18000000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "st"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "ts"
+  },
+  {
+   "record": "+5h",
+   "value": {
+    "executed": "${c.executedJobs}",
+    "failed": "${c.failedJobs}",
+    "tasks": {
+     "remind": {
+      "$count": "${ts}",
+      "where": {
+       "key": "remind"
+      }
+     },
+     "report": {
+      "$count": "${ts}",
+      "where": {
+       "key": "report"
+      }
+     }
+    },
+    "timers": "${st.timers.*.dueDate}",
+    "incidents": "${st.incidentIds.#}"
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 86400000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "st"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "ts"
+  },
+  {
+   "record": "+1 day",
+   "value": {
+    "executed": "${c.executedJobs}",
+    "failed": "${c.failedJobs}",
+    "tasks": {
+     "remind": {
+      "$count": "${ts}",
+      "where": {
+       "key": "remind"
+      }
+     },
+     "report": {
+      "$count": "${ts}",
+      "where": {
+       "key": "report"
+      }
+     }
+    },
+    "timers": "${st.timers.*.dueDate}",
+    "incidents": "${st.incidentIds.#}"
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 172800000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "st"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "ts"
+  },
+  {
+   "record": "+2 days",
+   "value": {
+    "executed": "${c.executedJobs}",
+    "failed": "${c.failedJobs}",
+    "tasks": {
+     "remind": {
+      "$count": "${ts}",
+      "where": {
+       "key": "remind"
+      }
+     },
+     "report": {
+      "$count": "${ts}",
+      "where": {
+       "key": "report"
+      }
+     }
+    },
+    "timers": "${st.timers.*.dueDate}",
+    "incidents": "${st.incidentIds.#}"
+   }
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "ts"
+  },
+  {
+   "let": "work",
+   "value": {
+    "$find": "${ts}",
+    "where": {
+     "key": "work"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${work.id}"
+   },
+   "as": "done"
+  },
+  {
+   "record": "work done",
+   "value": {
+    "active": "${done.activeActivityIds}",
+    "timers": "${done.timers.#}"
+   }
+  }
+ ],
+ "expected": [
+  [
+   "start",
+   {
+    "active": [
+     "work"
+    ],
+    "timers": [
+     "2030-01-02T08:00:00Z",
+     "2030-01-01T09:00:00Z"
+    ]
+   }
+  ],
+  [
+   "+1h",
+   {
+    "executed": 1,
+    "failed": 0,
+    "tasks": {
+     "remind": 1,
+     "report": 0
+    },
+    "timers": [
+     "2030-01-02T08:00:00Z",
+     "2030-01-01T10:00:00Z"
+    ],
+    "incidents": 0
+   }
+  ],
+  [
+   "+2h",
+   {
+    "executed": 2,
+    "failed": 0,
+    "tasks": {
+     "remind": 3,
+     "report": 0
+    },
+    "timers": [
+     "2030-01-02T08:00:00Z"
+    ],
+    "incidents": 0
+   }
+  ],
+  [
+   "+5h",
+   {
+    "executed": 0,
+    "failed": 0,
+    "tasks": {
+     "remind": 3,
+     "report": 0
+    },
+    "timers": [
+     "2030-01-02T08:00:00Z"
+    ],
+    "incidents": 0
+   }
+  ],
+  [
+   "+1 day",
+   {
+    "executed": 1,
+    "failed": 0,
+    "tasks": {
+     "remind": 3,
+     "report": 1
+    },
+    "timers": [
+     "2030-01-03T08:00:00Z"
+    ],
+    "incidents": 0
+   }
+  ],
+  [
+   "+2 days",
+   {
+    "executed": 2,
+    "failed": 0,
+    "tasks": {
+     "remind": 3,
+     "report": 3
+    },
+    "timers": [
+     "2030-01-05T08:00:00Z"
+    ],
+    "incidents": 0
+   }
+  ],
+  [
+   "work done",
+   {
+    "active": [
+     "remind",
+     "remind",
+     "remind",
+     "report",
+     "report",
+     "report"
+    ],
+    "timers": 0
+   }
+  ]
+ ]
+}

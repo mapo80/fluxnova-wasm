@@ -1,0 +1,115 @@
+{
+ "format": 1,
+ "id": "19-batch-envelopes",
+ "name": "batch: results in order, errors in place, going on after an error, nested results",
+ "status": "stable",
+ "since": "0.1.1",
+ "note": "Module 0.1.0 reported an unknown process key with another exception type, and clock results have failedJobs from 0.1.1.",
+ "files": [
+  "order.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "order.bpmn"
+    }
+   }
+  },
+  {
+   "do": "batch",
+   "args": {
+    "commands": [
+     {
+      "op": "startProcess",
+      "key": "order",
+      "businessKey": "b-1"
+     },
+     {
+      "op": "startProcess",
+      "key": "missing"
+     },
+     {
+      "op": "getClock"
+     },
+     {
+      "op": "getTasks"
+     }
+    ],
+    "stopOnError": false
+   },
+   "as": "r"
+  },
+  {
+   "record": "oks",
+   "value": "${r.*.ok}"
+  },
+  {
+   "record": "second error",
+   "value": {
+    "$pick": "${r.1.error}",
+    "fields": [
+     "type"
+    ]
+   }
+  },
+  {
+   "record": "clock",
+   "value": "${r.2.result}"
+  },
+  {
+   "record": "tasks",
+   "value": {
+    "$map": "${r.3.result.tasks}",
+    "item": "${item.key}"
+   }
+  },
+  {
+   "do": "batch",
+   "args": {
+    "commands": []
+   },
+   "as": "empty"
+  },
+  {
+   "record": "empty batch",
+   "value": "${empty}"
+  }
+ ],
+ "expected": [
+  [
+   "oks",
+   [
+    true,
+    false,
+    true,
+    true
+   ]
+  ],
+  [
+   "second error",
+   {
+    "type": "NullValueException"
+   }
+  ],
+  [
+   "clock",
+   {
+    "time": "2030-01-01T00:00:00Z",
+    "executedJobs": 0,
+    "failedJobs": 0
+   }
+  ],
+  [
+   "tasks",
+   [
+    "enterOrder"
+   ]
+  ],
+  [
+   "empty batch",
+   []
+  ]
+ ]
+}

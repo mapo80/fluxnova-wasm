@@ -1,0 +1,108 @@
+{
+ "format": 1,
+ "id": "06-call-activity",
+ "name": "call activity with variable mapping and an expression service task",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "files": [
+  "call-activity.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "call-activity.bpmn"
+    }
+   },
+   "as": "d"
+  },
+  {
+   "record": "definitions",
+   "value": "${d.processDefinitions.*.key}"
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "parent",
+    "variables": {
+     "input": 21
+    }
+   },
+   "as": "parent"
+  },
+  {
+   "record": "parent waits in",
+   "value": "${parent.activeActivityIds}"
+  },
+  {
+   "do": "getTasks",
+   "as": "all"
+  },
+  {
+   "let": "child",
+   "value": {
+    "$find": "${all}",
+    "where": {
+     "key": "work"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${child.id}"
+   }
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${parent.instanceId}"
+   },
+   "as": "p"
+  },
+  {
+   "record": "parent after child",
+   "value": "${p.activeActivityIds}"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${parent.instanceId}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "parent variables",
+   "value": "${h.variables}"
+  }
+ ],
+ "expected": [
+  [
+   "definitions",
+   [
+    "child",
+    "parent"
+   ]
+  ],
+  [
+   "parent waits in",
+   [
+    "callChild"
+   ]
+  ],
+  [
+   "parent after child",
+   [
+    "check"
+   ]
+  ],
+  [
+   "parent variables",
+   {
+    "input": 21,
+    "output": 42
+   }
+  ]
+ ]
+}

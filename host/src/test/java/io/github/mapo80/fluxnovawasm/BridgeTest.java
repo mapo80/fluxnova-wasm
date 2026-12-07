@@ -129,4 +129,135 @@ class BridgeTest {
         Map<String, Object> deployed = result("{\"op\":\"deploy\",\"xml\":" + Json.write(prepared.get("xml")) + "}");
         assertEquals(1, ((List<?>) deployed.get("processDefinitions")).size());
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void errorsCarryTheChainOfCauses() {
+        Exception failure = new IllegalArgumentException("outer", new RuntimeException("middle", new IllegalStateException("inner")));
+        Map<String, Object> error = Bridge.describe(failure);
+        assertEquals("IllegalArgumentException", error.get("type"));
+        assertEquals("java.lang.IllegalStateException", ((Map<String, Object>) error.get("cause")).get("type"));
+        assertEquals("inner", ((Map<String, Object>) error.get("cause")).get("message"));
+        assertEquals(2, ((List<Object>) error.get("causes")).size());
+        assertFalse(Bridge.describe(new IllegalStateException("alone")).containsKey("cause"));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void variablesKeepTheirTypesAcrossUpdates() {
+        result("{\"op\":\"deploy\",\"xml\":" + Json.write(SelfTest.ORDER) + "}");
+        Map<String, Object> s = result("{\"op\":\"startProcess\",\"key\":\"order\",\"variables\":{\"amount\":1500,\"big\":3000000000,\"ratio\":0.25}}");
+        String instance = (String) s.get("instanceId");
+        s = result("{\"op\":\"completeTask\",\"taskId\":" + Json.write(SelfTest.firstId(s, "tasks")) + ",\"variables\":{\"amount\":1500}}");
+        s = result("{\"op\":\"completeTask\",\"taskId\":" + Json.write(SelfTest.firstId(s, "tasks")) + ",\"variables\":{\"amount\":1500,\"approved\":true}}");
+        assertEquals(List.of("register"), s.get("activeActivityIds"));
+        Map<String, Object> vars = (Map<String, Object>) result("{\"op\":\"getHistory\",\"instanceId\":" + Json.write(instance) + "}").get("variables");
+        assertEquals(1500L, vars.get("amount"));
+        assertEquals(3000000000L, vars.get("big"));
+        assertEquals(0.25, vars.get("ratio"));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void engineExceptionsKeepTheirTypeAndMessage() {
+        Map<String, Object> e = envelope("{\"op\":\"startProcess\",\"key\":\"noSuchProcess\"}");
+        Map<String, Object> error = (Map<String, Object>) e.get("error");
+        assertEquals("NullValueException", error.get("type"));
+        assertTrue(String.valueOf(error.get("message")).contains("noSuchProcess"), String.valueOf(error.get("message")));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void probeReflectionReportsWhatTheEngineDoes() {
+        Map<String, Object> inventory = Map.of(
+                "exceptions", List.of("org.finos.fluxnova.bpm.engine.exception.NullValueException"),
+                "bundles", List.of("org.finos.fluxnova.bpm.impl.juel.misc.LocalStrings"));
+        Map<String, Object> r = result("{\"op\":\"probeReflection\",\"details\":true,\"roundTrip\":[\"variables\"],\"inventory\":"
+                + Json.write(inventory) + "}");
+        List<Object> lines = (List<Object>) ((Map<String, Object>) r.get("exceptions")).get("org.finos.fluxnova.bpm.engine.exception.NullValueException");
+        assertTrue(lines.contains("new org.finos.fluxnova.bpm.engine.exception.NullValueException: probe"), lines::toString);
+        assertTrue(String.valueOf(((Map<String, Object>) r.get("roundTrip")).get("variables")).startsWith("org.finos.fluxnova.bpm.engine.variable.impl.VariableMapImpl"));
+    }
+
+    @Test
+    void theReflectionFamiliesAreInTheCommittedMetadata() throws Exception {
+        // the same check as `Cli reflection-check`: a family member missing from native/engine is a failure
+        String path = System.getProperty("fluxnova.metadata", "native/engine/reachability-metadata.json");
+        List<String> missing = ReflectionFamilies.check(path);
+        assertTrue(missing.isEmpty(), () -> missing.size() + " missing, first: " + missing.subList(0, Math.min(10, missing.size())));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void theCheckReportsARegistrationThatIsMissing() throws Exception {
+        // the kind of gap behind the 0.1.1 fixes: an entity whose accessors MyBatis reads (a task's description)
+        String path = System.getProperty("fluxnova.metadata", "native/engine/reachability-metadata.json");
+        Map<String, Object> metadata = Json.parseObject(java.nio.file.Files.readString(java.nio.file.Path.of(path)));
+        String task = "org.finos.fluxnova.bpm.engine.impl.persistence.entity.TaskEntity";
+        ((List<Object>) metadata.get("reflection")).removeIf(e -> task.equals(((Map<String, Object>) e).get("type")));
+        java.nio.file.Path copy = java.nio.file.Files.createTempFile("metadata", ".json");
+        try {
+            java.nio.file.Files.writeString(copy, Json.write(metadata));
+            List<String> missing = ReflectionFamilies.check(copy.toString());
+            assertTrue(missing.contains("mybatis: " + task + " allDeclaredMethods"), () -> "not reported: " + missing);
+        } finally {
+            java.nio.file.Files.delete(copy);
+        }
+    }
+
+    static final String ASYNC_LOOP = """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="urn:test">
+              <process id="loop" isExecutable="true" camunda:historyTimeToLive="P1D">
+                <startEvent id="start"/>
+                <sequenceFlow id="f1" sourceRef="start" targetRef="step"/>
+                <serviceTask id="step" camunda:asyncBefore="true" camunda:expression="${true}"/>
+                <sequenceFlow id="f2" sourceRef="step" targetRef="step"/>
+              </process>
+            </definitions>
+            """;
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void aJobThatKeepsSchedulingItselfStopsTheCall() {
+        int limit = Bridge.runawayLimit;
+        Bridge.runawayLimit = 5;
+        try {
+            result("{\"op\":\"deploy\",\"xml\":" + Json.write(ASYNC_LOOP) + "}");
+            result("{\"op\":\"startProcess\",\"key\":\"loop\"}");
+            Map<String, Object> e = envelope("{\"op\":\"advanceClock\",\"ms\":1000}");
+            assertEquals(Boolean.FALSE, e.get("ok"));
+            Map<String, Object> error = (Map<String, Object>) e.get("error");
+            assertEquals("RunawayJobException", error.get("type"));
+            assertTrue(String.valueOf(error.get("message")).contains("activity 'step'"), String.valueOf(error.get("message")));
+            assertTrue(String.valueOf(error.get("message")).contains("ran 5 times"), String.valueOf(error.get("message")));
+            // the engine is still usable and the job is still there
+            List<Object> jobs = (List<Object>) result("{\"op\":\"getJobs\"}").get("jobs");
+            assertEquals(1, jobs.size());
+        } finally {
+            Bridge.runawayLimit = limit;
+            result("{\"op\":\"reset\"}");
+        }
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void exploreReachesEveryBranchOfTheOrderExample() {
+        Map<String, Object> d = result("{\"op\":\"deploy\",\"xml\":" + Json.write(SelfTest.ORDER) + "}");
+        String id = (String) ((Map<String, Object>) ((List<Object>) d.get("processDefinitions")).get(0)).get("id");
+        Map<String, Object> r = result("{\"op\":\"explore\",\"definitionId\":" + Json.write(id) + ",\"cases\":4}");
+        assertEquals(Map.of(), r.get("errors"), r::toString);
+        assertEquals(r.get("flowNodes"), r.get("reachedFlowNodes"), r::toString);
+    }
+
+    @Test
+    void conditionValuesSatisfyOrFalsifyComparisons() {
+        Map<String, Object> v = new java.util.LinkedHashMap<>();
+        Simulation.values("${amount > 1000}", true, v);
+        Simulation.values("${status == 'open'}", false, v);
+        Simulation.values("${!approved}", true, v);
+        Simulation.values("${ratio le 0.5}", false, v);
+        assertEquals(Map.of("amount", 1001L, "status", "__other__", "approved", false, "ratio", 1.5), v);
+    }
 }

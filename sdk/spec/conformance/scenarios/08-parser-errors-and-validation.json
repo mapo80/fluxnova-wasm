@@ -1,0 +1,108 @@
+{
+ "format": 1,
+ "id": "08-parser-errors-and-validation",
+ "name": "parser errors of a broken model, validation without deploying",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "files": [
+  "broken.bpmn",
+  "order.bpmn"
+ ],
+ "steps": [
+  {
+   "catch": "deploy",
+   "args": {
+    "xml": {
+     "$file": "broken.bpmn"
+    },
+    "name": "broken.bpmn"
+   },
+   "as": "e"
+  },
+  {
+   "record": "problems",
+   "value": {
+    "$problemCodes": "${e.problems}"
+   }
+  },
+  {
+   "do": "validate",
+   "args": {
+    "xml": {
+     "$file": "broken.bpmn"
+    }
+   },
+   "as": "v"
+  },
+  {
+   "record": "validate broken",
+   "value": {
+    "valid": "${v.valid}",
+    "count": "${v.problems.#}"
+   }
+  },
+  {
+   "do": "validate",
+   "args": {
+    "xml": {
+     "$file": "order.bpmn"
+    }
+   },
+   "as": "ok"
+  },
+  {
+   "record": "validate order",
+   "value": {
+    "valid": "${ok.valid}",
+    "definitions": "${ok.processDefinitions.*.key}"
+   }
+  }
+ ],
+ "expected": [
+  [
+   "problems",
+   [
+    {
+     "line": 11,
+     "column": 15,
+     "elementId": null,
+     "code": "cvc-id.1"
+    },
+    {
+     "line": 3,
+     "column": 44,
+     "elementId": "broken",
+     "code": "ENGINE-12018"
+    },
+    {
+     "line": 6,
+     "column": 51,
+     "elementId": "calculate",
+     "code": "One of the attributes 'class', 'delegate"
+    },
+    {
+     "line": 8,
+     "column": 62,
+     "elementId": "wait",
+     "code": "Timer needs configuration (either timeDa"
+    }
+   ]
+  ],
+  [
+   "validate broken",
+   {
+    "valid": false,
+    "count": 4
+   }
+  ],
+  [
+   "validate order",
+   {
+    "valid": true,
+    "definitions": [
+     "order"
+    ]
+   }
+  ]
+ ]
+}

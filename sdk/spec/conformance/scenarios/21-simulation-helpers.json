@@ -1,0 +1,156 @@
+{
+ "format": 1,
+ "id": "21-simulation-helpers",
+ "name": "simulation helpers: explore drives cases automatically; makeExecutable turns a draft into a deployable model",
+ "status": "stable",
+ "files": [
+  "parallel.bpmn",
+  "order.bpmn",
+  "not-executable.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "parallel.bpmn"
+    }
+   },
+   "as": "d"
+  },
+  {
+   "do": "explore",
+   "args": {
+    "definitionId": "${d.processDefinitions.0.id}",
+    "cases": 6,
+    "maxSteps": 50
+   },
+   "as": "x"
+  },
+  {
+   "record": "explore parallel",
+   "value": {
+    "$pick": "${x}",
+    "fields": [
+     "cases",
+     "actions",
+     "flowNodes",
+     "reachedFlowNodes",
+     "stops",
+     "errors",
+     "errorMessages"
+    ]
+   }
+  },
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "order.bpmn"
+    }
+   },
+   "as": "d"
+  },
+  {
+   "do": "explore",
+   "args": {
+    "definitionId": "${d.processDefinitions.0.id}",
+    "cases": 4,
+    "variables": {
+     "customer": "sim"
+    },
+    "maxSteps": 50
+   },
+   "as": "x"
+  },
+  {
+   "record": "explore order",
+   "value": {
+    "$pick": "${x}",
+    "fields": [
+     "cases",
+     "actions",
+     "flowNodes",
+     "reachedFlowNodes",
+     "stops",
+     "errors",
+     "errorMessages"
+    ]
+   }
+  },
+  {
+   "do": "makeExecutable",
+   "args": {
+    "xml": {
+     "$file": "not-executable.bpmn"
+    }
+   },
+   "as": "m"
+  },
+  {
+   "record": "make executable",
+   "value": {
+    "variables": "${m.variables}",
+    "applied": "${m.applied}"
+   }
+  },
+  {
+   "do": "deploy",
+   "args": {
+    "xml": "${m.xml}",
+    "name": "made-executable.bpmn"
+   },
+   "as": "d"
+  },
+  {
+   "record": "the result deploys",
+   "value": "${d.processDefinitions.*.key}"
+  }
+ ],
+ "expected": [
+  [
+   "explore parallel",
+   {
+    "cases": 6,
+    "actions": 18,
+    "flowNodes": 7,
+    "reachedFlowNodes": 7,
+    "stops": {
+     "ended": 6
+    },
+    "errors": {},
+    "errorMessages": {}
+   }
+  ],
+  [
+   "explore order",
+   {
+    "cases": 4,
+    "actions": 18,
+    "flowNodes": 8,
+    "reachedFlowNodes": 8,
+    "stops": {
+     "ended": 4
+    },
+    "errors": {},
+    "errorMessages": {}
+   }
+  ],
+  [
+   "make executable",
+   {
+    "variables": {},
+    "applied": {
+     "historyTimeToLive=P1D": 1,
+     "isExecutable=true": 1
+    }
+   }
+  ],
+  [
+   "the result deploys",
+   [
+    "sketch"
+   ]
+  ]
+ ]
+}

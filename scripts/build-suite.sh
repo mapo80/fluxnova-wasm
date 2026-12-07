@@ -68,7 +68,9 @@ if [[ ! -f "$META/reachability-metadata.json" || "${RETRACE:-0}" == 1 ]]; then
   "$CE_HOME/bin/java" -agentlib:native-image-agent=config-output-dir="$META.rec" -cp "$CLASSES:$CP" \
     io.github.mapo80.fluxnovawasm.suite.SuiteRunner >/dev/null 2>&1 || true
   mkdir -p "$META"
-  python3 "$ROOT/scripts/merge_metadata.py" "$META.rec/reachability-metadata.json" "$ROOT/native/suite-additions.json" "$META/reachability-metadata.json"
+  # the suite image carries the engine's own metadata too (additions and reflection families), as the shipped module does
+  python3 "$ROOT/scripts/merge_metadata.py" "$META.rec/reachability-metadata.json" "$ROOT/native/suite-additions.json" \
+    "$ROOT/native/engine-additions.json" "$ROOT/native/engine-reflection-families.json" "$META/reachability-metadata.json"
 fi
 
 # 4. WebAssembly image of runner + test classes + engine

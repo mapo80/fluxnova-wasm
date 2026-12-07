@@ -53,7 +53,7 @@ jobs:
           npm ci --prefix tests
           (cd tests && npx playwright install --with-deps chromium webkit firefox)
       - name: Integration tests in Node (same thread, worker thread) and JVM/WebAssembly parity
-        run: node --test tests/integration/wasm.test.mjs tests/integration/parity.test.mjs
+        run: node --test tests/integration/wasm.test.mjs tests/integration/parity.test.mjs tests/integration/reflection.test.mjs
       - name: Browser tests (Chromium, WebKit, Firefox; page and Web Worker) with JVM parity
         run: |
           node tests/integration/write-jvm-trace.mjs build/jvm-trace.json

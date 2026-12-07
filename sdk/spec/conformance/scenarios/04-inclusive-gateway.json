@@ -1,0 +1,121 @@
+{
+ "format": 1,
+ "id": "04-inclusive-gateway",
+ "name": "inclusive gateway: several conditions true, then default only",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "files": [
+  "inclusive.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "inclusive.bpmn"
+    }
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "inclusive",
+    "variables": {
+     "email": true,
+     "sms": true
+    }
+   },
+   "as": "s"
+  },
+  {
+   "record": "email+sms",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "_tasks"
+  },
+  {
+   "let": "t",
+   "value": {
+    "$find": "${_tasks}",
+    "where": {
+     "key": "sendEmail"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${t.id}"
+   },
+   "as": "s"
+  },
+  {
+   "record": "after email",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "_tasks"
+  },
+  {
+   "let": "t",
+   "value": {
+    "$find": "${_tasks}",
+    "where": {
+     "key": "sendSms"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${t.id}"
+   },
+   "as": "s"
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "inclusive",
+    "variables": {
+     "email": false,
+     "sms": false
+    }
+   },
+   "as": "s"
+  },
+  {
+   "record": "none true",
+   "value": "${s.activeActivityIds}"
+  }
+ ],
+ "expected": [
+  [
+   "email+sms",
+   [
+    "sendEmail",
+    "sendSms"
+   ]
+  ],
+  [
+   "after email",
+   [
+    "sendSms"
+   ]
+  ],
+  [
+   "none true",
+   [
+    "archive"
+   ]
+  ]
+ ]
+}

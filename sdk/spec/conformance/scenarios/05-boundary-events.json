@@ -1,0 +1,310 @@
+{
+ "format": 1,
+ "id": "05-boundary-events",
+ "name": "boundary events: non-interrupting and interrupting timers, error end event caught on a subprocess",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "files": [
+  "boundary.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "boundary.bpmn"
+    }
+   }
+  },
+  {
+   "do": "setClock",
+   "args": {
+    "time": "2030-01-01T08:00:00Z"
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "boundary"
+   },
+   "as": "s"
+  },
+  {
+   "record": "start",
+   "value": {
+    "active": "${s.activeActivityIds}",
+    "timers": "${s.timers.#}"
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 3601000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "st"
+  },
+  {
+   "record": "reminder fired",
+   "value": {
+    "executed": "${c.executedJobs}",
+    "active": "${st.activeActivityIds}"
+   }
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "_tasks"
+  },
+  {
+   "let": "t",
+   "value": {
+    "$find": "${_tasks}",
+    "where": {
+     "key": "remind"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${t.id}"
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 10800000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "s"
+  },
+  {
+   "record": "deadline fired",
+   "value": {
+    "executed": "${c.executedJobs}",
+    "active": "${s.activeActivityIds}"
+   }
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "_tasks"
+  },
+  {
+   "let": "t",
+   "value": {
+    "$find": "${_tasks}",
+    "where": {
+     "key": "escalate"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${t.id}"
+   },
+   "as": "s"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "history escalated",
+   "value": {
+    "$activities": "${h}"
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "boundary"
+   },
+   "as": "s"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "_tasks"
+  },
+  {
+   "let": "t",
+   "value": {
+    "$find": "${_tasks}",
+    "where": {
+     "key": "answer"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${t.id}"
+   },
+   "as": "s"
+  },
+  {
+   "record": "in subprocess",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "_tasks"
+  },
+  {
+   "let": "t",
+   "value": {
+    "$find": "${_tasks}",
+    "where": {
+     "key": "charge"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${t.id}",
+    "variables": {
+     "charged": false
+    }
+   },
+   "as": "s"
+  },
+  {
+   "record": "error caught",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "_tasks"
+  },
+  {
+   "let": "t",
+   "value": {
+    "$find": "${_tasks}",
+    "where": {
+     "key": "handleFailure"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${t.id}"
+   },
+   "as": "s"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "history error",
+   "value": {
+    "$activities": "${h}"
+   }
+  }
+ ],
+ "expected": [
+  [
+   "start",
+   {
+    "active": [
+     "answer"
+    ],
+    "timers": 2
+   }
+  ],
+  [
+   "reminder fired",
+   {
+    "executed": 1,
+    "active": [
+     "answer",
+     "remind"
+    ]
+   }
+  ],
+  [
+   "deadline fired",
+   {
+    "executed": 1,
+    "active": [
+     "escalate"
+    ]
+   }
+  ],
+  [
+   "history escalated",
+   [
+    "start",
+    "answer(canceled)",
+    "reminder",
+    "remind",
+    "reminderDone",
+    "deadline",
+    "escalate",
+    "escalated"
+   ]
+  ],
+  [
+   "in subprocess",
+   [
+    "charge"
+   ]
+  ],
+  [
+   "error caught",
+   [
+    "handleFailure"
+   ]
+  ],
+  [
+   "history error",
+   [
+    "start",
+    "answer",
+    "payment(canceled)",
+    "paymentStart",
+    "charge",
+    "chargeOk",
+    "failed(canceled)",
+    "onPaymentFailed",
+    "handleFailure",
+    "done"
+   ]
+  ]
+ ]
+}

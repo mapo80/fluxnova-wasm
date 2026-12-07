@@ -20,15 +20,17 @@ gateway; "5000 actions" = 1250 cases of a parallel-gateway process (start, two t
 
 ## Final numbers
 
+0.1.1, from a clean copy (in brackets: 0.1.0, before the reflection families):
+
 | | WebAssembly, Node | WebAssembly, Chromium | WebAssembly, WebKit | JVM (cold process) |
 |---|---:|---:|---:|---:|
-| engine ready (load, compile, engine build) | **1.59 s** | **1.31 s** | **1.47 s** | 3.61 s (process start + engine build) |
-| first deploy | 74 ms | 83 ms | 78 ms | 260 ms |
-| deploy (warm) | 9.5 ms | 11.9 ms | 14 ms | 25 ms |
-| start an instance | 3.6 ms | - | - | 13 ms |
-| complete a user task (gateway included) | 4.9 ms | 4.1 ms | 10 ms | 15 ms |
-| 5000 actions | 15.0 s | (1000: 2.8 s) | (1000: 4.6 s) | 11.2 s |
-| explore, 200 cases | 2.45 s | - | - | 1.58 s |
+| engine ready (load, compile, engine build) | **1.69 s** (1.59 s) | **1.43 s** (1.31 s) | **1.44 s** (1.47 s) | 3.61 s (process start + engine build) |
+| first deploy | 100 ms (74 ms) | 92 ms (83 ms) | 80 ms (78 ms) | 260 ms |
+| deploy (warm) | 9.5 ms (9.5 ms) | 11.9 ms (11.9 ms) | 14 ms (14 ms) | 25 ms |
+| start an instance | 3.5 ms (3.6 ms) | - | - | 13 ms |
+| complete a user task (gateway included) | 4.5 ms (4.9 ms) | 4.5 ms (4.1 ms) | 8 ms (10 ms) | 15 ms |
+| 5000 actions | 14.8 s (15.0 s) | (1000: 2.8 s) | (1000: 4.6 s) | 11.2 s |
+| explore, 200 cases | 2.34 s (2.45 s) | - | - | 1.58 s |
 | reset() | 17 ms | - | - | - |
 | memory | engine heap 157 MiB, process RSS 523 MiB | browser RSS 720 MiB | browser RSS 1146 MiB | - |
 
@@ -42,14 +44,52 @@ sessions faster than a cold JVM. Over thousands of operations HotSpot's JIT catc
 
 ## Size
 
-| | before | after |
-|---|---:|---:|
-| `fluxnova-engine.wasm` raw | 37.8 MB | **35.3 MB** |
-| gzip -9 | 13.0 MB | **11.6 MB** |
-| brotli -11 | 9.3 MB | **8.4 MB** |
-| loader `fluxnova-engine.js` (gzip) | 22.6 KB | 22.6 KB |
+| | before | after optimization (0.1.0) | 0.1.1 |
+|---|---:|---:|---:|
+| `fluxnova-engine.wasm` raw | 37.8 MB | 35.3 MB | **45.1 MB** |
+| gzip -9 | 13.0 MB | 11.6 MB | **14.4 MB** |
+| brotli -11 | 9.3 MB | 8.4 MB | **10.3 MB** |
+| loader `fluxnova-engine.js` (gzip) | 22.6 KB | 22.6 KB | 22.6 KB |
 
 ![size](img/size.svg)
+
+### The reflection families: size and start-up
+
+0.1.1 registers the engine's reflection families (see [build.md](build.md#problems-solved)) on top of the metadata
+recorded by the tracing agent. What each part costs, measured on builds that differ only in the metadata (3 cold runs
+each, medians; Node start-up measured three times, noise about ±150 ms):
+
+| metadata | wasm | brotli | members that behave differently from the JVM (reflection test) | engine ready, Node | Chromium (cold) | WebKit (cold) |
+|---|---:|---:|---:|---|---:|---:|
+| recorded only (0.1.0) | 35.2 MB | 8.4 MB | 1619 | 1.67 / 1.67 / 1.58 s | 1.36 s | 1.64 s |
+| recorded + MyBatis types | 36.4 MB | 8.6 MB | 1619 | 1.75 / 1.70 s | 1.46 s | 1.63 s |
+| all families except expressions | 39.9 MB | 9.3 MB | 306 | 1.73 s | 1.44 s | 1.65 s |
+| all families, expressions limited to property interfaces | 43.6 MB | 10.1 MB | 0 (of that inventory) | 1.70 / 1.90 / 1.87 s | 1.50 s | 1.63 s |
+| **all families (0.1.1)** | **44.8 MB** | **10.3 MB** | **0** | 1.79 s | 1.45 s | 1.48 s |
+
+The families add about 10 MB to the module (+1.9 MB brotli) and between 0 and about 0.2 s to the engine start, within the
+run-to-run noise in WebKit. Steady-state speed (a user-task step, 5000 actions) does not change. The expression family
+alone is 4.9 MB: what an expression can call on values, dates and context objects, including the engine services and
+the queries they create (`${execution.processEngineServices.runtimeService.createProcessInstanceQuery().count()}`);
+limiting it to property interfaces saves 1.2 MB and makes such expressions fail in WebAssembly only.
+
+### Smaller functions for WebAssembly runtimes without a lazy compiler
+
+The image heap is initialized by generated functions, each filling at most `-H:ImageHeapObjectsPerFunction` objects
+(Web Image default: 100,000). The three largest functions of the module are these (5.7, 3.9 and 3.3 MB of code). Engines
+that compile lazily (V8, JavaScriptCore, SpiderMonkey) do not mind; an ahead-of-time compiler such as Wasmtime's spends
+a long time on them. Measured on trial builds (same metadata):
+
+| `-H:ImageHeapObjectsPerFunction` | largest function | module | engine ready, Node | Chromium | WebKit |
+|---:|---:|---:|---|---:|---:|
+| 100,000 (default) | 5.72 MB | 43.62 MB | 1.70 / 1.90 / 1.87 s | 1.50 s | 1.63 s |
+| 20,000 | 3.19 MB | 43.87 MB | 1.67 s | 1.41 s | 1.75 s |
+| 5,000 | 1.20 MB | 43.86 MB | 1.87 / 1.91 / 1.66 s | 1.52 s | 1.59 s |
+| 1,000 | 0.26 MB | 43.90 MB | 1.88 / 1.84 / 1.75 s | 1.50 s | 1.66 s |
+
+With 1,000 the largest function is 22 times smaller, the module 0.3 MB larger, and start-up and speed do not change
+beyond the noise; the integration scenarios and the demo give the same results. The project build keeps the default for
+now.
 
 ## Memory
 

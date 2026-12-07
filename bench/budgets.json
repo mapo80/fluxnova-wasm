@@ -1,9 +1,9 @@
 {
-  "comment": "Upper limits checked in CI by bench/check-budgets.mjs. They leave roughly a 2.5x margin over the medians measured on an Apple M-series laptop (docs/performance.md), because shared CI runners are slower and noisier. Lower them when an optimization lands.",
+  "comment": "Upper limits checked in CI by bench/check-budgets.mjs. They leave roughly a 2.5x margin over the medians measured on an Apple M-series laptop (docs/performance.md), because shared CI runners are slower and noisier. Lower them when an optimization lands. Size: since 0.1.1 the module registers the engine's reflection families (45.1 MB raw, 14.4 MB gzip, 10.3 MB brotli); the size limits leave about 7% over that.",
   "size": {
-    "wasmRawBytes": 40000000,
-    "wasmGzipBytes": 13000000,
-    "wasmBrotliBytes": 9500000
+    "wasmRawBytes": 48000000,
+    "wasmGzipBytes": 16000000,
+    "wasmBrotliBytes": 11500000
   },
   "node": {
     "readyMs": 4000,

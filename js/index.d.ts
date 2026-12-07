@@ -60,6 +60,8 @@ export interface TaskInfo {
   id: string;
   key: string;
   name: string | null;
+  /** The task's documentation in the model. */
+  description: string | null;
   instanceId: string;
   assignee: string | null;
 }
@@ -80,6 +82,13 @@ export interface InstanceState {
   externalTasks: ExternalTaskInfo[];
   messageSubscriptions: { name: string; activityId: string }[];
   timers: { id: string; dueDate: string | null }[];
+  /**
+   * Gateways where a token waits for the other branches (one entry per waiting token, sorted). These tokens are not
+   * active, so they are not in `activeActivityIds`.
+   */
+  waitingAtJoin: string[];
+  /** Ids of the open incidents of the instance (a job without retries left, for example); see `getIncidents()`. */
+  incidentIds: string[];
 }
 
 export interface ClockResult {
@@ -87,6 +96,36 @@ export interface ClockResult {
   time: string;
   /** Jobs (timers, asynchronous continuations) executed by this call. */
   executedJobs: number;
+  /** Job executions that failed in this call (the engine lowers the job's retries; see `getJobs()`, `getIncidents()`). */
+  failedJobs: number;
+}
+
+export interface IncidentInfo {
+  id: string;
+  /** For example "failedJob". */
+  type: string;
+  activityId: string | null;
+  failedActivityId: string | null;
+  message: string | null;
+  /** The failed job, for a "failedJob" incident. */
+  jobId: string | null;
+  instanceId: string | null;
+  time: string | null;
+}
+
+export interface JobInfo {
+  id: string;
+  /** For example "timer-intermediate-transition", "async-continuation". */
+  type: string | null;
+  activityId: string | null;
+  /** Retries left; 0 means the job no longer runs and has an incident. */
+  retries: number;
+  /** Message of the last failure. */
+  exceptionMessage: string | null;
+  failedActivityId: string | null;
+  dueDate: string | null;
+  suspended: boolean;
+  instanceId: string | null;
 }
 
 export interface HistoricActivity {
@@ -108,7 +147,7 @@ export interface History {
 export interface Envelope<T = unknown> {
   ok: boolean;
   result?: T;
-  error?: { type: string; message: string; problems?: ParseProblem[] };
+  error?: { type: string; message: string; problems?: ParseProblem[]; cause?: ErrorCause; causes?: ErrorCause[] };
   durationMs: number;
 }
 
@@ -120,11 +159,25 @@ export interface ExploreResult {
   reachedFlowNodes: number;
   stops: Record<string, number>;
   errors: Record<string, number>;
+  /** The first message of each error type. */
+  errorMessages: Record<string, string>;
+}
+
+export interface ErrorCause {
+  /** Fully qualified Java class name of the exception. */
+  type: string;
+  message: string;
 }
 
 export class FluxnovaError extends Error {
   /** Engine or bridge error type, e.g. "ProcessEngineException" or "RequestError". */
   type: string;
+  /** The engine's own message (the `message` property also contains the deepest cause). */
+  engineMessage: string | null;
+  /** The deepest cause, when the engine wrapped another exception. */
+  cause?: ErrorCause;
+  /** Every cause, outermost first. */
+  causes: ErrorCause[];
 }
 
 export class ParseError extends FluxnovaError {
@@ -155,6 +208,10 @@ export class Engine {
   advanceClock(ms: number, options?: { executeDueJobs?: boolean; instanceId?: string }): Promise<ClockResult>;
   executeDueJobs(options?: { instanceId?: string }): Promise<ClockResult>;
   getHistory(instanceId: string): Promise<History>;
+  /** Open incidents, of one instance or of all. */
+  getIncidents(options?: { instanceId?: string }): Promise<IncidentInfo[]>;
+  /** Jobs (timers, asynchronous continuations, failed jobs), of one instance or of all. */
+  getJobs(options?: { instanceId?: string }): Promise<JobInfo[]>;
   deleteInstance(instanceId: string, reason?: string): Promise<InstanceState>;
   reset(): Promise<Record<string, never>>;
   batch(commands: Array<{ op: string; [key: string]: unknown }>, options?: { stopOnError?: boolean }): Promise<Envelope[]>;

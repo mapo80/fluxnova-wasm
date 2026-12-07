@@ -4,5 +4,11 @@
   "allowedDifferences": [
     "EndEventTest.testConcurrentEndOfSameProcess",
     "ShellTaskTest.testOsDetection"
+  ],
+  "maxExceptionDifferences": 3,
+  "allowedExceptionDifferences": [
+    "ScriptTaskNashornTest.shouldLoadExternalScript",
+    "ScriptTaskTest.shouldFailOnLoadExternalScriptJavascriptIfNotEnabled",
+    "ScriptTaskTest.shouldLoadExternalScriptJavascript"
   ]
 }

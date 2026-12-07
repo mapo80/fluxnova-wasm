@@ -1,0 +1,170 @@
+{
+ "format": 1,
+ "id": "23-engine-errors",
+ "name": "errors raised by the engine itself: a condition that is not a boolean, a missing called process, a script language without engine, an empty script",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "since": "0.1.1",
+ "note": "Module 0.1.0 reported these errors as an instantiation failure (ENGINE-09008); fixed in 0.1.1.",
+ "files": [
+  "failures.bpmn",
+  "empty-script.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "failures.bpmn"
+    },
+    "name": "failures.bpmn"
+   }
+  },
+  {
+   "try": "startProcess",
+   "args": {
+    "key": "textCondition",
+    "variables": {
+     "outcome": "ok"
+    }
+   },
+   "as": "e"
+  },
+  {
+   "record": "condition that is not a boolean",
+   "value": "${e}"
+  },
+  {
+   "try": "startProcess",
+   "args": {
+    "key": "missingCallee"
+   },
+   "as": "e"
+  },
+  {
+   "record": "call activity to a process that is not deployed",
+   "value": "${e}"
+  },
+  {
+   "try": "startProcess",
+   "args": {
+    "key": "groovyScript"
+   },
+   "as": "e"
+  },
+  {
+   "record": "script language without a script engine",
+   "value": "${e}"
+  },
+  {
+   "try": "deploy",
+   "args": {
+    "xml": {
+     "$file": "empty-script.bpmn"
+    },
+    "name": "empty-script.bpmn"
+   },
+   "as": "e"
+  },
+  {
+   "record": "deploy a script task with an empty script",
+   "value": "${e}"
+  },
+  {
+   "try": "startProcess",
+   "args": {
+    "key": "emptyScript"
+   },
+   "as": "e"
+  },
+  {
+   "record": "run emptyScript",
+   "value": "${e}"
+  },
+  {
+   "try": "startProcess",
+   "args": {
+    "key": "emptyJuelScript"
+   },
+   "as": "e"
+  },
+  {
+   "record": "run emptyJuelScript",
+   "value": "${e}"
+  }
+ ],
+ "expected": [
+  [
+   "condition that is not a boolean",
+   {
+    "failed": true,
+    "type": "ProcessEngineException",
+    "message": "condition expression returns non-Boolean: result has class java.lang.String and not java.lang.Boolean"
+   }
+  ],
+  [
+   "call activity to a process that is not deployed",
+   {
+    "failed": true,
+    "type": "NullValueException",
+    "message": "no processes deployed with key 'notDeployed' and tenant-id 'null': processDefinition is null"
+   }
+  ],
+  [
+   "script language without a script engine",
+   {
+    "failed": true,
+    "type": "NullValueException",
+    "message": "Can't find scripting engine for 'groovy': scriptEngine is null"
+   }
+  ],
+  [
+   "deploy a script task with an empty script",
+   {
+    "failed": false,
+    "result": {
+     "deploymentId": "21",
+     "processDefinitions": [
+      {
+       "id": "emptyJuelScript:1:24",
+       "key": "emptyJuelScript",
+       "version": 1,
+       "name": null
+      },
+      {
+       "id": "emptyScript:1:23",
+       "key": "emptyScript",
+       "version": 1,
+       "name": null
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "run emptyScript",
+   {
+    "failed": true,
+    "type": "NullValueException",
+    "message": "Can't find scripting engine for 'groovy': scriptEngine is null"
+   }
+  ],
+  [
+   "run emptyJuelScript",
+   {
+    "failed": false,
+    "result": {
+     "instanceId": "28",
+     "ended": true,
+     "activeActivityIds": [],
+     "tasks": [],
+     "externalTasks": [],
+     "messageSubscriptions": [],
+     "timers": [],
+     "waitingAtJoin": [],
+     "incidentIds": []
+    }
+   }
+  ]
+ ]
+}

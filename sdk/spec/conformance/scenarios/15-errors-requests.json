@@ -1,0 +1,239 @@
+{
+ "format": 1,
+ "id": "15-errors-requests",
+ "name": "errors: invalid clock values, unknown operations, malformed requests",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "files": [],
+ "steps": [
+  {
+   "try": "setClock",
+   "args": {
+    "time": "not a date"
+   },
+   "as": "e"
+  },
+  {
+   "record": "clock: not a date",
+   "value": "${e}"
+  },
+  {
+   "try": "setClock",
+   "args": {
+    "time": true
+   },
+   "as": "e"
+  },
+  {
+   "record": "clock: boolean",
+   "value": "${e}"
+  },
+  {
+   "try": "request",
+   "args": {
+    "op": "advanceClock",
+    "args": {
+     "ms": "one hour"
+    }
+   },
+   "as": "e"
+  },
+  {
+   "record": "clock: advance by text",
+   "value": "${e}"
+  },
+  {
+   "try": "request",
+   "args": {
+    "op": "advanceClock",
+    "args": {}
+   },
+   "as": "e"
+  },
+  {
+   "record": "clock: advance without a value",
+   "value": "${e}"
+  },
+  {
+   "try": "request",
+   "args": {
+    "op": "noSuchOperation"
+   },
+   "as": "e"
+  },
+  {
+   "record": "unknown operation",
+   "value": "${e}"
+  },
+  {
+   "try": "request",
+   "args": {
+    "op": "startProcess",
+    "args": {
+     "key": "x",
+     "variables": [
+      1,
+      2
+     ]
+    }
+   },
+   "as": "e"
+  },
+  {
+   "record": "variables that are not an object",
+   "value": "${e}"
+  },
+  {
+   "try": "startProcess",
+   "args": {
+    "key": "x",
+    "variables": {
+     "nested": {
+      "a": 1
+     }
+    }
+   },
+   "as": "e"
+  },
+  {
+   "record": "a variable that is an object",
+   "value": "${e}"
+  },
+  {
+   "try": "configure",
+   "args": {
+    "history": "everything"
+   },
+   "as": "e"
+  },
+  {
+   "record": "history configuration out of range",
+   "value": "${e}"
+  },
+  {
+   "do": "batch",
+   "args": {
+    "commands": [
+     {
+      "op": "getClock"
+     },
+     {
+      "op": "noSuchOperation"
+     },
+     {
+      "op": "getClock"
+     }
+    ]
+   },
+   "as": "results"
+  },
+  {
+   "record": "batch with an unknown operation",
+   "value": {
+    "$okOrError": "${results}"
+   }
+  },
+  {
+   "do": "batch",
+   "args": {
+    "commands": [
+     {
+      "op": "noSuchOperation"
+     },
+     {
+      "op": "getClock"
+     }
+    ],
+    "stopOnError": false
+   },
+   "as": "all"
+  },
+  {
+   "record": "batch that goes on after an error",
+   "value": "${all.*.ok}"
+  }
+ ],
+ "expected": [
+  [
+   "clock: not a date",
+   {
+    "failed": true,
+    "type": "DateTimeParseException",
+    "message": "Text 'not a date' could not be parsed at index 0"
+   }
+  ],
+  [
+   "clock: boolean",
+   {
+    "failed": true,
+    "type": "RequestError",
+    "message": "time must be an ISO-8601 string, epoch milliseconds or null"
+   }
+  ],
+  [
+   "clock: advance by text",
+   {
+    "failed": true,
+    "type": "RequestError",
+    "message": "Field 'ms' must be a number"
+   }
+  ],
+  [
+   "clock: advance without a value",
+   {
+    "failed": true,
+    "type": "RequestError",
+    "message": "Field 'ms' must be a number"
+   }
+  ],
+  [
+   "unknown operation",
+   {
+    "failed": true,
+    "type": "RequestError",
+    "message": "Unknown operation 'noSuchOperation'"
+   }
+  ],
+  [
+   "variables that are not an object",
+   {
+    "failed": true,
+    "type": "RequestError",
+    "message": "Field 'variables' must be an object"
+   }
+  ],
+  [
+   "a variable that is an object",
+   {
+    "failed": true,
+    "type": "RequestError",
+    "message": "Variable 'nested': only strings, numbers, booleans and null are supported"
+   }
+  ],
+  [
+   "history configuration out of range",
+   {
+    "failed": true,
+    "type": "RequestError",
+    "message": "history must be one of none, activity, audit, full"
+   }
+  ],
+  [
+   "batch with an unknown operation",
+   [
+    "ok",
+    {
+     "type": "RequestError",
+     "message": "Unknown operation 'noSuchOperation'"
+    }
+   ]
+  ],
+  [
+   "batch that goes on after an error",
+   [
+    false,
+    true
+   ]
+  ]
+ ]
+}

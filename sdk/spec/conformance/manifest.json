@@ -1,0 +1,40 @@
+{
+ "format": 1,
+ "recordedWith": {
+  "engine": "Fluxnova 3.1.1 on a JVM (bridge Cli stdio)",
+  "bridge": "0.1.1"
+ },
+ "setup": {
+  "reset": true,
+  "setClock": "2030-01-01T00:00:00Z"
+ },
+ "scenarios": [
+  "01-order-happy-path",
+  "02-default-branch-missing-variable-deletion",
+  "03-parallel-gateway",
+  "04-inclusive-gateway",
+  "05-boundary-events",
+  "06-call-activity",
+  "07-event-based-gateway",
+  "08-parser-errors-and-validation",
+  "09-variables-update",
+  "10-batch",
+  "11-errors-unknown-ids",
+  "12-errors-message-correlation",
+  "13-errors-conditions",
+  "14-errors-documents",
+  "15-errors-requests",
+  "16-listeners-and-documentation",
+  "17-clock-and-jobs",
+  "18-variables-types",
+  "19-batch-envelopes",
+  "20-history-levels",
+  "21-simulation-helpers",
+  "22-cycle-timers",
+  "23-engine-errors",
+  "24-failed-jobs-and-join",
+  "25-subprocess-listeners-and-documentation",
+  "26-daily-cycle-timer-fires-three-times",
+  "27-bounded-cycle-timer"
+ ]
+}

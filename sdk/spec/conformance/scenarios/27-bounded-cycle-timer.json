@@ -1,0 +1,279 @@
+{
+ "format": 1,
+ "id": "27-bounded-cycle-timer",
+ "name": "a bounded R3/PT1H cycle timer: stepping the clock by exactly one hour fires it 1, 2, 3 times and then no more; one jump of five hours fires it three times",
+ "status": "stable",
+ "since": "0.1.1",
+ "note": "Cycle timers failed in module 0.1.0; bounded cycles and clock jumps run each repetition at its due time from 0.1.1.",
+ "files": [
+  "cycle-timers.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "cycle-timers.bpmn"
+    }
+   }
+  },
+  {
+   "do": "setClock",
+   "args": {
+    "time": "2030-01-01T08:00:00Z"
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "cycleTimers"
+   },
+   "as": "s"
+  },
+  {
+   "let": "id",
+   "value": "${s.instanceId}"
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 3600000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "st"
+  },
+  {
+   "record": "step 1: +1h",
+   "value": {
+    "time": "${c.time}",
+    "executed": "${c.executedJobs}",
+    "reminders": {
+     "$count": "${st.tasks}",
+     "where": {
+      "key": "remind"
+     }
+    },
+    "timers": "${st.timers.*.dueDate}"
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 3600000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "st"
+  },
+  {
+   "record": "step 2: +1h",
+   "value": {
+    "time": "${c.time}",
+    "executed": "${c.executedJobs}",
+    "reminders": {
+     "$count": "${st.tasks}",
+     "where": {
+      "key": "remind"
+     }
+    },
+    "timers": "${st.timers.*.dueDate}"
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 3600000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "st"
+  },
+  {
+   "record": "step 3: +1h",
+   "value": {
+    "time": "${c.time}",
+    "executed": "${c.executedJobs}",
+    "reminders": {
+     "$count": "${st.tasks}",
+     "where": {
+      "key": "remind"
+     }
+    },
+    "timers": "${st.timers.*.dueDate}"
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 3600000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "st"
+  },
+  {
+   "record": "step 4: +1h",
+   "value": {
+    "time": "${c.time}",
+    "executed": "${c.executedJobs}",
+    "reminders": {
+     "$count": "${st.tasks}",
+     "where": {
+      "key": "remind"
+     }
+    },
+    "timers": "${st.timers.*.dueDate}"
+   }
+  },
+  {
+   "let": "work",
+   "value": {
+    "$find": "${st.tasks}",
+    "where": {
+     "key": "work"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${work.id}"
+   }
+  },
+  {
+   "do": "setClock",
+   "args": {
+    "time": "2030-02-01T08:00:00Z"
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "cycleTimers"
+   },
+   "as": "j"
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 18000000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${j.instanceId}"
+   },
+   "as": "jt"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${j.instanceId}"
+   },
+   "as": "jh"
+  },
+  {
+   "record": "one jump of 5 hours",
+   "value": {
+    "time": "${c.time}",
+    "executed": "${c.executedJobs}",
+    "reminders": {
+     "$count": "${jt.tasks}",
+     "where": {
+      "key": "remind"
+     }
+    },
+    "boundaryFirings": {
+     "$count": "${jh.activities}",
+     "where": {
+      "activityId": "threeReminders"
+     }
+    },
+    "timers": "${jt.timers.*.dueDate}"
+   }
+  }
+ ],
+ "expected": [
+  [
+   "step 1: +1h",
+   {
+    "time": "2030-01-01T09:00:00Z",
+    "executed": 1,
+    "reminders": 1,
+    "timers": [
+     "2030-01-02T08:00:00Z",
+     "2030-01-01T10:00:00Z"
+    ]
+   }
+  ],
+  [
+   "step 2: +1h",
+   {
+    "time": "2030-01-01T10:00:00Z",
+    "executed": 1,
+    "reminders": 2,
+    "timers": [
+     "2030-01-02T08:00:00Z",
+     "2030-01-01T11:00:00Z"
+    ]
+   }
+  ],
+  [
+   "step 3: +1h",
+   {
+    "time": "2030-01-01T11:00:00Z",
+    "executed": 1,
+    "reminders": 3,
+    "timers": [
+     "2030-01-02T08:00:00Z"
+    ]
+   }
+  ],
+  [
+   "step 4: +1h",
+   {
+    "time": "2030-01-01T12:00:00Z",
+    "executed": 0,
+    "reminders": 3,
+    "timers": [
+     "2030-01-02T08:00:00Z"
+    ]
+   }
+  ],
+  [
+   "one jump of 5 hours",
+   {
+    "time": "2030-02-01T13:00:00Z",
+    "executed": 3,
+    "reminders": 3,
+    "boundaryFirings": 3,
+    "timers": [
+     "2030-02-02T08:00:00Z"
+    ]
+   }
+  ]
+ ]
+}

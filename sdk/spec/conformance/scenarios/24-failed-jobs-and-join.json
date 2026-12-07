@@ -1,0 +1,242 @@
+{
+ "format": 1,
+ "id": "24-failed-jobs-and-join",
+ "name": "failed jobs and incidents; tokens waiting at a parallel join",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "since": "0.1.1",
+ "note": "getJobs, getIncidents, failedJobs and waitingAtJoin exist from module 0.1.1.",
+ "files": [
+  "failures.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "failures.bpmn"
+    },
+    "name": "failures.bpmn"
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "failingJob"
+   },
+   "as": "s"
+  },
+  {
+   "let": "id",
+   "value": "${s.instanceId}"
+  },
+  {
+   "do": "getJobs",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "before"
+  },
+  {
+   "record": "before the job",
+   "value": {
+    "active": "${s.activeActivityIds}",
+    "jobs": {
+     "$map": "${before}",
+     "item": {
+      "type": "${item.type}",
+      "activityId": "${item.activityId}",
+      "retries": "${item.retries}"
+     }
+    }
+   }
+  },
+  {
+   "do": "executeDueJobs",
+   "as": "c"
+  },
+  {
+   "record": "job executions",
+   "value": {
+    "executed": "${c.executedJobs}",
+    "failed": "${c.failedJobs}"
+   }
+  },
+  {
+   "do": "getJobs",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "jobs"
+  },
+  {
+   "record": "jobs after the failures",
+   "value": {
+    "$map": "${jobs}",
+    "item": {
+     "type": "${item.type}",
+     "activityId": "${item.activityId}",
+     "retries": "${item.retries}",
+     "exceptionMessage": "${item.exceptionMessage}",
+     "failedActivityId": "${item.failedActivityId}"
+    }
+   }
+  },
+  {
+   "do": "getIncidents",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "inc"
+  },
+  {
+   "record": "incidents",
+   "value": {
+    "$map": "${inc}",
+    "item": {
+     "type": "${item.type}",
+     "activityId": "${item.activityId}",
+     "failedActivityId": "${item.failedActivityId}",
+     "message": "${item.message}",
+     "isTheJob": {
+      "$eq": [
+       "${item.jobId}",
+       "${jobs.0.id}"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "s"
+  },
+  {
+   "record": "state with an incident",
+   "value": {
+    "ended": "${s.ended}",
+    "active": "${s.activeActivityIds}",
+    "incidents": "${s.incidentIds.#}"
+   }
+  },
+  {
+   "do": "getIncidents",
+   "as": "all"
+  },
+  {
+   "record": "all incidents",
+   "value": "${all.#}"
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "join"
+   },
+   "as": "s"
+  },
+  {
+   "record": "one branch at the join",
+   "value": {
+    "active": "${s.activeActivityIds}",
+    "waitingAtJoin": "${s.waitingAtJoin}"
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${s.tasks.0.id}"
+   },
+   "as": "s"
+  },
+  {
+   "record": "joined",
+   "value": {
+    "ended": "${s.ended}",
+    "waitingAtJoin": "${s.waitingAtJoin}"
+   }
+  }
+ ],
+ "expected": [
+  [
+   "before the job",
+   {
+    "active": [
+     "fjCompute"
+    ],
+    "jobs": [
+     {
+      "type": "async-continuation",
+      "activityId": "fjCompute",
+      "retries": 3
+     }
+    ]
+   }
+  ],
+  [
+   "job executions",
+   {
+    "executed": 0,
+    "failed": 3
+   }
+  ],
+  [
+   "jobs after the failures",
+   [
+    {
+     "type": "async-continuation",
+     "activityId": "fjCompute",
+     "retries": 0,
+     "exceptionMessage": "Unknown property used in expression: ${missing.value}. Cause: Cannot resolve identifier 'missing'",
+     "failedActivityId": "fjCompute"
+    }
+   ]
+  ],
+  [
+   "incidents",
+   [
+    {
+     "type": "failedJob",
+     "activityId": "fjCompute",
+     "failedActivityId": "fjCompute",
+     "message": "Unknown property used in expression: ${missing.value}. Cause: Cannot resolve identifier 'missing'",
+     "isTheJob": true
+    }
+   ]
+  ],
+  [
+   "state with an incident",
+   {
+    "ended": false,
+    "active": [
+     "fjCompute"
+    ],
+    "incidents": 1
+   }
+  ],
+  [
+   "all incidents",
+   1
+  ],
+  [
+   "one branch at the join",
+   {
+    "active": [
+     "jTask"
+    ],
+    "waitingAtJoin": [
+     "jJoin"
+    ]
+   }
+  ],
+  [
+   "joined",
+   {
+    "ended": true,
+    "waitingAtJoin": []
+   }
+  ]
+ ]
+}

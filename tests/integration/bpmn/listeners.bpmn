@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:fluxnova="http://fluxnova.finos.org/schema/1.0/bpmn"
+             xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="urn:fluxnova-wasm:tests" id="listenerDefinitions">
+  <!-- Tasks with documentation, and variables written (and written again) by execution listeners, expressions and
+       scripts on end events inside an embedded subprocess and inside a called process. -->
+  <process id="listeners" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="start"/>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="sub"/>
+    <subProcess id="sub">
+      <startEvent id="subStart"/>
+      <sequenceFlow id="s1" sourceRef="subStart" targetRef="review"/>
+      <userTask id="review" name="Review">
+        <documentation>Check the request and write down the outcome.</documentation>
+      </userTask>
+      <sequenceFlow id="s2" sourceRef="review" targetRef="subEnd"/>
+      <endEvent id="subEnd">
+        <extensionElements>
+          <camunda:executionListener event="end" expression="${execution.setVariable('stage', 'subprocess')}"/>
+          <camunda:executionListener event="end" expression="${execution.setVariable('counter', counter + 1)}"/>
+          <camunda:executionListener event="end">
+            <camunda:script scriptFormat="juel">${execution.setVariable('scripted', 'subprocess')}</camunda:script>
+          </camunda:executionListener>
+        </extensionElements>
+      </endEvent>
+    </subProcess>
+    <sequenceFlow id="f2" sourceRef="sub" targetRef="callChild"/>
+    <callActivity id="callChild" calledElement="listenersChild">
+      <extensionElements>
+        <camunda:in source="counter" target="counter"/>
+        <camunda:out source="counter" target="counter"/>
+        <camunda:out source="childStage" target="stage"/>
+      </extensionElements>
+    </callActivity>
+    <sequenceFlow id="f3" sourceRef="callChild" targetRef="close"/>
+    <userTask id="close" name="Close">
+      <documentation>Last step.</documentation>
+    </userTask>
+    <sequenceFlow id="f4" sourceRef="close" targetRef="end"/>
+    <endEvent id="end"/>
+  </process>
+  <process id="listenersChild" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="childStart"/>
+    <sequenceFlow id="c1" sourceRef="childStart" targetRef="childWork"/>
+    <userTask id="childWork" name="Child work">
+      <documentation>Work in the called process.</documentation>
+    </userTask>
+    <sequenceFlow id="c2" sourceRef="childWork" targetRef="childEnd"/>
+    <endEvent id="childEnd">
+      <extensionElements>
+        <camunda:executionListener event="end" expression="${execution.setVariable('childStage', 'child')}"/>
+        <camunda:executionListener event="end" expression="${execution.setVariable('counter', counter + 10)}"/>
+        <camunda:executionListener event="end">
+          <camunda:script scriptFormat="juel">${execution.setVariable('childStage', 'child again')}</camunda:script>
+        </camunda:executionListener>
+      </extensionElements>
+    </endEvent>
+  </process>
+</definitions>

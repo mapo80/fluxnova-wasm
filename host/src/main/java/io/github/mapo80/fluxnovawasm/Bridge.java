@@ -46,8 +46,8 @@ import java.util.Map;
  * The engine stays alive between calls. {@link #call(String)} never throws.
  *
  * <p>Operations: {@code configure, reset, deploy, validate, startProcess, getState, getTasks, completeTask, getExternalTasks,
- * completeExternalTask, correlateMessage, getClock, setClock, advanceClock, executeDueJobs, getHistory,
- * deleteInstance, batch, makeExecutable, explore}. Variables may be strings, numbers, booleans or null.
+ * completeExternalTask, correlateMessage, getClock, setClock, advanceClock, executeDueJobs, getHistory, getIncidents,
+ * getJobs, deleteInstance, batch, makeExecutable, explore}, and the diagnostic {@code probeReflection}. Variables may be strings, numbers, booleans or null.
  */
 public final class Bridge {
     private ProcessEngine engine;
@@ -109,9 +109,50 @@ public final class Bridge {
             error.put("warnings", warnings);
             return error;
         }
+        org.xml.sax.SAXParseException xml = xmlError(failure);
+        if (xml != null) {
+            // a document that is not well-formed XML: the engine reports it as a ProcessEngineException; the API
+            // reports every document the engine refuses as a ParseError, with the position the XML parser gives
+            error.put("type", "ParseError");
+            error.put("message", "The BPMN document cannot be deployed");
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("message", String.valueOf(failure.getMessage()));
+            m.put("line", xml.getLineNumber());
+            m.put("column", xml.getColumnNumber());
+            m.put("elementId", null);
+            m.put("elementIds", List.of());
+            m.put("resource", null);
+            error.put("problems", List.of(m));
+            error.put("warnings", List.of());
+            return error;
+        }
         error.put("type", failure instanceof BridgeException ? "RequestError" : failure.getClass().getSimpleName());
         error.put("message", String.valueOf(failure.getMessage()));
+        // the chain of causes: engine exceptions often say "see the server logs", the real reason is deeper
+        List<Map<String, Object>> causes = new ArrayList<>();
+        java.util.Set<Throwable> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        for (Throwable t = failure.getCause(); t != null && seen.add(t) && causes.size() < 10; t = t.getCause()) {
+            Map<String, Object> c = new LinkedHashMap<>();
+            c.put("type", t.getClass().getName());
+            c.put("message", String.valueOf(t.getMessage()));
+            causes.add(c);
+        }
+        if (!causes.isEmpty()) {
+            error.put("cause", causes.get(causes.size() - 1));
+            error.put("causes", causes);
+        }
         return error;
+    }
+
+    /** The XML parser error behind an engine failure, when the document is not well-formed XML. */
+    static org.xml.sax.SAXParseException xmlError(Throwable failure) {
+        java.util.Set<Throwable> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        for (Throwable t = failure; t != null && seen.add(t); t = t.getCause()) {
+            if (t instanceof org.xml.sax.SAXParseException x) {
+                return x;
+            }
+        }
+        return null;
     }
 
     static Map<String, Object> problem(String resource, Problem p) {
@@ -180,6 +221,12 @@ public final class Bridge {
                     out.put("problems", List.of());
                     engine().getRepositoryService().deleteDeployment((String) d.get("deploymentId"), true);
                 } catch (ParseException e) {
+                    out.put("valid", false);
+                    out.put("problems", describe(e).get("problems"));
+                } catch (RuntimeException e) {
+                    if (xmlError(e) == null) {
+                        throw e;
+                    }
                     out.put("valid", false);
                     out.put("problems", describe(e).get("problems"));
                 }
@@ -273,18 +320,64 @@ public final class Bridge {
                 } else {
                     throw new BridgeException("time must be an ISO-8601 string, epoch milliseconds or null");
                 }
+                Date from = ClockUtil.getCurrentTime();
                 ClockUtil.setCurrentTime(date);
-                return clock(r.get("executeDueJobs") == Boolean.FALSE ? 0 : executeDueJobs(optionalString(r, "instanceId")));
+                return clock(r.get("executeDueJobs") == Boolean.FALSE ? 0 : executeDueJobs(optionalString(r, "instanceId"), from));
             }
             case "advanceClock": {
                 long ms = number(r, "ms").longValue();
-                ClockUtil.setCurrentTime(new Date(ClockUtil.getCurrentTime().getTime() + ms));
-                return clock(r.get("executeDueJobs") == Boolean.FALSE ? 0 : executeDueJobs(optionalString(r, "instanceId")));
+                Date from = ClockUtil.getCurrentTime();
+                ClockUtil.setCurrentTime(new Date(from.getTime() + ms));
+                return clock(r.get("executeDueJobs") == Boolean.FALSE ? 0 : executeDueJobs(optionalString(r, "instanceId"), from));
             }
             case "executeDueJobs":
-                return clock(executeDueJobs(optionalString(r, "instanceId")));
+                return clock(executeDueJobs(optionalString(r, "instanceId"), null));
             case "getHistory":
                 return history(string(r, "instanceId"));
+            case "getIncidents": {
+                var query = engine().getRuntimeService().createIncidentQuery();
+                if (r.get("instanceId") != null) {
+                    query = query.processInstanceId(string(r, "instanceId"));
+                }
+                List<Map<String, Object>> list = new ArrayList<>();
+                for (var i : query.orderByIncidentTimestamp().asc().orderByIncidentId().asc().list()) {
+                    Map<String, Object> m = new LinkedHashMap<>();
+                    m.put("id", i.getId());
+                    m.put("type", i.getIncidentType());
+                    m.put("activityId", i.getActivityId());
+                    m.put("failedActivityId", i.getFailedActivityId());
+                    m.put("message", i.getIncidentMessage());
+                    m.put("jobId", i.getConfiguration());
+                    m.put("instanceId", i.getProcessInstanceId());
+                    m.put("time", i.getIncidentTimestamp());
+                    list.add(m);
+                }
+                return Map.of("incidents", list);
+            }
+            case "getJobs": {
+                var management = engine().getManagementService();
+                var query = management.createJobQuery();
+                if (r.get("instanceId") != null) {
+                    query = query.processInstanceId(string(r, "instanceId"));
+                }
+                List<Map<String, Object>> list = new ArrayList<>();
+                for (Job j : query.orderByJobId().asc().list()) {
+                    var definition = j.getJobDefinitionId() == null ? null
+                            : management.createJobDefinitionQuery().jobDefinitionId(j.getJobDefinitionId()).singleResult();
+                    Map<String, Object> m = new LinkedHashMap<>();
+                    m.put("id", j.getId());
+                    m.put("type", definition == null ? null : definition.getJobType());
+                    m.put("activityId", definition == null ? null : definition.getActivityId());
+                    m.put("retries", j.getRetries());
+                    m.put("exceptionMessage", j.getExceptionMessage());
+                    m.put("failedActivityId", j.getFailedActivityId());
+                    m.put("dueDate", j.getDuedate());
+                    m.put("suspended", j.isSuspended());
+                    m.put("instanceId", j.getProcessInstanceId());
+                    list.add(m);
+                }
+                return Map.of("jobs", list);
+            }
             case "deleteInstance": {
                 String id = string(r, "instanceId");
                 engine().getRuntimeService().deleteProcessInstance(id, r.get("reason") == null ? "deleted" : string(r, "reason"));
@@ -308,6 +401,21 @@ public final class Bridge {
                     }
                 }
                 return Map.of("results", results);
+            }
+            case "probeReflection": {
+                // diagnostics: see ReflectionProbe (the tests compare the JVM and the WebAssembly reports)
+                if (!(r.get("inventory") instanceof Map)) {
+                    throw new BridgeException("probeReflection needs an 'inventory' object");
+                }
+                Map<String, Object> probe = ReflectionProbe.run((Map<String, Object>) r.get("inventory"), Boolean.TRUE.equals(r.get("details")));
+                if (r.get("roundTrip") instanceof List<?> samples) {
+                    Map<String, Object> trips = new LinkedHashMap<>();
+                    for (Object sample : samples) {
+                        trips.put(String.valueOf(sample), ReflectionProbe.roundTrip(String.valueOf(sample)));
+                    }
+                    probe.put("roundTrip", trips);
+                }
+                return probe;
             }
             case "makeExecutable":
                 return Simulation.makeExecutable(string(r, "xml"));
@@ -344,11 +452,50 @@ public final class Bridge {
         return out;
     }
 
-    int executeDueJobs(String instanceId) {
+    /** Jobs executed and failed attempts of the last {@link #executeDueJobs}. */
+    private int[] lastRun = {0, 0};
+
+    /** How many times one job (a job definition on one execution) may run in one call before the call stops. */
+    static int runawayLimit = 100;
+
+    /** A job that keeps creating a job due now, so that executing the due jobs would never end. */
+    public static final class RunawayJobException extends RuntimeException {
+        public RunawayJobException(String message) {
+            super(message);
+        }
+    }
+
+    /**
+     * Executes the due jobs, earliest due date first. When the clock was just moved forward ({@code from} is the time
+     * before the move), each job runs with the clock on its due date (or on {@code from} if it was already due), as if
+     * the time had passed with a job executor running: a timer cycle fires at each of its repetitions on the way, and
+     * history records the times the jobs were due. The clock ends on the new time. With {@code from == null} every job
+     * runs at the current time and the clock is not touched.
+     */
+    int executeDueJobs(String instanceId, Date from) {
+        Date target = ClockUtil.getCurrentTime();
+        Date at = from == null || from.after(target) ? null : from;
+        try {
+            return executeDueJobs(instanceId, target, at);
+        } finally {
+            if (at != null) {
+                ClockUtil.setCurrentTime(target);
+            }
+        }
+    }
+
+    int executeDueJobs(String instanceId, Date target, Date at) {
         var management = engine().getManagementService();
         int executed = 0;
-        // The job executor is off: due jobs run here, one at a time, earliest due date first.
+        int failed = 0;
+        Map<String, Integer> runs = new java.util.HashMap<>();
+        // The job executor is off: due jobs run here, one at a time, earliest due date first. A job that fails is
+        // handled as the job executor does (the engine lowers its retries; with none left it creates an incident) and
+        // the other due jobs still run; with retries left and no retry delay it runs again in the same call.
         for (int round = 0; round < 10_000; round++) {
+            if (at != null) {
+                ClockUtil.setCurrentTime(target);
+            }
             var query = management.createJobQuery().executable();
             if (instanceId != null) {
                 query = query.processInstanceId(instanceId);
@@ -358,16 +505,76 @@ public final class Bridge {
                 break;
             }
             due.sort(Comparator.comparing(Job::getDuedate, Comparator.nullsFirst(Comparator.naturalOrder())));
-            management.executeJob(due.get(0).getId());
-            executed++;
+            Job job = due.get(0);
+            // a model that loops through an asynchronous step, or any job that keeps scheduling itself for now, would
+            // keep this loop busy forever with the clock standing still: stop with an error instead
+            String key = job.getJobDefinitionId() + "/" + job.getExecutionId();
+            int n = runs.merge(key, 1, Integer::sum);
+            if (n > runawayLimit) {
+                var definition = job.getJobDefinitionId() == null ? null
+                        : management.createJobDefinitionQuery().jobDefinitionId(job.getJobDefinitionId()).singleResult();
+                throw new RunawayJobException("The job of activity '" + (definition == null ? "?" : definition.getActivityId())
+                        + "' (" + (definition == null ? "job" : definition.getJobType()) + ", instance " + job.getProcessInstanceId()
+                        + ") ran " + runawayLimit + " times in one call without the clock moving: the model keeps creating a job"
+                        + " that is due now (a loop through an asynchronous step, for example). Executed " + executed
+                        + " jobs before stopping; the jobs stay in the database.");
+            }
+            List<String> before = followUps(management, job);
+            if (at != null) {
+                if (job.getDuedate() != null && job.getDuedate().after(at)) {
+                    at = job.getDuedate();
+                }
+                ClockUtil.setCurrentTime(at);
+            }
+            try {
+                management.executeJob(job.getId());
+                executed++;
+            } catch (RuntimeException jobFailure) {
+                failed++;
+            }
+            dropTimerRepeatAtSameTime(management, job, before);
         }
+        lastRun = new int[] {executed, failed};
         return executed;
     }
 
-    static Map<String, Object> clock(int executed) {
+    /** Ids of the jobs of the job's definition, before it runs (a repeating timer creates its next firing there). */
+    static List<String> followUps(org.finos.fluxnova.bpm.engine.ManagementService management, Job job) {
+        List<String> ids = new ArrayList<>();
+        if (job.getJobDefinitionId() != null) {
+            for (Job j : management.createJobQuery().jobDefinitionId(job.getJobDefinitionId()).list()) {
+                ids.add(j.getId());
+            }
+        }
+        return ids;
+    }
+
+    /**
+     * A repeating timer that fires exactly at the time of its last repetition (an {@code R3/PT1H} cycle when the clock
+     * stands on the third hour) schedules one more firing at that same time: the engine computes the next repetition
+     * as the first one that is not before the clock, and on the last repetition that is the current one. With a real
+     * clock that instant has passed by the time the next repetition is computed, so the cycle ends; here the clock
+     * stands still and the timer would fire again, endlessly. A firing that a timer schedules at or before the time of
+     * the firing that created it is therefore removed: a cycle's repetitions are always strictly later.
+     */
+    static void dropTimerRepeatAtSameTime(org.finos.fluxnova.bpm.engine.ManagementService management, Job fired, List<String> before) {
+        if (fired.getJobDefinitionId() == null || fired.getDuedate() == null) {
+            return;
+        }
+        for (Job j : management.createJobQuery().jobDefinitionId(fired.getJobDefinitionId()).timers().list()) {
+            if (!before.contains(j.getId()) && j.getDuedate() != null && !j.getDuedate().after(fired.getDuedate())
+                    && java.util.Objects.equals(j.getExecutionId(), fired.getExecutionId())) {
+                management.deleteJob(j.getId());
+            }
+        }
+    }
+
+    Map<String, Object> clock(int executed) {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("time", ClockUtil.getCurrentTime().toInstant().toString());
         m.put("executedJobs", executed);
+        m.put("failedJobs", executed == lastRun[0] ? lastRun[1] : 0);
+        lastRun = new int[] {0, 0};
         return m;
     }
 
@@ -404,7 +611,34 @@ public final class Bridge {
             timers.add(x);
         }
         s.put("timers", timers);
+        s.put("waitingAtJoin", waitingAtJoin(e, instanceId));
+        List<String> incidents = new ArrayList<>();
+        for (var i : e.getRuntimeService().createIncidentQuery().processInstanceId(instanceId).orderByIncidentId().asc().list()) {
+            incidents.add(i.getId());
+        }
+        s.put("incidentIds", incidents);
         return s;
+    }
+
+    /**
+     * The gateways where tokens of an instance wait for the other branches (one entry per waiting token, sorted). The
+     * engine keeps them as inactive executions on the joining gateway, so they are not among the active activities.
+     */
+    static List<String> waitingAtJoin(ProcessEngine e, String instanceId) {
+        var configuration = (org.finos.fluxnova.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl) e.getProcessEngineConfiguration();
+        List<String> out = configuration.getCommandExecutorTxRequired().execute(context -> {
+            List<String> ids = new ArrayList<>();
+            for (var x : context.getExecutionManager().findExecutionsByProcessInstanceId(instanceId)) {
+                var activity = x.getActivity();
+                if (!x.isActive() && !x.isEnded() && activity != null
+                        && activity.getActivityBehavior() instanceof org.finos.fluxnova.bpm.engine.impl.bpmn.behavior.GatewayActivityBehavior) {
+                    ids.add(activity.getId());
+                }
+            }
+            return ids;
+        });
+        out.sort(Comparator.naturalOrder());
+        return out;
     }
 
     static Map<String, Object> task(Task t) {
@@ -412,6 +646,7 @@ public final class Bridge {
         m.put("id", t.getId());
         m.put("key", t.getTaskDefinitionKey());
         m.put("name", t.getName());
+        m.put("description", t.getDescription());
         m.put("instanceId", t.getProcessInstanceId());
         m.put("assignee", t.getAssignee());
         return m;

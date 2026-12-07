@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:fluxnova="http://fluxnova.finos.org/schema/1.0/bpmn"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="urn:fluxnova-wasm:tests" id="parallelDefinitions">
+  <process id="parallel" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="start"/>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="fork"/>
+    <parallelGateway id="fork"/>
+    <sequenceFlow id="f2" sourceRef="fork" targetRef="checkCredit"/>
+    <sequenceFlow id="f3" sourceRef="fork" targetRef="checkStock"/>
+    <userTask id="checkCredit" name="Check credit"/>
+    <userTask id="checkStock" name="Check stock"/>
+    <sequenceFlow id="f4" sourceRef="checkCredit" targetRef="join"/>
+    <sequenceFlow id="f5" sourceRef="checkStock" targetRef="join"/>
+    <parallelGateway id="join"/>
+    <sequenceFlow id="f6" sourceRef="join" targetRef="ship"/>
+    <userTask id="ship" name="Ship"/>
+    <sequenceFlow id="f7" sourceRef="ship" targetRef="end"/>
+    <endEvent id="end"/>
+  </process>
+</definitions>

@@ -1,0 +1,125 @@
+{
+ "format": 1,
+ "id": "07-event-based-gateway",
+ "name": "event-based gateway: message first, then timer first",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "files": [
+  "event-gateway.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "event-gateway.bpmn"
+    }
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "eventGateway",
+    "variables": {},
+    "businessKey": "inv-1"
+   },
+   "as": "s"
+  },
+  {
+   "record": "waiting",
+   "value": {
+    "active": "${s.activeActivityIds}",
+    "messages": "${s.messageSubscriptions.*.name}",
+    "timers": "${s.timers.#}"
+   }
+  },
+  {
+   "do": "correlateMessage",
+   "args": {
+    "name": "paymentReceived",
+    "businessKey": "inv-1"
+   },
+   "as": "s"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "paid",
+   "value": {
+    "$activities": "${h}"
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "eventGateway",
+    "variables": {},
+    "businessKey": "inv-2"
+   },
+   "as": "s"
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 691200000
+   },
+   "as": "c"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "timer path",
+   "value": {
+    "executed": "${c.executedJobs}",
+    "activities": {
+     "$activities": "${h}"
+    }
+   }
+  }
+ ],
+ "expected": [
+  [
+   "waiting",
+   {
+    "active": [
+     "waitFirst"
+    ],
+    "messages": [
+     "paymentReceived"
+    ],
+    "timers": 1
+   }
+  ],
+  [
+   "paid",
+   [
+    "start",
+    "waitFirst(canceled)",
+    "payment",
+    "paidEnd"
+   ]
+  ],
+  [
+   "timer path",
+   {
+    "executed": 1,
+    "activities": [
+     "start",
+     "waitFirst(canceled)",
+     "timeout",
+     "cancelledEnd"
+    ]
+   }
+  ]
+ ]
+}

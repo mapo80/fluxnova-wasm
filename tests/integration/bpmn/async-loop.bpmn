@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:fluxnova="http://fluxnova.finos.org/schema/1.0/bpmn"
+             xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="urn:fluxnova-wasm:tests" id="asyncLoopDefinitions">
+  <!-- A model error: an asynchronous step in a loop that never ends; every pass creates a job due now. -->
+  <process id="asyncLoop" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="start"/>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="step"/>
+    <serviceTask id="step" camunda:asyncBefore="true" camunda:expression="${execution.setVariable('passes', passes + 1)}"/>
+    <sequenceFlow id="f2" sourceRef="step" targetRef="again"/>
+    <exclusiveGateway id="again" default="out"/>
+    <sequenceFlow id="loop" sourceRef="again" targetRef="step"><conditionExpression xsi:type="tFormalExpression">${passes &gt; 0}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="out" sourceRef="again" targetRef="end"/>
+    <endEvent id="end"/>
+  </process>
+</definitions>

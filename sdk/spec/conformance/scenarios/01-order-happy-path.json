@@ -1,0 +1,242 @@
+{
+ "format": 1,
+ "id": "01-order-happy-path",
+ "name": "deploy, user task with variables, exclusive gateway (conditional branch), external task, message, timer, history",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "files": [
+  "order.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "order.bpmn"
+    },
+    "name": "order.bpmn"
+   },
+   "as": "d"
+  },
+  {
+   "record": "definitions",
+   "value": {
+    "$template": "{key}:{version}",
+    "over": "${d.processDefinitions}"
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "order",
+    "variables": {
+     "customer": "ACME"
+    },
+    "businessKey": "order-1"
+   },
+   "as": "s"
+  },
+  {
+   "let": "id",
+   "value": "${s.instanceId}"
+  },
+  {
+   "record": "start",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${s.tasks.0.id}",
+    "variables": {
+     "amount": 1500
+    }
+   },
+   "as": "s"
+  },
+  {
+   "record": "after enterOrder",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "_tasks"
+  },
+  {
+   "let": "t",
+   "value": {
+    "$find": "${_tasks}",
+    "where": {
+     "key": "approve"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${t.id}",
+    "variables": {
+     "approved": true
+    }
+   },
+   "as": "s"
+  },
+  {
+   "record": "after approve",
+   "value": "${s.activeActivityIds}"
+  },
+  {
+   "do": "fetchExternalTasks",
+   "args": {
+    "topic": "register"
+   },
+   "as": "ext"
+  },
+  {
+   "do": "completeExternalTask",
+   "args": {
+    "externalTaskId": "${ext.0.id}",
+    "variables": {
+     "reference": "R-1"
+    }
+   },
+   "as": "s"
+  },
+  {
+   "record": "after external task",
+   "value": {
+    "active": "${s.activeActivityIds}",
+    "messages": "${s.messageSubscriptions.*.name}"
+   }
+  },
+  {
+   "do": "correlateMessage",
+   "args": {
+    "name": "confirmation",
+    "businessKey": "order-1"
+   },
+   "as": "s"
+  },
+  {
+   "record": "after message",
+   "value": {
+    "active": "${s.activeActivityIds}",
+    "timers": "${s.timers.#}"
+   }
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 3600000
+   },
+   "as": "c"
+  },
+  {
+   "record": "+1h",
+   "value": "${c.executedJobs}"
+  },
+  {
+   "do": "advanceClock",
+   "args": {
+    "ms": 172800000
+   },
+   "as": "c"
+  },
+  {
+   "record": "+48h",
+   "value": "${c.executedJobs}"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "history",
+   "value": {
+    "$trail": "${h}"
+   }
+  }
+ ],
+ "expected": [
+  [
+   "definitions",
+   [
+    "order:1"
+   ]
+  ],
+  [
+   "start",
+   [
+    "enterOrder"
+   ]
+  ],
+  [
+   "after enterOrder",
+   [
+    "approve"
+   ]
+  ],
+  [
+   "after approve",
+   [
+    "register"
+   ]
+  ],
+  [
+   "after external task",
+   {
+    "active": [
+     "waitConfirmation"
+    ],
+    "messages": [
+     "confirmation"
+    ]
+   }
+  ],
+  [
+   "after message",
+   {
+    "active": [
+     "coolingOff"
+    ],
+    "timers": 1
+   }
+  ],
+  [
+   "+1h",
+   0
+  ],
+  [
+   "+48h",
+   1
+  ],
+  [
+   "history",
+   {
+    "state": "COMPLETED",
+    "activities": [
+     "start",
+     "enterOrder",
+     "amountCheck",
+     "approve",
+     "register",
+     "waitConfirmation",
+     "coolingOff",
+     "end"
+    ],
+    "variables": {
+     "amount": 1500,
+     "approved": true,
+     "customer": "ACME",
+     "reference": "R-1"
+    }
+   }
+  ]
+ ]
+}

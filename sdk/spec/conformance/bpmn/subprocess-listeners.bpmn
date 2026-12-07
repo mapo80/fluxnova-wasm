@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:fluxnova="http://fluxnova.finos.org/schema/1.0/bpmn"
+             xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+             targetNamespace="urn:fluxnova-wasm:sdk-conformance" id="subprocessListenerDefinitions">
+  <!-- A user task with documentation inside an embedded subprocess; when the subprocess ends, execution listeners set
+       the same variable twice (first a number, then a text) and update a counter twice. -->
+  <process id="subprocessListeners" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="start"/>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="sub"/>
+    <subProcess id="sub">
+      <extensionElements>
+        <camunda:executionListener event="end" expression="${execution.setVariable('result', 1)}"/>
+        <camunda:executionListener event="end" expression="${execution.setVariable('result', 'final')}"/>
+        <camunda:executionListener event="end" expression="${execution.setVariable('counter', counter + 1)}"/>
+        <camunda:executionListener event="end" expression="${execution.setVariable('counter', counter * 10)}"/>
+      </extensionElements>
+      <startEvent id="subStart"/>
+      <sequenceFlow id="s1" sourceRef="subStart" targetRef="check"/>
+      <userTask id="check" name="Check">
+        <documentation>Check the documents.
+Write down what is missing.</documentation>
+      </userTask>
+      <sequenceFlow id="s2" sourceRef="check" targetRef="subEnd"/>
+      <endEvent id="subEnd"/>
+    </subProcess>
+    <sequenceFlow id="f2" sourceRef="sub" targetRef="archive"/>
+    <userTask id="archive" name="Archive"/>
+    <sequenceFlow id="f3" sourceRef="archive" targetRef="end"/>
+    <endEvent id="end"/>
+  </process>
+</definitions>

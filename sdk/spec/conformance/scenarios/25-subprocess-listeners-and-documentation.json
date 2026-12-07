@@ -1,0 +1,135 @@
+{
+ "format": 1,
+ "id": "25-subprocess-listeners-and-documentation",
+ "name": "a task with a description; a variable set twice (another value and another type) by listeners at the end of an embedded subprocess",
+ "status": "stable",
+ "since": "0.1.1",
+ "note": "Task descriptions exist from module 0.1.1; module 0.1.0 failed to update a variable that already exists.",
+ "files": [
+  "subprocess-listeners.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "subprocess-listeners.bpmn"
+    },
+    "name": "subprocess-listeners.bpmn"
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "subprocessListeners",
+    "variables": {
+     "counter": 1
+    }
+   },
+   "as": "s"
+  },
+  {
+   "record": "task in the state",
+   "value": {
+    "$map": "${s.tasks}",
+    "item": {
+     "key": "${item.key}",
+     "name": "${item.name}",
+     "description": "${item.description}"
+    }
+   }
+  },
+  {
+   "do": "getTasks",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "ts"
+  },
+  {
+   "record": "task in the task list",
+   "value": {
+    "$map": "${ts}",
+    "item": {
+     "key": "${item.key}",
+     "description": "${item.description}"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${ts.0.id}"
+   },
+   "as": "s"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "after the subprocess",
+   "value": {
+    "active": "${s.activeActivityIds}",
+    "descriptions": "${s.tasks.*.description}",
+    "variables": "${h.variables}"
+   }
+  },
+  {
+   "record": "activities",
+   "value": {
+    "$activities": "${h}"
+   }
+  }
+ ],
+ "expected": [
+  [
+   "task in the state",
+   [
+    {
+     "key": "check",
+     "name": "Check",
+     "description": "Check the documents.\nWrite down what is missing."
+    }
+   ]
+  ],
+  [
+   "task in the task list",
+   [
+    {
+     "key": "check",
+     "description": "Check the documents.\nWrite down what is missing."
+    }
+   ]
+  ],
+  [
+   "after the subprocess",
+   {
+    "active": [
+     "archive"
+    ],
+    "descriptions": [
+     null
+    ],
+    "variables": {
+     "counter": 20,
+     "result": "final"
+    }
+   }
+  ],
+  [
+   "activities",
+   [
+    "start",
+    "sub",
+    "subStart",
+    "check",
+    "subEnd",
+    "archive"
+   ]
+  ]
+ ]
+}

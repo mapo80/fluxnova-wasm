@@ -1,0 +1,7 @@
+# scripts/build.sh assembles the package and the wheel under <repository>/build/sdk-python, never here;
+# these entries only cover running the sources or the tests in place
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/

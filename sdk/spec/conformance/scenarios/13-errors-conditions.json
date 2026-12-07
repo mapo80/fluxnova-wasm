@@ -1,0 +1,236 @@
+{
+ "format": 1,
+ "id": "13-errors-conditions",
+ "name": "errors: conditions on a value they cannot compare, on a variable that is missing",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "files": [
+  "order.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "order.bpmn"
+    }
+   }
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "order"
+   },
+   "as": "s"
+  },
+  {
+   "try": "completeTask",
+   "args": {
+    "taskId": "${s.tasks.0.id}",
+    "variables": {
+     "amount": "abc"
+    }
+   },
+   "ids": {
+    "taskId": "${s.tasks.0.id}",
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "e"
+  },
+  {
+   "record": "condition on text",
+   "value": "${e}"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "st"
+  },
+  {
+   "record": "state after text",
+   "value": "${st.activeActivityIds}"
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "order"
+   },
+   "as": "s"
+  },
+  {
+   "try": "completeTask",
+   "args": {
+    "taskId": "${s.tasks.0.id}",
+    "variables": {
+     "amount": true
+    }
+   },
+   "ids": {
+    "taskId": "${s.tasks.0.id}",
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "e"
+  },
+  {
+   "record": "condition on boolean",
+   "value": "${e}"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "st"
+  },
+  {
+   "record": "state after boolean",
+   "value": "${st.activeActivityIds}"
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "order"
+   },
+   "as": "s"
+  },
+  {
+   "try": "completeTask",
+   "args": {
+    "taskId": "${s.tasks.0.id}",
+    "variables": {}
+   },
+   "ids": {
+    "taskId": "${s.tasks.0.id}",
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "e"
+  },
+  {
+   "record": "condition on missing",
+   "value": "${e}"
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${s.instanceId}"
+   },
+   "as": "st"
+  },
+  {
+   "record": "state after missing",
+   "value": "${st.activeActivityIds}"
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "order"
+   },
+   "as": "s"
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${s.tasks.0.id}",
+    "variables": {
+     "amount": null
+    }
+   },
+   "as": "done"
+  },
+  {
+   "record": "condition on null",
+   "value": "${done.activeActivityIds}"
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "order"
+   },
+   "as": "s"
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${s.tasks.0.id}",
+    "variables": {
+     "amount": "1500"
+    }
+   },
+   "as": "done"
+  },
+  {
+   "record": "condition on a numeric text",
+   "value": "${done.activeActivityIds}"
+  }
+ ],
+ "expected": [
+  [
+   "condition on text",
+   {
+    "failed": true,
+    "type": "ProcessEngineException",
+    "message": "Error while evaluating expression: ${amount > 1000}. Cause: Cannot coerce 'abc' to class java.lang.Long",
+    "cause": {
+     "type": "org.finos.fluxnova.bpm.impl.juel.jakarta.el.ELException",
+     "message": "Cannot coerce 'abc' to class java.lang.Long"
+    }
+   }
+  ],
+  [
+   "state after text",
+   [
+    "enterOrder"
+   ]
+  ],
+  [
+   "condition on boolean",
+   {
+    "failed": true,
+    "type": "ProcessEngineException",
+    "message": "Error while evaluating expression: ${amount > 1000}. Cause: Cannot coerce from class java.lang.Boolean to class java.lang.Long",
+    "cause": {
+     "type": "org.finos.fluxnova.bpm.impl.juel.jakarta.el.ELException",
+     "message": "Cannot coerce from class java.lang.Boolean to class java.lang.Long"
+    }
+   }
+  ],
+  [
+   "state after boolean",
+   [
+    "enterOrder"
+   ]
+  ],
+  [
+   "condition on missing",
+   {
+    "failed": true,
+    "type": "ProcessEngineException",
+    "message": "Unknown property used in expression: ${amount > 1000}. Cause: Cannot resolve identifier 'amount'",
+    "cause": {
+     "type": "org.finos.fluxnova.bpm.impl.juel.jakarta.el.PropertyNotFoundException",
+     "message": "Cannot resolve identifier 'amount'"
+    }
+   }
+  ],
+  [
+   "state after missing",
+   [
+    "enterOrder"
+   ]
+  ],
+  [
+   "condition on null",
+   [
+    "register"
+   ]
+  ],
+  [
+   "condition on a numeric text",
+   [
+    "approve"
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "format": 1,
+ "id": "14-errors-documents",
+ "name": "errors: documents that are not XML, not executable, not BPMN",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "since": "0.1.1",
+ "note": "Module 0.1.0 did not report a document that is not XML as a ParseError (fixed in 0.1.1).",
+ "files": [
+  "not-xml.bpmn",
+  "not-executable.bpmn",
+  "order.bpmn"
+ ],
+ "steps": [
+  {
+   "try": "deploy",
+   "args": {
+    "xml": {
+     "$file": "not-xml.bpmn"
+    },
+    "name": "not-xml.bpmn"
+   },
+   "as": "e"
+  },
+  {
+   "record": "deploy a text file",
+   "value": "${e}"
+  },
+  {
+   "do": "validate",
+   "args": {
+    "xml": {
+     "$file": "not-xml.bpmn"
+    }
+   },
+   "as": "v"
+  },
+  {
+   "record": "validate a text file",
+   "value": "${v}"
+  },
+  {
+   "try": "deploy",
+   "args": {
+    "xml": {
+     "$file": "not-executable.bpmn"
+    },
+    "name": "not-executable.bpmn"
+   },
+   "as": "e"
+  },
+  {
+   "record": "deploy a model without executable processes",
+   "value": "${e}"
+  },
+  {
+   "try": "startProcess",
+   "args": {
+    "key": "sketch"
+   },
+   "as": "e"
+  },
+  {
+   "record": "start a process that is not executable",
+   "value": "${e}"
+  },
+  {
+   "try": "deploy",
+   "args": {
+    "xml": "<definitions/>",
+    "name": "empty.bpmn"
+   },
+   "as": "e"
+  },
+  {
+   "record": "deploy an XML document that is not BPMN",
+   "value": "${e}"
+  },
+  {
+   "try": "deploy",
+   "args": {
+    "xml": {
+     "$replace": [
+      {
+       "$file": "order.bpmn"
+      },
+      "</definitions>",
+      ""
+     ]
+    },
+    "name": "truncated.bpmn"
+   },
+   "as": "e"
+  },
+  {
+   "record": "deploy a truncated document",
+   "value": "${e}"
+  }
+ ],
+ "expected": [
+  [
+   "deploy a text file",
+   {
+    "failed": true,
+    "type": "ParseError",
+    "message": "The BPMN document cannot be deployed",
+    "problems": [
+     {
+      "line": 1,
+      "column": 1,
+      "message": "ENGINE-09003 Could not parse 'not-xml.bpmn'. Content is not allowed in prolog."
+     }
+    ]
+   }
+  ],
+  [
+   "validate a text file",
+   {
+    "valid": false,
+    "problems": [
+     {
+      "message": "ENGINE-09003 Could not parse 'process.bpmn'. Content is not allowed in prolog.",
+      "line": 1,
+      "column": 1,
+      "elementId": null,
+      "elementIds": [],
+      "resource": null
+     }
+    ]
+   }
+  ],
+  [
+   "deploy a model without executable processes",
+   {
+    "failed": false,
+    "result": {
+     "deploymentId": "5",
+     "processDefinitions": []
+    }
+   }
+  ],
+  [
+   "start a process that is not executable",
+   {
+    "failed": true,
+    "type": "NullValueException",
+    "message": "no processes deployed with key 'sketch': processDefinition is null"
+   }
+  ],
+  [
+   "deploy an XML document that is not BPMN",
+   {
+    "failed": true,
+    "type": "ParseError",
+    "message": "The BPMN document cannot be deployed",
+    "problems": [
+     {
+      "line": 1,
+      "column": 15,
+      "message": "cvc-elt.1.a: Cannot find the declaration of element 'definitions'."
+     }
+    ]
+   }
+  ],
+  [
+   "deploy a truncated document",
+   {
+    "failed": true,
+    "type": "ParseError",
+    "message": "The BPMN document cannot be deployed",
+    "problems": [
+     {
+      "line": 24,
+      "column": 1,
+      "message": "ENGINE-09003 Could not parse 'truncated.bpmn'. XML document structures must start and end within the same entity."
+     }
+    ]
+   }
+  ]
+ ]
+}

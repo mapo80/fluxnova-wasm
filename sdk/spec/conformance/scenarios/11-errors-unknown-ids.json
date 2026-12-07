@@ -1,0 +1,235 @@
+{
+ "format": 1,
+ "id": "11-errors-unknown-ids",
+ "name": "errors: unknown process key, task and external task ids; completing twice; deleting what does not exist",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "since": "0.1.1",
+ "note": "Module 0.1.0 reported an unknown process key with another exception type (fixed in 0.1.1); instance states have waitingAtJoin and incidentIds from 0.1.1.",
+ "files": [
+  "order.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "order.bpmn"
+    }
+   }
+  },
+  {
+   "try": "startProcess",
+   "args": {
+    "key": "nonesiste",
+    "variables": {}
+   },
+   "as": "e"
+  },
+  {
+   "record": "unknown process key",
+   "value": "${e}"
+  },
+  {
+   "try": "startProcess",
+   "args": {
+    "key": "order",
+    "variables": {},
+    "definitionId": "no-such-definition"
+   },
+   "as": "e"
+  },
+  {
+   "record": "unknown definition id",
+   "value": "${e}"
+  },
+  {
+   "try": "completeTask",
+   "args": {
+    "taskId": "no-such-task"
+   },
+   "as": "e"
+  },
+  {
+   "record": "unknown task id",
+   "value": "${e}"
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "order"
+   },
+   "as": "s"
+  },
+  {
+   "let": "taskId",
+   "value": "${s.tasks.0.id}"
+  },
+  {
+   "let": "instanceId",
+   "value": "${s.instanceId}"
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${taskId}",
+    "variables": {
+     "amount": 50
+    }
+   },
+   "as": "s"
+  },
+  {
+   "try": "completeTask",
+   "args": {
+    "taskId": "${taskId}",
+    "variables": {
+     "amount": 50
+    }
+   },
+   "ids": {
+    "taskId": "${taskId}",
+    "instanceId": "${instanceId}"
+   },
+   "as": "e"
+  },
+  {
+   "record": "task completed twice",
+   "value": "${e}"
+  },
+  {
+   "try": "completeExternalTask",
+   "args": {
+    "externalTaskId": "no-such-external-task"
+   },
+   "as": "e"
+  },
+  {
+   "record": "unknown external task id",
+   "value": "${e}"
+  },
+  {
+   "let": "externalTaskId",
+   "value": "${s.externalTasks.0.id}"
+  },
+  {
+   "do": "completeExternalTask",
+   "args": {
+    "externalTaskId": "${externalTaskId}"
+   }
+  },
+  {
+   "try": "completeExternalTask",
+   "args": {
+    "externalTaskId": "${externalTaskId}"
+   },
+   "ids": {
+    "taskId": "${taskId}",
+    "instanceId": "${instanceId}",
+    "externalTaskId": "${externalTaskId}"
+   },
+   "as": "e"
+  },
+  {
+   "record": "external task completed twice",
+   "value": "${e}"
+  },
+  {
+   "try": "deleteInstance",
+   "args": {
+    "instanceId": "no-such-instance"
+   },
+   "as": "e"
+  },
+  {
+   "record": "delete an unknown instance",
+   "value": "${e}"
+  },
+  {
+   "try": "getState",
+   "args": {
+    "instanceId": "no-such-instance"
+   },
+   "as": "e"
+  },
+  {
+   "record": "state of an unknown instance",
+   "value": "${e}"
+  }
+ ],
+ "expected": [
+  [
+   "unknown process key",
+   {
+    "failed": true,
+    "type": "NullValueException",
+    "message": "no processes deployed with key 'nonesiste': processDefinition is null"
+   }
+  ],
+  [
+   "unknown definition id",
+   {
+    "failed": true,
+    "type": "NotFoundException",
+    "message": "no deployed process definition found with id 'no-such-definition': processDefinition is null"
+   }
+  ],
+  [
+   "unknown task id",
+   {
+    "failed": true,
+    "type": "RequestError",
+    "message": "No active task with id no-such-task"
+   }
+  ],
+  [
+   "task completed twice",
+   {
+    "failed": true,
+    "type": "RequestError",
+    "message": "No active task with id <taskId>"
+   }
+  ],
+  [
+   "unknown external task id",
+   {
+    "failed": true,
+    "type": "RequestError",
+    "message": "No active external task with id no-such-external-task"
+   }
+  ],
+  [
+   "external task completed twice",
+   {
+    "failed": true,
+    "type": "RequestError",
+    "message": "No active external task with id <externalTaskId>"
+   }
+  ],
+  [
+   "delete an unknown instance",
+   {
+    "failed": true,
+    "type": "NotFoundException",
+    "message": "No process instance found for id 'no-such-instance': processInstance is null"
+   }
+  ],
+  [
+   "state of an unknown instance",
+   {
+    "failed": false,
+    "result": {
+     "instanceId": "no-such-instance",
+     "ended": true,
+     "activeActivityIds": [],
+     "tasks": [],
+     "externalTasks": [],
+     "messageSubscriptions": [],
+     "timers": [],
+     "waitingAtJoin": [],
+     "incidentIds": []
+    }
+   }
+  ]
+ ]
+}

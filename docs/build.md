@@ -72,11 +72,44 @@ Making the full engine run in WebAssembly took five adjustments. None of them mo
    `java.sql.SQLException` creates such an updater in its static initializer, so every JDBC driver failed to load with
    a `NullPointerException`. A one-method substitution (`host/src/substitutions`) turns that check into a no-op, like
    the other checks Web Image already removes.
-5. **Reflection metadata.** A closed-world image must know in advance which classes, constructors, fields and
-   resources are used reflectively (MyBatis and the engine use many). The metadata in `native/engine/` is recorded by
-   the Native Image tracing agent while the self test, the benchmark and every integration scenario run on a JVM
-   (`scripts/collect-metadata.sh`), plus three fields read by atomic field updaters and the H2 resources
-   (`native/engine-additions.json`), which the agent cannot observe.
+5. **Reflection metadata.** A closed-world image must know in advance which classes, constructors, methods, fields,
+   resources and resource bundles are used reflectively; anything else fails at run time, and only on the paths that
+   use it. The metadata in `native/engine/` has three parts, merged by `scripts/collect-metadata.sh`:
+   - what the Native Image tracing agent records while the self test, the benchmark and every integration scenario run
+     on a JVM;
+   - `native/engine-additions.json`: three fields read by atomic field updaters and the H2 resources, which the agent
+     cannot observe;
+   - `native/engine-reflection-families.json`, written by `Cli reflection-metadata` (`ReflectionFamilies`): every place
+     where the engine reaches a class by reflection, grouped in families and **derived from the engine's own code**
+     (class hierarchy, configuration, MyBatis mappings, expression functions, jar contents), so that a path no
+     recording executed works too.
+
+   | Family | What the engine does by reflection | Derived from | Registered |
+   |---|---|---|---|
+   | exceptions | `EnsureUtil` and `ReflectUtil` create the engine's exceptions from their class and a message | every `Throwable` of the engine jars | constructors |
+   | loggers | `BaseLogger.createLogger` instantiates logger classes | every subclass of `BaseLogger` | constructors |
+   | managers | `GenericManagerFactory` instantiates session classes on first use | the configured session factories, every `Session` class | constructors |
+   | delegates | `ClassDelegateUtil`, `BpmnParse`, `DelegateFormFieldValidator` instantiate classes named in a model | engine classes implementing the delegate, listener, form handler and validator interfaces | constructors, fields |
+   | mybatis | MyBatis reads and writes entity properties | every type of the MyBatis mappings, with superclasses | all members |
+   | queries | dynamic SQL (OGNL) and the MyBatis reflector read query parameters | every query and query parameter class, and the types of their properties | all members |
+   | expressions | the JUEL bean resolver calls methods on values and context objects | the expression functions (`now()`, `dateTime()`, ...), the variable value types, every variable scope (execution, task, ...), and every type their public methods return, with the engine's implementations of the interfaces among them (the services and queries reached from an execution) | public methods, with supertypes |
+   | serialization | object variables are stored with Java serialization | serializable types of the expression family and of the engine's variable values, and the types of their fields | serializable |
+   | services | `ServiceLoader` providers (script engine, expression factory, FEEL value mapper) | `META-INF/services` of the engine jars | constructors |
+   | resources | resources and bundles read by name: schemas, H2 scripts, messages; joda-time zone data and messages (cycle timers, `dateTime()`); the Scala runtime's `library.properties` | the jars' resources | resources and bundles |
+
+   Two checks keep it complete. `Cli reflection-check` (run by `scripts/build.sh` before compiling, and as a unit test)
+   fails when the committed metadata misses a member of a family, for example after a Fluxnova update. The integration
+   test `tests/integration/reflection.test.mjs` performs, in WebAssembly and on the JVM, the engine's reflective
+   operation on every member of every family (create the exception with a message; check that every constructor and
+   method can be invoked, by calling it with a receiver of the wrong class, which is rejected before any code runs;
+   list the fields; write and read serialized values; open the resource or bundle) and requires identical reports. On
+   a module built with the recorded metadata only, it reports differences in all eleven families.
+
+   In 0.1.0 the metadata was the recorded part only, and paths that no recording had executed failed in WebAssembly
+   only: updating an existing variable failed with a persistence error; an unknown process key raised
+   `ENGINE-09008 Exception while instantiating class 'NullValueException'` instead of the `NullValueException`;
+   expressions could not call methods on text, numbers or dates (`${name.toUpperCase()}`, `${dateTime().plusDays(1)}`)
+   nor store a `dateTime()` result.
 
 ## Updating versions
 

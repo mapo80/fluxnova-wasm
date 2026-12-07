@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:fluxnova="http://fluxnova.finos.org/schema/1.0/bpmn"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="urn:fluxnova-wasm:tests" id="cycleDefinitions">
+  <!-- ISO 8601 repeating intervals on non-interrupting boundary timers: three times, and without end. -->
+  <process id="cycleTimers" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="start"/>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="work"/>
+    <userTask id="work" name="Work"/>
+    <boundaryEvent id="threeReminders" attachedToRef="work" cancelActivity="false">
+      <timerEventDefinition><timeCycle xsi:type="tFormalExpression">R3/PT1H</timeCycle></timerEventDefinition>
+    </boundaryEvent>
+    <sequenceFlow id="f2" sourceRef="threeReminders" targetRef="remind"/>
+    <userTask id="remind" name="Reminder"/>
+    <sequenceFlow id="f3" sourceRef="remind" targetRef="remindEnd"/>
+    <endEvent id="remindEnd"/>
+    <boundaryEvent id="everyDay" attachedToRef="work" cancelActivity="false">
+      <timerEventDefinition><timeCycle xsi:type="tFormalExpression">R/P1D</timeCycle></timerEventDefinition>
+    </boundaryEvent>
+    <sequenceFlow id="f4" sourceRef="everyDay" targetRef="report"/>
+    <userTask id="report" name="Daily report"/>
+    <sequenceFlow id="f5" sourceRef="report" targetRef="reportEnd"/>
+    <endEvent id="reportEnd"/>
+    <sequenceFlow id="f6" sourceRef="work" targetRef="end"/>
+    <endEvent id="end"/>
+  </process>
+</definitions>

@@ -13,9 +13,10 @@ WebAssembly has a single thread. In the WebAssembly image the suite helper `Proc
 | failed | 137 | 139 |
 | skipped | 20 | 20 |
 | error | 11 | 11 |
-| run time | 83 s | 27 s |
+| run time | 82 s | 25 s |
 
 - Same outcome on both: **1735 of 1737** tests.
+- Same outcome and the same exception types raised by the engine: **1732 of 1737** (3 tests with the same outcome raise other exception types in WebAssembly; 206 tests passing on the JVM see at least one engine exception).
 - Passing on the JVM but not in WebAssembly: **2**.
 - Passing in WebAssembly but not on the JVM: 0.
 
@@ -45,6 +46,14 @@ The runner uses the engine's own run-time class path, without optional integrati
 - `ShellTaskTest.testOsDetection`: org.opentest4j.AssertionFailedError: expected: &lt;true&gt; but was: &lt;false&gt;
 
 </details>
+
+## Same outcome, other exception types
+
+A command interceptor records the type of every exception that leaves an engine command during a test (what a test expecting an exception receives). Tests with the same outcome on both sides are compared on that sequence too.
+
+- `ScriptTaskNashornTest.shouldLoadExternalScript`: JVM `-`, WebAssembly `org.finos.fluxnova.bpm.engine.exception.NullValueException`
+- `ScriptTaskTest.shouldFailOnLoadExternalScriptJavascriptIfNotEnabled`: JVM `-`, WebAssembly `org.finos.fluxnova.bpm.engine.exception.NullValueException`
+- `ScriptTaskTest.shouldLoadExternalScriptJavascript`: JVM `-`, WebAssembly `org.finos.fluxnova.bpm.engine.exception.NullValueException`
 
 ## By package
 

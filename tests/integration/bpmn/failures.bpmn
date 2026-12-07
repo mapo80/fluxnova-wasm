@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:fluxnova="http://fluxnova.finos.org/schema/1.0/bpmn"
+             xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="urn:fluxnova-wasm:tests" id="failureDefinitions">
+  <!-- A condition that is not a boolean. -->
+  <process id="textCondition" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="tcStart"/>
+    <sequenceFlow id="tc1" sourceRef="tcStart" targetRef="tcGateway"/>
+    <exclusiveGateway id="tcGateway"/>
+    <sequenceFlow id="tcYes" sourceRef="tcGateway" targetRef="tcEnd"><conditionExpression xsi:type="tFormalExpression">${outcome}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="tcNo" sourceRef="tcGateway" targetRef="tcOther"><conditionExpression xsi:type="tFormalExpression">${!outcome}</conditionExpression></sequenceFlow>
+    <endEvent id="tcEnd"/>
+    <endEvent id="tcOther"/>
+  </process>
+  <!-- A call activity to a process that is not deployed. -->
+  <process id="missingCallee" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="mcStart"/>
+    <sequenceFlow id="mc1" sourceRef="mcStart" targetRef="mcCall"/>
+    <callActivity id="mcCall" calledElement="notDeployed"/>
+    <sequenceFlow id="mc2" sourceRef="mcCall" targetRef="mcEnd"/>
+    <endEvent id="mcEnd"/>
+  </process>
+  <!-- A script in a language without a script engine in the module. -->
+  <process id="groovyScript" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="gsStart"/>
+    <sequenceFlow id="gs1" sourceRef="gsStart" targetRef="gsScript"/>
+    <scriptTask id="gsScript" scriptFormat="groovy"><script>execution.setVariable('x', 1)</script></scriptTask>
+    <sequenceFlow id="gs2" sourceRef="gsScript" targetRef="gsEnd"/>
+    <endEvent id="gsEnd"/>
+  </process>
+  <!-- An asynchronous step that always fails: retries, then an incident. -->
+  <process id="failingJob" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="fjStart"/>
+    <sequenceFlow id="fj1" sourceRef="fjStart" targetRef="fjCompute"/>
+    <serviceTask id="fjCompute" camunda:asyncBefore="true" camunda:expression="${missing.value}"/>
+    <sequenceFlow id="fj2" sourceRef="fjCompute" targetRef="fjEnd"/>
+    <endEvent id="fjEnd"/>
+  </process>
+  <!-- A parallel join where one branch arrives first. -->
+  <process id="join" isExecutable="true" fluxnova:historyTimeToLive="P1D">
+    <startEvent id="jStart"/>
+    <sequenceFlow id="j1" sourceRef="jStart" targetRef="jFork"/>
+    <parallelGateway id="jFork"/>
+    <sequenceFlow id="j2" sourceRef="jFork" targetRef="jJoin"/>
+    <sequenceFlow id="j3" sourceRef="jFork" targetRef="jTask"/>
+    <userTask id="jTask" name="Slow branch"/>
+    <sequenceFlow id="j4" sourceRef="jTask" targetRef="jJoin"/>
+    <parallelGateway id="jJoin"/>
+    <sequenceFlow id="j5" sourceRef="jJoin" targetRef="jEnd"/>
+    <endEvent id="jEnd"/>
+  </process>
+</definitions>

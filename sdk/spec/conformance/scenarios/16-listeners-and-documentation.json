@@ -1,0 +1,213 @@
+{
+ "format": 1,
+ "id": "16-listeners-and-documentation",
+ "name": "tasks with documentation; variables written twice by listeners, expressions and scripts in a subprocess and a called process",
+ "source": "tests/integration/scenarios.mjs",
+ "status": "stable",
+ "since": "0.1.1",
+ "note": "Variables written by listeners failed with a persistence error in module 0.1.0 (fixed in 0.1.1).",
+ "files": [
+  "listeners.bpmn"
+ ],
+ "steps": [
+  {
+   "do": "deploy",
+   "args": {
+    "xml": {
+     "$file": "listeners.bpmn"
+    },
+    "name": "listeners.bpmn"
+   },
+   "as": "d"
+  },
+  {
+   "record": "definitions",
+   "value": "${d.processDefinitions.*.key}"
+  },
+  {
+   "do": "startProcess",
+   "args": {
+    "key": "listeners",
+    "variables": {
+     "counter": 0
+    }
+   },
+   "as": "s"
+  },
+  {
+   "let": "id",
+   "value": "${s.instanceId}"
+  },
+  {
+   "record": "first task",
+   "value": {
+    "$map": "${s.tasks}",
+    "item": {
+     "key": "${item.key}",
+     "description": "${item.description}"
+    }
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${s.tasks.0.id}",
+    "variables": {
+     "counter": 0,
+     "outcome": "ok"
+    }
+   },
+   "as": "s"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "after the subprocess",
+   "value": {
+    "active": "${s.activeActivityIds}",
+    "variables": "${h.variables}"
+   }
+  },
+  {
+   "do": "getTasks",
+   "as": "all"
+  },
+  {
+   "let": "child",
+   "value": {
+    "$find": "${all}",
+    "where": {
+     "key": "childWork"
+    }
+   }
+  },
+  {
+   "record": "child task",
+   "value": {
+    "description": "${child.description}"
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${child.id}",
+    "variables": {
+     "counter": 1
+    }
+   }
+  },
+  {
+   "do": "getState",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "s"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "after the called process",
+   "value": {
+    "active": "${s.activeActivityIds}",
+    "tasks": "${s.tasks.*.description}",
+    "variables": "${h.variables}"
+   }
+  },
+  {
+   "do": "completeTask",
+   "args": {
+    "taskId": "${s.tasks.0.id}",
+    "variables": {
+     "counter": 12,
+     "stage": "closed"
+    }
+   },
+   "as": "s"
+  },
+  {
+   "do": "getHistory",
+   "args": {
+    "instanceId": "${id}"
+   },
+   "as": "h"
+  },
+  {
+   "record": "final",
+   "value": "${h.variables}"
+  }
+ ],
+ "expected": [
+  [
+   "definitions",
+   [
+    "listeners",
+    "listenersChild"
+   ]
+  ],
+  [
+   "first task",
+   [
+    {
+     "key": "review",
+     "description": "Check the request and write down the outcome."
+    }
+   ]
+  ],
+  [
+   "after the subprocess",
+   {
+    "active": [
+     "callChild"
+    ],
+    "variables": {
+     "counter": 1,
+     "outcome": "ok",
+     "scripted": "subprocess",
+     "stage": "subprocess"
+    }
+   }
+  ],
+  [
+   "child task",
+   {
+    "description": "Work in the called process."
+   }
+  ],
+  [
+   "after the called process",
+   {
+    "active": [
+     "close"
+    ],
+    "tasks": [
+     "Last step."
+    ],
+    "variables": {
+     "counter": 11,
+     "outcome": "ok",
+     "scripted": "subprocess",
+     "stage": "child again"
+    }
+   }
+  ],
+  [
+   "final",
+   {
+    "counter": 12,
+    "outcome": "ok",
+    "scripted": "subprocess",
+    "stage": "closed"
+   }
+  ]
+ ]
+}

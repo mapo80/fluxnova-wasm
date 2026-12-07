@@ -3,7 +3,8 @@
 """Compares the Fluxnova test suite results on the JVM and inside WebAssembly.
 
 Usage: suite_report.py <jvm.jsonl> <wasm.jsonl> <output.md> <output.svg>
-Input lines: {"class","method","status","millis","message"} and a final {"summary": ...}.
+Input lines: {"class","method","status","millis","message","thrown"} and a final {"summary": ...}; "thrown" lists the
+exception types that left engine commands during the test.
 """
 import collections
 import html
@@ -63,6 +64,16 @@ def counts(rows):
     return {k: c.get(k, 0) for k in ("passed", "failed", "skipped", "error")}
 
 
+def strict_differences(jvm, wasm):
+    """Tests with the same outcome on both sides whose engine commands raised other exception types."""
+    out = []
+    for k, r in sorted(jvm.items()):
+        w = wasm.get(k)
+        if w and w["status"] == r["status"] and (r.get("thrown") or "") != (w.get("thrown") or ""):
+            out.append((k, r.get("thrown"), w.get("thrown")))
+    return out
+
+
 def bar_svg(jvm, wasm, path):
     labels = ["passed", "failed", "skipped", "error"]
     colors = {"passed": "#2e7d32", "failed": "#c62828", "skipped": "#9e9e9e", "error": "#ef6c00"}
@@ -95,6 +106,9 @@ def main(jvm_path, wasm_path, md_path, svg_path):
     wasm, wasm_summary = load(wasm_path)
     cj, cw = counts(jvm), counts(wasm)
     same = sum(1 for k, r in jvm.items() if k in wasm and wasm[k]["status"] == r["status"])
+    strict = strict_differences(jvm, wasm)
+    same_strict = same - len(strict)
+    with_exceptions = sum(1 for k, r in jvm.items() if r["status"] == "passed" and r.get("thrown"))
     regressions = [(k, wasm.get(k)) for k, r in jvm.items() if r["status"] == "passed" and (k not in wasm or wasm[k]["status"] != "passed")]
     improvements = [k for k, r in jvm.items() if r["status"] != "passed" and k in wasm and wasm[k]["status"] == "passed"]
     jvm_fail_reasons = collections.Counter(reason(r["message"], f"{r['class']}.{r['method']}") for r in jvm.values() if r["status"] in ("failed", "error"))
@@ -124,6 +138,9 @@ def main(jvm_path, wasm_path, md_path, svg_path):
         out.append(f"| run time | {jvm_summary.get('elapsedMs', 0) / 1000:.0f} s | {wasm_summary.get('elapsedMs', 0) / 1000:.0f} s |")
     out.append("")
     out.append(f"- Same outcome on both: **{same} of {len(jvm)}** tests.")
+    out.append(f"- Same outcome and the same exception types raised by the engine: **{same_strict} of {len(jvm)}** "
+               f"({len(strict)} tests with the same outcome raise other exception types in WebAssembly; "
+               f"{with_exceptions} tests passing on the JVM see at least one engine exception).")
     out.append(f"- Passing on the JVM but not in WebAssembly: **{len(regressions)}**.")
     out.append(f"- Passing in WebAssembly but not on the JVM: {len(improvements)}.\n")
     out.append("## Why tests fail on the JVM too (environment of this runner)\n")
@@ -148,6 +165,16 @@ def main(jvm_path, wasm_path, md_path, svg_path):
         out.append("\n</details>\n")
     else:
         out.append("None.\n")
+    out.append("## Same outcome, other exception types\n")
+    out.append("A command interceptor records the type of every exception that leaves an engine command during a test "
+               "(what a test expecting an exception receives). Tests with the same outcome on both sides are compared "
+               "on that sequence too.\n")
+    if strict:
+        for (cls, method), a, b in strict:
+            out.append(f"- `{cls.split('.')[-1]}.{method}`: JVM `{a or '-'}`, WebAssembly `{b or '-'}`")
+        out.append("")
+    else:
+        out.append("None.\n")
     out.append("## By package\n")
     out.append("| package | tests | passed on JVM | passed in WebAssembly |")
     out.append("|---|---:|---:|---:|")
@@ -157,7 +184,8 @@ def main(jvm_path, wasm_path, md_path, svg_path):
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
     bar_svg(cj, cw, svg_path)
-    print(f"suite_report: JVM {cj}, WebAssembly {cw}, same outcome {same}/{len(jvm)}", file=sys.stderr)
+    print(f"suite_report: JVM {cj}, WebAssembly {cw}, same outcome {same}/{len(jvm)}, "
+          f"same outcome and exception types {same_strict}/{len(jvm)}", file=sys.stderr)
 
 
 if __name__ == "__main__":
