@@ -1,7 +1,7 @@
 # fluxnova-wasm
 
 **The [Fluxnova](https://github.com/finos/fluxnova-bpm-platform) BPMN process engine, compiled to WebAssembly.**
-Deploy, run and test BPMN 2.0 processes in the browser and in Node.js, with the real engine and no JVM.
+Deploy, run and test BPMN 2.0 processes in the browser, in Node.js and from Python, with the real engine and no JVM.
 
 > **Independent project.** fluxnova-wasm is not affiliated with, endorsed by or sponsored by FINOS, the Fluxnova
 > project, Camunda, Oracle or the GraalVM project. Fluxnova, Camunda, GraalVM and Oracle are names or trademarks of
@@ -26,6 +26,7 @@ console.log((await engine.getHistory(state.instanceId)).activities);
 - [What it is and why](#what-it-is-and-why)
 - [Status and limits](#status-and-limits)
 - [Quick start](#quick-start)
+- [SDKs](#sdks)
 - [How it works](#how-it-works)
 - [API reference](#api-reference)
 - [What is supported](#what-is-supported)
@@ -113,10 +114,39 @@ Serve the package files (`index.js`, `engine.js`, `runtime.js`, `worker.js`, `fl
 Serve `.wasm` with `Content-Type: application/wasm`; the package contains `.gz` and `.br` files for servers that serve
 pre-compressed files. A complete page without framework: [`examples/browser/index.html`](examples/browser/index.html).
 
-### Python, and SDKs for other languages
+## SDKs
 
-The engine also runs from **Python**, without Java and without Node.js: the `fluxnova-wasm` wheel bundles the module,
-verifies it with SHA-256 and runs it in V8 embedded in the process.
+The engine module can be used from other languages through an SDK: a small library that loads the same
+`fluxnova-engine.wasm`, exposes the same API and ships the same command line. **Today there is one SDK: Python.**
+SDKs for other languages are not available yet.
+
+| Language | Status | Where |
+|---|---|---|
+| JavaScript / TypeScript (browser, Node.js) | available: the package of this repository | [Quick start](#quick-start), [API reference](#api-reference) |
+| **Python** 3.11+ | **available** (SDK 0.1.0, engine module 0.1.1) | [`sdk/python/`](sdk/python/README.md) |
+| .NET | not available yet | — |
+| Java | not available yet | — |
+
+```mermaid
+flowchart LR
+  APP["Your application"] --> JS["JavaScript API<br/>(this package)"]
+  APP --> PY["Python SDK<br/>(available)"]
+  APP -.-> NEXT["Other SDKs<br/>(not available yet)"]
+  JS --> MOD["fluxnova-engine.wasm<br/>the engine module"]
+  PY --> MOD
+  NEXT -.-> MOD
+```
+
+### Python
+
+The Python SDK needs **no JVM and no Node.js**: its wheel bundles the engine module, verifies it with SHA-256 and runs
+it in a JavaScript engine embedded in the Python process. Install the wheel attached to a
+[release](https://github.com/mapo80/fluxnova-wasm/releases), or build it with `sdk/python/scripts/build.sh`:
+
+```bash
+pip install fluxnova_wasm-0.1.0-py3-none-any.whl
+fluxnova version
+```
 
 ```python
 from fluxnova_wasm import create_engine
@@ -128,11 +158,21 @@ with create_engine() as engine:
 ```
 
 It offers the whole API (deploy with structured parser errors, instances, tasks, external tasks, messages, the engine
-clock, jobs and incidents, history, batch, simulation helpers) synchronously and with `asyncio`, a `fluxnova` command
-line (`version`, `validate`, `run`, `explore`, `conformance`, `bench`, `repl`), and passes the 27 shared conformance
-scenarios with the same traces as the engine on a JVM. Python is the first of a family of SDKs (.NET, Java and
-TypeScript are planned) that share one API contract, one command line and one set of conformance scenarios: start from
-[`sdk/README.md`](sdk/README.md); the Python guide is [`sdk/python/README.md`](sdk/python/README.md).
+clock, jobs and incidents, history, batch, simulation helpers) synchronously and with `asyncio`, and a `fluxnova`
+command line (`version`, `validate`, `run`, `explore`, `conformance`, `bench`, `repl`). It passes 27 conformance
+scenarios with the same traces as the engine on a JVM. On a laptop the engine is ready in about 2 s and a step takes
+about 5 ms; the process uses about 700 MB of memory. It has been built and tested on macOS arm64 only.
+
+### What every SDK shares
+
+- one API contract: [`sdk/spec/API.md`](sdk/spec/API.md);
+- one command line: [`sdk/spec/CLI.md`](sdk/spec/CLI.md);
+- one set of conformance scenarios, recorded against the engine on a JVM:
+  [`sdk/spec/conformance/`](sdk/spec/conformance/README.md);
+- the notes on which host each language can use to run the module: [`sdk/spec/HOSTS.md`](sdk/spec/HOSTS.md).
+
+Start from [`sdk/README.md`](sdk/README.md), which explains the design with diagrams and how to add an SDK for another
+language.
 
 ## How it works
 
@@ -448,6 +488,7 @@ Fluxnova or GraalVM; all are explained in [docs/build.md](docs/build.md#problems
 - Persistence of the in-memory database (export/import of the engine state).
 - More of the Fluxnova suite (API and history packages) inside WebAssembly.
 - npm publication.
+- SDKs for other languages (.NET, Java), on the contract in [`sdk/spec/`](sdk/spec/API.md): not started.
 - Object and JSON variables.
 
 ## Contributing

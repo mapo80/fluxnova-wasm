@@ -8,6 +8,11 @@ from other programming languages with **the same API, the same errors, the same 
 scenarios**. An application gets the real engine (BPMN parser, JUEL expressions, gateways, timers, messages, jobs and
 incidents, history) as a library dependency: **no JVM, no Node.js, no server to install or run**.
 
+> **Status: there is one SDK today, Python.** The .NET, Java and TypeScript SDKs described below as *planned* do not
+> exist yet: this folder holds the contract they will follow (API, command line, conformance scenarios) and the notes
+> on how each language can host the module. TypeScript and JavaScript applications can already use the project's
+> JavaScript package.
+
 ```python
 from fluxnova_wasm import create_engine
 
