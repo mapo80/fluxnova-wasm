@@ -415,7 +415,7 @@ CI fails when a measurement exceeds its budget in [`bench/budgets.json`](bench/b
 | Browser: Chromium, WebKit, Firefox × page and Web Worker | 21 × 6 | pass, identical to the JVM |
 | Fluxnova engine test suite (BPMN packages) inside WebAssembly | 1737 | 1567 pass; same outcome as the JVM for 1735; same outcome and same engine exception types for 1732 |
 
-![Fluxnova test suite](docs/img/suite-results.svg)
+![Fluxnova test suite](docs/img/suite-chart.svg)
 
 The two tests whose outcome differs need threads or operating-system processes. The three more that differ in the
 exception types fail on both sides: on the JVM they cannot read a script file inside a jar as a path, in WebAssembly

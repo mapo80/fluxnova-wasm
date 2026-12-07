@@ -130,7 +130,7 @@ def main(jvm_path, wasm_path, md_path, svg_path):
                "`ProcessEngineTestRule.waitForJobExecutorToProcessAllJobs` runs the due jobs on the calling thread "
                "(the engine's own `ManagementService.executeJob`, with the same failure handling), and starting the real "
                "job executor fails fast; see `suite/src/substitutions`. The engine itself is not modified.\n")
-    out.append("![results](img/suite-results.svg)\n")
+    out.append("![results](img/suite-chart.svg)\n")
     out.append("| | JVM | WebAssembly (Node) |")
     out.append("|---|---:|---:|")
     out.append(f"| tests | {sum(cj.values())} | {sum(cw.values())} |")

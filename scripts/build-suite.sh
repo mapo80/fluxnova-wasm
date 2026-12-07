@@ -89,4 +89,4 @@ node --stack-trace-limit=50 "$OUT/fluxnova-suite.js" >"$SUITE/wasm.jsonl" 2>"$SU
 tail -1 "$SUITE/wasm.jsonl" >&2
 
 # 6. report
-python3 "$ROOT/scripts/suite_report.py" "$SUITE/jvm.jsonl" "$SUITE/wasm.jsonl" "$ROOT/docs/suite-results.md" "$ROOT/docs/img/suite-results.svg"
+python3 "$ROOT/scripts/suite_report.py" "$SUITE/jvm.jsonl" "$SUITE/wasm.jsonl" "$ROOT/docs/suite-results.md" "$ROOT/docs/img/suite-chart.svg"
