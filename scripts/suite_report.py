@@ -80,6 +80,8 @@ def bar_svg(jvm, wasm, path):
     total = max(sum(jvm.values()), sum(wasm.values()), 1)
     width, bar_h, left = 760, 34, 130
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="170" font-family="sans-serif" font-size="13">',
+             # An opaque background: without it the dark text disappears on a dark page (GitHub's dark theme).
+             '<rect width="100%" height="100%" fill="white"/>',
              '<text x="10" y="22" font-size="15" font-weight="bold">Fluxnova engine test suite (BPMN packages): JVM vs WebAssembly</text>']
     for row, (name, data) in enumerate([("JVM", jvm), ("WebAssembly", wasm)]):
         y = 45 + row * (bar_h + 18)
